@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary brand color - Rich teal/emerald for healthcare trust */
+  --color-brand: #0d9488;
+  --color-brand-dark: #0f766e;
+  --color-brand-light: #ccfbf1;
+
+  /* Warm accent for CTAs and highlights */
+  --color-accent: #c2410c;
+  --color-accent-dark: #9a3412;
+  --color-accent-light: #ffedd5;
+
+  /* Neutral palette */
+  --color-text-main: #18181b;
+  --color-text-secondary: #3f3f46;
+  --color-text-muted: #71717a;
+  --color-bg-light: #ffffff;
+  --color-bg-warm: #fafaf9;
+  --color-bg-cool: #f4f4f5;
+
+  /* Typography - DM Sans as primary */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+
+  html,
+  body {
+    @apply bg-white text-zinc-800 font-sans scroll-smooth antialiased;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-semibold text-zinc-900 tracking-tight;
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1];
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-bold leading-tight;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-semibold;
+  }
+
+  p {
+    @apply leading-relaxed text-zinc-600;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto px-5 sm:px-8 lg:px-12 max-w-7xl;
+  }
+
+  .container-wide {
+    @apply mx-auto px-5 sm:px-8 lg:px-16 max-w-[1400px];
+  }
+
+  /* Primary button - Brand teal */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-brand text-white py-3.5 px-7 font-semibold rounded-full transition-all duration-200 hover:bg-brand-dark active:scale-[0.98] text-sm tracking-wide;
+  }
+
+  /* Secondary button - Outlined */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center border-2 border-zinc-900 text-zinc-900 py-3 px-7 font-semibold rounded-full transition-all duration-200 hover:bg-zinc-900 hover:text-white text-sm tracking-wide;
+  }
+
+  /* Accent button - For CTAs */
+  .btn-accent {
+    @apply inline-flex items-center justify-center bg-accent text-white py-3.5 px-7 font-semibold rounded-full transition-all duration-200 hover:bg-accent-dark active:scale-[0.98] text-sm tracking-wide;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center text-zinc-700 py-3 px-6 font-medium rounded-full transition-all duration-200 hover:text-brand hover:bg-brand-light text-sm;
+  }
+
+  /* Section spacing utilities */
+  .section-sm {
+    @apply py-12 md:py-16;
+  }
+
+  .section-md {
+    @apply py-16 md:py-24;
+  }
+
+  .section-lg {
+    @apply py-20 md:py-32;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white border border-zinc-200 p-6 md:p-8 rounded-2xl transition-shadow duration-300 hover:shadow-lg hover:shadow-zinc-100;
+  }
+
+  .card-elevated {
+    @apply bg-white shadow-sm shadow-zinc-100 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-zinc-200/50 hover:-translate-y-1;
+  }
+
+  /* Label/badge styles */
+  .label {
+    @apply inline-block text-xs font-semibold uppercase tracking-wider text-brand;
+  }
+
+  .label-muted {
+    @apply inline-block text-xs font-medium uppercase tracking-wider text-zinc-500;
+  }
+
+  /* Blog Content Typography */
+  .blog-content h2 {
+    @apply text-3xl font-bold text-zinc-900 mt-12 mb-6 tracking-tight;
+  }
+
+  .blog-content h3 {
+    @apply text-2xl font-semibold text-zinc-900 mt-10 mb-4 tracking-tight;
+  }
+
+  .blog-content p {
+    @apply text-lg text-zinc-600 leading-relaxed mb-6;
+  }
+
+  .blog-content ul {
+    @apply list-disc pl-6 mb-8 text-zinc-600 space-y-3;
+  }
+
+  .blog-content li {
+    @apply text-lg;
+  }
+
+  .blog-content strong {
+    @apply text-zinc-900 font-semibold;
+  }
+
+  .blog-content blockquote {
+    @apply border-l-4 border-brand bg-brand-light/50 p-8 italic my-10 text-xl text-zinc-700;
+  }
+
+  /* Divider */
+  .divider {
+    @apply h-px bg-zinc-200 my-8;
+  }
+}
+
+/* Utility classes */
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass {
+  @apply bg-white/90 backdrop-blur-md;
+}
+
+/* Subtle animation for interactive elements */
+@keyframes subtle-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}

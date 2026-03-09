@@ -1,0 +1,240 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header";
+import ServicesSection from "../components/services-section";
+import AppointmentForm from "../components/appointment-form";
+import CTAStrip from "../components/cta-strip";
+import {
+    ClipboardList,
+    Glasses,
+    ScanEye,
+    ZoomIn,
+    Building2,
+    Car,
+    CheckCircle2,
+    Phone,
+    MapPin,
+    Clock,
+} from "lucide-react";
+
+const seoData = {
+    title: "Eye Care Services in Kumasi | Perfect Vision Eye Clinic Ghana",
+    description:
+        "Comprehensive eye care services at Perfect Vision Eye Care Clinic in Kumasi. Eye examinations, glasses, contact lenses, DVLA eye tests, paediatric care, and more. Book your appointment today!",
+    keywords: [
+        "eye care services kumasi",
+        "eye examination kumasi",
+        "eye test kumasi",
+        "glasses kumasi",
+        "contact lenses kumasi",
+        "DVLA eye test kumasi",
+        "paediatric eye care kumasi",
+        "optometrist services kumasi",
+        "eye clinic services ghana",
+        "vision care kumasi",
+    ],
+};
+
+const detailedServices = [
+    {
+        id: "eye-examination",
+        title: "Comprehensive Eye Examination",
+        description:
+            "Our comprehensive eye examination includes vision testing, eye pressure measurement, retinal examination, and screening for common eye conditions like glaucoma and cataracts. Recommended annually for adults and more frequently for children.",
+        icon: ClipboardList,
+        features: [
+            "Visual acuity testing",
+            "Eye pressure measurement",
+            "Retinal examination",
+            "Glaucoma screening",
+        ],
+    },
+    {
+        id: "glasses-spectacles",
+        title: "Glasses & Spectacles",
+        description:
+            "Choose from our wide selection of designer frames and quality lenses. We offer prescription glasses for all ages, including progressive lenses, reading glasses, and fashion eyewear. Expert fitting and adjustments included.",
+        icon: Glasses,
+        features: [
+            "Designer & affordable frames",
+            "Progressive/multifocal lenses",
+            "Anti-reflective coatings",
+            "Free adjustments",
+        ],
+    },
+    {
+        id: "contact-lenses",
+        title: "Contact Lens Services",
+        description:
+            "Professional contact lens fitting and assessment. We offer daily, weekly, and monthly disposable lenses, as well as specialty lenses for astigmatism and presbyopia. All fittings include training on lens care.",
+        icon: ScanEye,
+        features: [
+            "Comprehensive fitting",
+            "Toric lenses for astigmatism",
+            "Multifocal contact lenses",
+            "Lens care training",
+        ],
+    },
+    {
+        id: "dvla-eye-test",
+        title: "DVLA Eye Test",
+        description:
+            "We are an officially approved DVLA Eye Test Center in Kumasi. Get your eye examination for driver's license application or renewal. Quick service with official results provided immediately.",
+        icon: Car,
+        features: [
+            "Official DVLA results",
+            "Same-day certification",
+            "Vision acuity testing",
+            "Color vision assessment",
+        ],
+    },
+    {
+        id: "low-vision",
+        title: "Low Vision Assessment",
+        description:
+            "Specialized evaluation and visual aids for patients with significant vision impairment. We help maximize remaining vision with magnifiers, telescopes, and other assistive devices.",
+        icon: ZoomIn,
+        features: [
+            "Functional vision assessment",
+            "Magnifying devices",
+            "Lighting recommendations",
+            "Rehabilitation support",
+        ],
+    },
+    {
+        id: "corporate-screening",
+        title: "Corporate Eye Screening",
+        description:
+            "Bring eye care to your workplace. We offer on-site eye screening programs for companies and organizations in Kumasi and the Ashanti Region. Improve employee productivity and wellness.",
+        icon: Building2,
+        features: [
+            "On-site examination",
+            "Group discounts",
+            "Comprehensive reports",
+            "Health talk sessions",
+        ],
+    },
+];
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+>
+    <Header client:load />
+
+    <main id="main-content" class="bg-white min-h-screen pt-20">
+        <!-- Breadcrumb -->
+        <div class="bg-zinc-50 border-b border-zinc-100">
+            <nav aria-label="Breadcrumb" class="container py-4">
+                <ol class="flex items-center gap-2 text-sm text-zinc-500">
+                    <li>
+                        <a href="/" class="hover:text-brand transition-colors"
+                            >Home</a
+                        >
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li class="text-zinc-900 font-medium" aria-current="page">
+                        Services
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="max-w-4xl">
+                    <span class="label mb-4 block">World-Class Care</span>
+                    <h1
+                        class="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-6 leading-tight"
+                    >
+                        Comprehensive Eye Care in <span class="text-brand"
+                            >Kumasi</span
+                        >
+                    </h1>
+                    <p
+                        class="text-zinc-600 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl"
+                    >
+                        Perfect Vision Eye Care Clinic offers a full range of
+                        eye care services for patients of all ages, combining
+                        advanced technology with compassionate care.
+                    </p>
+
+                    <div
+                        class="flex flex-wrap gap-6 text-sm font-medium text-zinc-500"
+                    >
+                        <span class="flex items-center gap-2">
+                            <Phone size={18} class="text-brand" />
+                            054 748 4611
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <MapPin size={18} class="text-brand" />
+                            KNUST Ayeduase, Kumasi
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <Clock size={18} class="text-brand" />
+                            Mon-Fri: 8am-6pm
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Services Grid -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                >
+                    {
+                        detailedServices.map((service) => (
+                            <article
+                                id={service.id}
+                                class="bg-white p-8 rounded-sm shadow-sm hover:shadow-xl hover:shadow-zinc-200/50 transition-all duration-300 group"
+                            >
+                                <div class="w-12 h-12 bg-zinc-100 text-zinc-900 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors rounded-sm">
+                                    <service.icon
+                                        size={24}
+                                        stroke-width={1.5}
+                                    />
+                                </div>
+
+                                <h2 class="text-xl font-bold text-zinc-900 mb-3 group-hover:text-brand transition-colors">
+                                    {service.title}
+                                </h2>
+
+                                <p class="text-zinc-600 mb-6 text-sm leading-relaxed">
+                                    {service.description}
+                                </p>
+
+                                <div class="border-t border-zinc-100 pt-6 mt-auto">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">
+                                        Key Features
+                                    </h4>
+                                    <ul class="space-y-2">
+                                        {service.features.map((feature) => (
+                                            <li class="flex items-start gap-2 text-sm text-zinc-600">
+                                                <CheckCircle2
+                                                    size={16}
+                                                    class="text-brand mt-0.5 flex-shrink-0"
+                                                />
+                                                <span>{feature}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </article>
+                        ))
+                    }
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <CTAStrip />
+
+        <AppointmentForm client:visible />
+    </main>
+</Layout>

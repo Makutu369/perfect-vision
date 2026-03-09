@@ -1,23 +1,281 @@
+---
+import "../styles/global.css";
+import SEO from "../components/SEO.astro";
+import { COMPANY_INFO } from "../constants";
+
+interface Props {
+	title?: string;
+	description?: string;
+	keywords?: string[];
+	image?: string;
+	type?: "website" | "article" | "LocalBusiness";
+	canonical?: string;
+	noindex?: boolean;
+	publishedTime?: string;
+	modifiedTime?: string;
+	author?: string;
+	section?: string;
+}
+
+const {
+	title = "Best Eye Clinic in Kumasi, Ghana | Perfect Vision Eye Care",
+	description = "Perfect Vision Eye Care Clinic is the leading eye clinic in Kumasi, Ghana. We offer comprehensive eye examinations, glasses, contact lenses, DVLA eye tests, and specialist eye care services at KNUST Ayeduase. Book your appointment today!",
+	keywords = [],
+	image = "/images/og-default.jpg",
+	type = "website",
+	canonical,
+	noindex = false,
+	publishedTime,
+	modifiedTime,
+	author,
+	section,
+} = Astro.props;
+
+const siteUrl = "https://perfectvisioneyecare.com";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- Favicons -->
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.json" />
+		<meta name="theme-color" content="#da251d" />
+
+		<!-- Preconnect to important domains -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+		<link rel="dns-prefetch" href="https://www.google-analytics.com" />
+
+		<!-- Fonts with display swap for performance -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Generator -->
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+
+		<!-- SEO Meta Tags, Open Graph, Twitter, Schema Markup -->
+		<SEO
+			title={title}
+			description={description}
+			keywords={keywords}
+			image={image}
+			type={type}
+			canonical={canonical}
+			noindex={noindex}
+			publishedTime={publishedTime}
+			modifiedTime={modifiedTime}
+			author={author}
+			section={section}
+		/>
+
+		<!-- Additional SEO-critical tags -->
+		<meta name="format-detection" content="telephone=yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+		<meta name="apple-mobile-web-app-title" content="Perfect Vision" />
+
+		<!-- Sitemap reference -->
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<!-- RSS Feed for blog -->
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title="Perfect Vision Eye Care Blog"
+			href="/rss.xml"
+		/>
 	</head>
 	<body>
 		<slot />
+
+		<!-- Skip to content link for accessibility -->
+		<a href="#main-content" class="skip-link sr-only focus:not-sr-only"
+			>Skip to main content</a
+		>
+
+		<!-- Footer with structured data hints -->
+		<footer id="footer" class="bg-zinc-900 text-white py-16 lg:py-20">
+			<div class="container">
+				<div
+					class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12"
+				>
+					<!-- Company Info -->
+					<div>
+						<div class="flex items-center gap-3 mb-6">
+							<span class="font-heading font-bold text-xl"
+								>Perfect Vision</span
+							>
+						</div>
+						<p class="text-zinc-400 text-sm mb-6 leading-relaxed">
+							Leading eye care clinic in Kumasi, Ghana. Providing
+							comprehensive eye examinations, glasses, contact
+							lenses, and specialist eye care services since {
+								COMPANY_INFO.founded
+							}.
+						</p>
+						<div class="flex flex-wrap gap-3">
+							<span
+								class="text-xs font-semibold bg-brand/20 text-brand-light px-3 py-1 rounded-sm"
+								>HeFRA Licensed</span
+							>
+							<span
+								class="text-xs font-semibold bg-accent/20 text-accent-light px-3 py-1 rounded-sm"
+								>DVLA Approved</span
+							>
+						</div>
+					</div>
+
+					<!-- Quick Links -->
+					<div>
+						<h3
+							class="font-heading font-semibold text-base mb-6 text-white"
+						>
+							Quick Links
+						</h3>
+						<nav aria-label="Footer navigation">
+							<ul class="space-y-3 text-sm">
+								<li>
+									<a
+										href="/"
+										class="text-zinc-400 hover:text-brand transition-colors"
+										>Home</a
+									>
+								</li>
+								<li>
+									<a
+										href="/about"
+										class="text-zinc-400 hover:text-brand transition-colors"
+										>About Us</a
+									>
+								</li>
+								<li>
+									<a
+										href="/services"
+										class="text-zinc-400 hover:text-brand transition-colors"
+										>Our Services</a
+									>
+								</li>
+								<li>
+									<a
+										href="/blog"
+										class="text-zinc-400 hover:text-brand transition-colors"
+										>Eye Care Blog</a
+									>
+								</li>
+								<li>
+									<a
+										href="/contact"
+										class="text-zinc-400 hover:text-brand transition-colors"
+										>Contact Us</a
+									>
+								</li>
+							</ul>
+						</nav>
+					</div>
+
+					<!-- Services -->
+					<div>
+						<h3
+							class="font-heading font-semibold text-base mb-6 text-white"
+						>
+							Our Services
+						</h3>
+						<ul class="space-y-3 text-sm text-zinc-400">
+							<li>Comprehensive Eye Examination</li>
+							<li>Glasses & Contact Lenses</li>
+							<li>DVLA Eye Test</li>
+							<li>Paediatric Eye Care</li>
+							<li>Low Vision Assessment</li>
+							<li>Corporate Eye Screening</li>
+						</ul>
+					</div>
+
+					<!-- Contact Info -->
+					<div itemscope itemtype="https://schema.org/LocalBusiness">
+						<h3
+							class="font-heading font-semibold text-base mb-6 text-white"
+						>
+							Contact Us
+						</h3>
+						<address
+							class="not-italic text-sm space-y-4 text-zinc-400"
+						>
+							<p
+								itemprop="address"
+								itemscope
+								itemtype="https://schema.org/PostalAddress"
+							>
+								<span itemprop="streetAddress"
+									>{COMPANY_INFO.address}</span
+								><br />
+								<span itemprop="addressLocality">Kumasi</span>,
+								<span itemprop="addressRegion"
+									>Ashanti Region</span
+								><br />
+								<span itemprop="addressCountry">Ghana</span>
+							</p>
+							<p>
+								<a
+									href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}
+									itemprop="telephone"
+									class="hover:text-brand transition-colors block"
+								>
+									{COMPANY_INFO.phone}
+								</a>
+							</p>
+							<p>
+								<a
+									href={`tel:${COMPANY_INFO.altPhone.replace(/\s/g, "")}`}
+									class="hover:text-brand transition-colors block"
+								>
+									{COMPANY_INFO.altPhone}
+								</a>
+							</p>
+							<p>
+								<a
+									href={`mailto:${COMPANY_INFO.email}`}
+									itemprop="email"
+									class="hover:text-brand transition-colors"
+								>
+									{COMPANY_INFO.email}
+								</a>
+							</p>
+						</address>
+						<div class="mt-6">
+							<p class="text-zinc-400 text-sm">
+								<strong class="text-white"
+									>Opening Hours:</strong
+								><br />
+								{COMPANY_INFO.hours.weekdays}<br />
+								{COMPANY_INFO.hours.weekends}
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Copyright -->
+				<div
+					class="border-t border-zinc-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+				>
+					<p class="text-zinc-500 text-sm">
+						© {new Date().getFullYear()}
+						{COMPANY_INFO.name}. All rights reserved.
+					</p>
+					<p class="text-zinc-500 text-sm">
+						Best Eye Clinic in Kumasi, Ghana
+					</p>
+				</div>
+			</div>
+		</footer>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

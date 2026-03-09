@@ -1,0 +1,346 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/header";
+import { ArrowLeft } from "lucide-react";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("blog");
+    return posts.map((post) => ({
+        params: { slug: post.slug },
+        props: post,
+    }));
+}
+
+const post = Astro.props;
+const { Content, headings } = await post.render();
+
+const siteUrl = "https://perfectvisioneyecare.com";
+const articleUrl = `${siteUrl}/blog/${post.slug}`;
+
+// Calculate reading time (approx. 200 words per minute)
+const wordCount = post.body.split(/\s+/).length;
+const readingTime = Math.ceil(wordCount / 200);
+
+// Article Schema
+const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": articleUrl,
+    },
+    headline: post.data.title,
+    description: post.data.description,
+    image: post.data.heroImage,
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified:
+        post.data.updatedDate?.toISOString() || post.data.pubDate.toISOString(),
+    author: {
+        "@type": "Person",
+        name: post.data.author,
+        url: siteUrl,
+    },
+    publisher: {
+        "@type": "Organization",
+        name: "Perfect Vision Eye Care Clinic",
+        logo: {
+            "@type": "ImageObject",
+            url: `${siteUrl}/logo.jpeg`,
+            width: 200,
+            height: 200,
+        },
+    },
+    articleSection: post.data.category,
+    wordCount: wordCount,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    keywords: [
+        post.data.category.toLowerCase(),
+        "eye care",
+        "vision health",
+        "optometry",
+        "kumasi",
+        "ghana",
+        "eye clinic",
+    ].join(", "),
+};
+
+// Breadcrumb Schema
+const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: siteUrl,
+        },
+        {
+            "@type": "ListItem",
+            position: 2,
+            name: "Eye Care Blog",
+            item: `${siteUrl}/blog`,
+        },
+        {
+            "@type": "ListItem",
+            position: 3,
+            name: post.data.title,
+            item: articleUrl,
+        },
+    ],
+};
+
+// Generate keywords from title and category
+const articleKeywords = [
+    post.data.title.toLowerCase(),
+    post.data.category.toLowerCase(),
+    "eye care article",
+    "eye health tips",
+    "vision care",
+    "optometry blog kumasi",
+    "eye clinic blog ghana",
+    "perfect vision eye care",
+];
+---
+
+<Layout
+    title={`${post.data.title} | Eye Care Blog | Perfect Vision Kumasi`}
+    description={post.data.description}
+    keywords={articleKeywords}
+    image={post.data.heroImage}
+    type="article"
+    canonical={articleUrl}
+    publishedTime={post.data.pubDate.toISOString()}
+    modifiedTime={post.data.updatedDate?.toISOString() ||
+        post.data.pubDate.toISOString()}
+    author={post.data.author}
+    section={post.data.category}
+>
+    <Header client:load />
+    <main id="main-content" class="bg-white min-h-screen pt-20">
+        <!-- Hero Section with optimized image -->
+        <div
+            class="relative h-[50vh] min-h-[400px] w-full overflow-hidden bg-zinc-900"
+        >
+            <img
+                src={post.data.heroImage}
+                alt={`Featured image for: ${post.data.title}`}
+                class="w-full h-full object-cover opacity-60"
+                loading="eager"
+                fetchpriority="high"
+            />
+            <div
+                class="absolute inset-0 bg-gradient-to-t from-zinc-900/90 via-zinc-900/40 to-transparent"
+            >
+            </div>
+
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="container px-4 text-center">
+                    <div class="max-w-4xl mx-auto">
+                        <!-- Breadcrumb -->
+                        <nav aria-label="Breadcrumb" class="mb-8">
+                            <ol
+                                class="flex items-center justify-center gap-2 text-sm text-zinc-300"
+                            >
+                                <li>
+                                    <a
+                                        href="/"
+                                        class="hover:text-white transition-colors"
+                                        >Home</a
+                                    >
+                                </li>
+                                <li><span class="mx-2">/</span></li>
+                                <li>
+                                    <a
+                                        href="/blog"
+                                        class="hover:text-white transition-colors"
+                                        >Blog</a
+                                    >
+                                </li>
+                                <li><span class="mx-2">/</span></li>
+                                <li
+                                    class="text-white font-medium truncate max-w-[200px]"
+                                    aria-current="page"
+                                >
+                                    {post.data.title}
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <div
+                            class="flex items-center justify-center gap-4 text-xs font-bold text-white uppercase tracking-widest mb-6"
+                        >
+                            <span class="bg-brand px-3 py-1 rounded-sm">
+                                {post.data.category}
+                            </span>
+                            <span>•</span>
+                            <time datetime={post.data.pubDate.toISOString()}>
+                                {
+                                    post.data.pubDate.toLocaleDateString(
+                                        "en-US",
+                                        {
+                                            month: "long",
+                                            day: "numeric",
+                                            year: "numeric",
+                                        },
+                                    )
+                                }
+                            </time>
+                        </div>
+
+                        <h1
+                            class="text-3xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight mb-8"
+                        >
+                            {post.data.title}
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article
+            class="container px-4 py-16 lg:py-24"
+            itemscope
+            itemtype="https://schema.org/Article"
+        >
+            <meta itemprop="headline" content={post.data.title} />
+            <meta itemprop="description" content={post.data.description} />
+            <meta
+                itemprop="datePublished"
+                content={post.data.pubDate.toISOString()}
+            />
+            <meta
+                itemprop="dateModified"
+                content={post.data.updatedDate?.toISOString() ||
+                    post.data.pubDate.toISOString()}
+            />
+            <link itemprop="mainEntityOfPage" href={articleUrl} />
+
+            <div class="max-w-3xl mx-auto">
+                <!-- Article Meta -->
+                <div
+                    class="flex flex-wrap items-center justify-between border-b border-zinc-100 pb-10 mb-12 gap-6"
+                >
+                    <div
+                        class="flex items-center gap-4"
+                        itemprop="author"
+                        itemscope
+                        itemtype="https://schema.org/Person"
+                    >
+                        <div
+                            class="w-12 h-12 bg-zinc-100 flex items-center justify-center text-lg font-bold text-zinc-500 rounded-full"
+                        >
+                            {post.data.author.charAt(0)}
+                        </div>
+                        <div>
+                            <p
+                                class="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-0.5"
+                            >
+                                Written by
+                            </p>
+                            <p class="font-bold text-zinc-900" itemprop="name">
+                                {post.data.author}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6">
+                        <div class="text-right hidden sm:block">
+                            <p
+                                class="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-0.5"
+                            >
+                                Reading Time
+                            </p>
+                            <p class="font-bold text-zinc-900">
+                                {readingTime} min read
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table of Contents -->
+                {
+                    headings.length > 0 && (
+                        <nav
+                            class="mb-12 p-8 bg-zinc-50 border border-zinc-100 rounded-sm"
+                            aria-label="Table of contents"
+                        >
+                            <h2 class="text-sm font-bold text-zinc-900 uppercase tracking-widest mb-4">
+                                In This Article
+                            </h2>
+                            <ul class="space-y-3">
+                                {headings
+                                    .filter((h) => h.depth <= 3)
+                                    .map((heading) => (
+                                        <li
+                                            class={`${heading.depth === 3 ? "ml-4" : ""}`}
+                                        >
+                                            <a
+                                                href={`#${heading.slug}`}
+                                                class="text-zinc-600 hover:text-brand transition-colors text-sm font-medium"
+                                            >
+                                                {heading.text}
+                                            </a>
+                                        </li>
+                                    ))}
+                            </ul>
+                        </nav>
+                    )
+                }
+
+                <!-- Content -->
+                <div class="blog-content max-w-none" itemprop="articleBody">
+                    <Content />
+                </div>
+
+                <!-- Article Footer with CTA -->
+                <aside
+                    class="mt-16 p-8 md:p-12 bg-zinc-900 text-white rounded-sm text-center"
+                >
+                    <h2 class="text-2xl font-bold mb-4">
+                        Need Professional Eye Care?
+                    </h2>
+                    <p
+                        class="text-zinc-400 mb-8 max-w-lg mx-auto leading-relaxed"
+                    >
+                        If you have questions about your eye health or need a
+                        comprehensive eye examination, visit Perfect Vision Eye
+                        Care Clinic in Kumasi.
+                    </p>
+                    <a
+                        href="/#appointment"
+                        class="btn-primary border-transparent"
+                    >
+                        Book an Appointment
+                    </a>
+                </aside>
+
+                <!-- Back to Blog -->
+                <div class="mt-16 pt-10 border-t border-zinc-100">
+                    <a
+                        href="/blog"
+                        class="inline-flex items-center gap-3 text-zinc-900 font-bold hover:text-brand transition-colors group"
+                    >
+                        <ArrowLeft
+                            size={20}
+                            className="group-hover:-translate-x-1 transition-transform"
+                        />
+                        BACK TO EYE CARE BLOG
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Article-specific Schema -->
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify(articleSchema)}
+    />
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify(breadcrumbSchema)}
+    />
+</Layout>

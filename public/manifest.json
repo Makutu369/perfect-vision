@@ -1,0 +1,56 @@
+{
+    "name": "Perfect Vision Eye Care Clinic",
+    "short_name": "Perfect Vision",
+    "description": "Leading eye care clinic in Kumasi, Ghana offering comprehensive eye examinations, glasses, contact lenses, DVLA eye tests, and specialist eye care services.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#da251d",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "lang": "en",
+    "categories": [
+        "medical",
+        "health",
+        "business"
+    ],
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "32x32",
+            "type": "image/x-icon"
+        },
+        {
+            "src": "/logo.jpeg",
+            "sizes": "192x192",
+            "type": "image/jpeg",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [],
+    "shortcuts": [
+        {
+            "name": "Book Appointment",
+            "short_name": "Appointment",
+            "description": "Book an eye examination appointment",
+            "url": "/#appointment",
+            "icons": []
+        },
+        {
+            "name": "Our Services",
+            "short_name": "Services",
+            "description": "View our eye care services",
+            "url": "/#services",
+            "icons": []
+        },
+        {
+            "name": "Eye Care Blog",
+            "short_name": "Blog",
+            "description": "Read our eye health articles",
+            "url": "/blog",
+            "icons": []
+        }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false
+}

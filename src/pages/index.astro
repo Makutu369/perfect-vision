@@ -1,11 +1,214 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header";
+import Hero from "../components/hero";
+import FeatureIcons from "../components/feature-icon";
+import AboutSection from "../components/about";
+import ServicesSection from "../components/services-section";
+import AppointmentForm from "../components/appointment-form";
+import BlogAndTestimonial from "../components/blog-and-testimonials";
+import CTAStrip from "../components/cta-strip";
+import MapSection from "../components/map-section";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Homepage-specific SEO data
+const seoData = {
+	title: "Best Eye Clinic in Kumasi, Ghana | Perfect Vision Eye Care Clinic",
+	description:
+		"Perfect Vision Eye Care is the #1 rated eye clinic in Kumasi, Ghana. We offer comprehensive eye exams, glasses, contact lenses, DVLA eye tests, and specialist eye care at KNUST Ayeduase. Book your appointment today! ☎ 054 748 4611",
+	keywords: [
+		"eye clinic kumasi",
+		"eye clinics in kumasi",
+		"best eye clinic in kumasi",
+		"eye care kumasi",
+		"optician kumasi",
+		"optometrist kumasi",
+		"eye doctor kumasi",
+		"eye test kumasi",
+		"eye examination kumasi",
+		"glasses kumasi",
+		"spectacles kumasi",
+		"contact lenses kumasi",
+		"DVLA eye test kumasi",
+		"eye clinics in ghana",
+		"best eye clinics in ghana",
+		"eye specialist kumasi",
+		"paediatric eye care kumasi",
+		"children eye test kumasi",
+		"corporate eye screening kumasi",
+		"KNUST eye clinic",
+		"Ayeduase eye care",
+		"perfect vision kumasi",
+		"eye health kumasi",
+		"vision care ghana",
+		"affordable eye care kumasi",
+		"licensed eye clinic kumasi",
+		"HeFRA approved eye clinic",
+	],
+	image: "/images/og-home.jpg",
+};
+
+// FAQ Schema for homepage
+const faqSchema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: [
+		{
+			"@type": "Question",
+			name: "Where is the best eye clinic in Kumasi?",
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: "Perfect Vision Eye Care Clinic is widely considered one of the best eye clinics in Kumasi, Ghana. Located at KNUST Ayeduase, near Laud K. Pharmacy (Hydes Hostel), we offer comprehensive eye examinations, glasses, contact lenses, and specialist eye care services. We are licensed by HeFRA and approved for DVLA eye tests.",
+			},
+		},
+		{
+			"@type": "Question",
+			name: "What services does Perfect Vision Eye Care offer?",
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: "We offer a wide range of eye care services including: Comprehensive Eye Examinations, Glasses and Contact Lens Fitting, DVLA Eye Tests, Paediatric Eye Care, Low Vision Assessment, Binocular Vision Assessment, Corporate Eye Screening, and more. We also stock quality designer spectacle frames, sunglasses, and contact lens solutions.",
+			},
+		},
+		{
+			"@type": "Question",
+			name: "What are the opening hours of Perfect Vision Eye Care?",
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: "Our opening hours are: Monday to Friday: 8am to 6pm, and Saturday: 9am to 3pm. We are closed on Sundays and public holidays.",
+			},
+		},
+		{
+			"@type": "Question",
+			name: "How can I book an eye examination appointment in Kumasi?",
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: "You can book an appointment at Perfect Vision Eye Care by calling us at 054 748 4611 or 050 310 5367, or by using our online appointment form on our website. Walk-ins are also welcome during our opening hours.",
+			},
+		},
+		{
+			"@type": "Question",
+			name: "Does Perfect Vision Eye Care accept health insurance?",
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: "Yes, Perfect Vision Eye Care accepts private health insurance. Please contact us or visit our clinic with your insurance details for verification.",
+			},
+		},
+		{
+			"@type": "Question",
+			name: "Is Perfect Vision an approved DVLA eye test center?",
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: "Yes, Perfect Vision Eye Care is an approved DVLA Eye Test Center in Kumasi. We can conduct the eye examinations required for your driver's license application or renewal.",
+			},
+		},
+	],
+};
+
+// Service Schema
+const serviceSchema = {
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	itemListElement: [
+		{
+			"@type": "ListItem",
+			position: 1,
+			item: {
+				"@type": "Service",
+				name: "Comprehensive Eye Examination",
+				description:
+					"Complete eye health assessment including vision testing, eye pressure measurement, and retinal examination in Kumasi",
+				provider: {
+					"@type": "LocalBusiness",
+					name: "Perfect Vision Eye Care Clinic",
+				},
+				areaServed: "Kumasi, Ghana",
+			},
+		},
+		{
+			"@type": "ListItem",
+			position: 2,
+			item: {
+				"@type": "Service",
+				name: "DVLA Eye Test Kumasi",
+				description:
+					"Approved DVLA eye testing center for driver's license requirements in Kumasi, Ashanti Region",
+				provider: {
+					"@type": "LocalBusiness",
+					name: "Perfect Vision Eye Care Clinic",
+				},
+				areaServed: "Kumasi, Ghana",
+			},
+		},
+		{
+			"@type": "ListItem",
+			position: 3,
+			item: {
+				"@type": "Service",
+				name: "Glasses and Spectacles Kumasi",
+				description:
+					"Quality designer spectacle frames, prescription glasses, and sunglasses in Kumasi",
+				provider: {
+					"@type": "LocalBusiness",
+					name: "Perfect Vision Eye Care Clinic",
+				},
+				areaServed: "Kumasi, Ghana",
+			},
+		},
+		{
+			"@type": "ListItem",
+			position: 4,
+			item: {
+				"@type": "Service",
+				name: "Contact Lens Services",
+				description:
+					"Professional contact lens fitting, assessment, and solutions in Kumasi",
+				provider: {
+					"@type": "LocalBusiness",
+					name: "Perfect Vision Eye Care Clinic",
+				},
+				areaServed: "Kumasi, Ghana",
+			},
+		},
+		{
+			"@type": "ListItem",
+			position: 5,
+			item: {
+				"@type": "Service",
+				name: "Paediatric Eye Care",
+				description:
+					"Specialized children's eye examinations and care in Kumasi, Ghana",
+				provider: {
+					"@type": "LocalBusiness",
+					name: "Perfect Vision Eye Care Clinic",
+				},
+				areaServed: "Kumasi, Ghana",
+			},
+		},
+	],
+};
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title={seoData.title}
+	description={seoData.description}
+	keywords={seoData.keywords}
+	image={seoData.image}
+>
+	<Header client:load />
+	<main id="main-content">
+		<Hero />
+		<FeatureIcons />
+		<AboutSection />
+		<ServicesSection />
+		<AppointmentForm client:load />
+		<BlogAndTestimonial client:load />
+		<CTAStrip />
+		<MapSection client:visible />
+	</main>
+
+	<!-- Homepage-specific Schema -->
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	<script
+		type="application/ld+json"
+		set:html={JSON.stringify(serviceSchema)}
+	/>
 </Layout>
