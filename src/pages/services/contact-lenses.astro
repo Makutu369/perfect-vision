@@ -169,7 +169,7 @@ const whoCanWear = [
 const faqs = [
     {
         question: "How much do contact lenses cost in Kumasi?",
-        answer: "Contact lens prices vary by type and brand. Daily disposables start from approximately GH₵ 150 per box (30 lenses). Monthly lenses start from GH₵ 100 per box (6 lenses). We offer competitive pricing and package deals for regular wearers.",
+        answer: "Contact lens prices vary by type and brand. Contact us at 054 748 4611 for our current pricing. We offer competitive pricing and package deals for regular wearers.",
     },
     {
         question: "Do I need a prescription to buy contact lenses?",
@@ -208,9 +208,6 @@ const structuredData = {
     },
     "offers": {
         "@type": "AggregateOffer",
-        "lowPrice": "100",
-        "highPrice": "500",
-        "priceCurrency": "GHS",
         "offerCount": "30+",
         "availability": "https://schema.org/InStock",
     },
@@ -534,6 +531,37 @@ const faqStructuredData = {
                             </div>
                         </details>
                     ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Services -->
+        <section class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">More Services</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Explore our other services</h2>
+                    <p class="text-zinc-600 text-lg">Complete your eye care journey with our full range of services.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <a href="/services/eye-examination" class="flex items-center gap-6 p-8 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/30 hover:shadow-lg transition-all group">
+                        <div class="w-14 h-14 bg-brand/10 text-brand rounded-xl flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                            <Eye size={28} stroke-width={1.5} />
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-xl mb-1 group-hover:text-brand transition-colors">Eye Examination</h3>
+                            <p class="text-zinc-600 text-sm">Comprehensive eye health assessment with advanced diagnostics.</p>
+                        </div>
+                    </a>
+                    <a href="/services/glasses-spectacles" class="flex items-center gap-6 p-8 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/30 hover:shadow-lg transition-all group">
+                        <div class="w-14 h-14 bg-brand/10 text-brand rounded-xl flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                            <Sparkles size={28} stroke-width={1.5} />
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-xl mb-1 group-hover:text-brand transition-colors">Glasses & Spectacles</h3>
+                            <p class="text-zinc-600 text-sm">Premium frames and quality lenses with expert fitting.</p>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>

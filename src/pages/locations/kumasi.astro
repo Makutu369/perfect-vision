@@ -483,6 +483,41 @@ const directions = [
             </div>
         </section>
 
+        <!-- Nearby Areas -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="label mb-3 block">Nearby Areas</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">
+                        Specific Location Pages
+                    </h2>
+                    <p class="text-zinc-600 leading-relaxed">
+                        Find detailed directions and information for specific areas near our clinic.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 max-w-3xl mx-auto">
+                    <a href="/locations/knust" class="flex items-center gap-4 p-5 rounded-xl bg-white border border-zinc-100 hover:border-brand/30 hover:shadow-md transition-all group">
+                        <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                            <MapPin size={18} />
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-zinc-900 text-sm group-hover:text-brand transition-colors">KNUST Campus</h4>
+                            <p class="text-zinc-500 text-xs">5 min walk from campus</p>
+                        </div>
+                    </a>
+                    <a href="/locations/ayeduase" class="flex items-center gap-4 p-5 rounded-xl bg-white border border-zinc-100 hover:border-brand/30 hover:shadow-md transition-all group">
+                        <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                            <MapPin size={18} />
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-zinc-900 text-sm group-hover:text-brand transition-colors">Ayeduase</h4>
+                            <p class="text-zinc-500 text-xs">Our home neighborhood</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- FAQ Section -->
         <section class="section-md bg-white">
             <div class="container">

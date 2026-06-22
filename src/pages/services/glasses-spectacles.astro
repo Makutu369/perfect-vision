@@ -18,7 +18,8 @@ import {
     Ruler,
     Heart,
     Wallet,
-    Star
+    Star,
+    Eye
 } from "lucide-react";
 
 const seoData = {
@@ -74,22 +75,18 @@ const lensTypes = [
     {
         title: "Single Vision Lenses",
         description: "Corrects one field of vision — distance or near. Ideal for most common refractive errors including myopia and hyperopia.",
-        priceRange: "From GH₵ 200",
     },
     {
         title: "Bifocal Lenses",
         description: "Two distinct zones for distance and near vision. A visible line separates the two powers. Great for presbyopia.",
-        priceRange: "From GH₵ 350",
     },
     {
         title: "Progressive Lenses",
         description: "Seamless transition between distance, intermediate, and near vision with no visible lines. The most advanced multifocal option.",
-        priceRange: "From GH₵ 600",
     },
     {
         title: "Computer / Blue Light Lenses",
         description: "Designed for heavy screen users. Filters harmful blue light and reduces digital eye strain and fatigue.",
-        priceRange: "From GH₵ 250",
     },
 ];
 
@@ -125,7 +122,7 @@ const fittingProcess = [
 const faqs = [
     {
         question: "How much do glasses cost at Perfect Vision?",
-        answer: "Our glasses packages start from GH₵ 300 for single vision lenses with a frame. Bifocal and progressive lens packages start from GH₵ 500 and GH₵ 800 respectively. We have options for every budget.",
+        answer: "We have options for every budget. Contact us at 054 748 4611 for our current pricing and package deals.",
     },
     {
         question: "How long does it take to get my glasses?",
@@ -160,9 +157,6 @@ const structuredData = {
     },
     "offers": {
         "@type": "AggregateOffer",
-        "lowPrice": "300",
-        "highPrice": "2000",
-        "priceCurrency": "GHS",
         "offerCount": "50+",
         "availability": "https://schema.org/InStock",
     },
@@ -304,8 +298,8 @@ const faqStructuredData = {
                             <Wallet size={24} />
                         </div>
                         <div>
-                            <div class="text-2xl font-bold">From GH₵ 300</div>
-                            <div class="text-brand-light text-sm">Affordable Packages</div>
+                            <div class="text-2xl font-bold">Affordable</div>
+                            <div class="text-brand-light text-sm">For Every Budget</div>
                         </div>
                     </div>
                 </div>
@@ -351,7 +345,6 @@ const faqStructuredData = {
                         <div class="p-8 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/20 transition-colors">
                             <div class="flex items-start justify-between mb-4">
                                 <h4 class="font-bold text-zinc-900 text-xl">{lens.title}</h4>
-                                <span class="text-brand font-bold text-sm bg-brand/10 px-3 py-1 rounded-full whitespace-nowrap">{lens.priceRange}</span>
                             </div>
                             <p class="text-zinc-600 leading-relaxed">{lens.description}</p>
                         </div>
@@ -457,6 +450,37 @@ const faqStructuredData = {
                             </div>
                         </details>
                     ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Services -->
+        <section class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">More Services</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Explore our other services</h2>
+                    <p class="text-zinc-600 text-lg">Complete your eye care journey with our full range of services.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <a href="/services/eye-examination" class="flex items-center gap-6 p-8 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/30 hover:shadow-lg transition-all group">
+                        <div class="w-14 h-14 bg-brand/10 text-brand rounded-xl flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                            <Eye size={28} stroke-width={1.5} />
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-xl mb-1 group-hover:text-brand transition-colors">Eye Examination</h3>
+                            <p class="text-zinc-600 text-sm">Comprehensive eye health assessment with advanced diagnostics.</p>
+                        </div>
+                    </a>
+                    <a href="/services/contact-lenses" class="flex items-center gap-6 p-8 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/30 hover:shadow-lg transition-all group">
+                        <div class="w-14 h-14 bg-brand/10 text-brand rounded-xl flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
+                            <Heart size={28} stroke-width={1.5} />
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-zinc-900 text-xl mb-1 group-hover:text-brand transition-colors">Contact Lenses</h3>
+                            <p class="text-zinc-600 text-sm">Professional fitting for daily, weekly & monthly lenses.</p>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
