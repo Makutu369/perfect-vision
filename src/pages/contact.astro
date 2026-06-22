@@ -6,10 +6,6 @@ import {
     Phone,
     Mail,
     MapPin,
-    Clock,
-    Facebook,
-    Instagram,
-    Twitter,
 } from "lucide-react";
 import { COMPANY_INFO } from "../constants";
 
@@ -35,37 +31,27 @@ const seoData = {
 >
     <Header client:load />
 
-    <main id="main-content" class="bg-white min-h-screen pt-20">
+    <main id="main-content" class="bg-white min-h-screen">
         <!-- Breadcrumb -->
-        <div class="bg-zinc-50 border-b border-zinc-100">
-            <nav aria-label="Breadcrumb" class="container py-4">
-                <ol class="flex items-center gap-2 text-sm text-zinc-500">
-                    <li>
-                        <a href="/" class="hover:text-brand transition-colors"
-                            >Home</a
-                        >
-                    </li>
-                    <li><span class="text-zinc-300">/</span></li>
-                    <li class="text-zinc-900 font-medium" aria-current="page">
-                        Contact Us
-                    </li>
+        <div class="bg-slate-50 border-b border-slate-100">
+            <nav aria-label="Breadcrumb" class="container py-3">
+                <ol class="flex items-center gap-1.5 text-xs text-text-muted">
+                    <li><a href="/" class="hover:text-brand transition-colors">Home</a></li>
+                    <li><span class="text-slate-300">/</span></li>
+                    <li class="text-text-main font-medium" aria-current="page">Contact Us</li>
                 </ol>
             </nav>
         </div>
 
         <!-- Hero Section -->
-        <section class="section-md bg-white">
+        <section class="py-12 md:py-16 bg-white">
             <div class="container">
-                <div class="max-w-4xl">
-                    <span class="label mb-4 block">Get In Touch</span>
-                    <h1
-                        class="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-6 leading-tight"
-                    >
+                <div class="max-w-3xl">
+                    <span class="label mb-3 block">Get In Touch</span>
+                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-text-main mb-4 leading-tight">
                         We're Here to Help
                     </h1>
-                    <p
-                        class="text-zinc-600 text-lg md:text-xl leading-relaxed max-w-2xl"
-                    >
+                    <p class="text-text-muted text-base md:text-lg leading-relaxed max-w-xl">
                         Have questions about our services or want to book an
                         appointment? The team at Perfect Vision Eye Care Clinic
                         is ready to assist you.
@@ -75,77 +61,48 @@ const seoData = {
         </section>
 
         <!-- Contact Grid -->
-        <section class="pb-20 lg:pb-32">
+        <section class="pb-16 lg:pb-24">
             <div class="container">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Contact Information Cards -->
-                    <div class="space-y-6 lg:col-span-1">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Contact Cards -->
+                    <div class="space-y-4 lg:col-span-1">
                         <!-- Phone -->
-                        <div
-                            class="bg-zinc-50 p-8 rounded-sm border border-zinc-100 hover:shadow-md transition-shadow"
-                        >
-                            <div
-                                class="w-10 h-10 bg-brand text-white flex items-center justify-center rounded-sm mb-4"
-                            >
-                                <Phone size={20} />
+                        <div class="bg-white p-6 rounded-xl border border-slate-100 hover:bg-brand-light/30 transition-colors duration-200">
+                            <div class="w-10 h-10 bg-brand-light text-brand flex items-center justify-center rounded-full mb-3">
+                                <Phone size={18} />
                             </div>
-                            <h3 class="font-bold text-zinc-900 mb-2">Phone</h3>
-                            <p class="text-sm text-zinc-600 mb-3">
-                                Mon-Fri from 8am to 6pm
-                            </p>
-                            <div class="space-y-1">
-                                <a
-                                    href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}
-                                    class="block font-medium text-brand hover:underline"
-                                >
+                            <h3 class="font-bold text-text-main text-sm mb-1">Phone</h3>
+                            <p class="text-xs text-text-muted mb-2">Mon-Fri from 8am to 6pm</p>
+                            <div class="space-y-0.5">
+                                <a href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`} class="block font-medium text-brand text-sm hover:underline">
                                     {COMPANY_INFO.phone}
                                 </a>
-                                <a
-                                    href={`tel:${COMPANY_INFO.altPhone.replace(/\s/g, "")}`}
-                                    class="block font-medium text-brand hover:underline"
-                                >
+                                <a href={`tel:${COMPANY_INFO.altPhone.replace(/\s/g, "")}`} class="block font-medium text-brand text-sm hover:underline">
                                     {COMPANY_INFO.altPhone}
                                 </a>
                             </div>
                         </div>
 
                         <!-- Email -->
-                        <div
-                            class="bg-zinc-50 p-8 rounded-sm border border-zinc-100 hover:shadow-md transition-shadow"
-                        >
-                            <div
-                                class="w-10 h-10 bg-zinc-900 text-white flex items-center justify-center rounded-sm mb-4"
-                            >
-                                <Mail size={20} />
+                        <div class="bg-white p-6 rounded-xl border border-slate-100 hover:bg-brand-light/30 transition-colors duration-200">
+                            <div class="w-10 h-10 bg-brand text-white flex items-center justify-center rounded-full mb-3">
+                                <Mail size={18} />
                             </div>
-                            <h3 class="font-bold text-zinc-900 mb-2">Email</h3>
-                            <p class="text-sm text-zinc-600 mb-3">
-                                For general inquiries
-                            </p>
-                            <a
-                                href={`mailto:${COMPANY_INFO.email}`}
-                                class="font-medium text-brand hover:underline break-all"
-                            >
+                            <h3 class="font-bold text-text-main text-sm mb-1">Email</h3>
+                            <p class="text-xs text-text-muted mb-2">For general inquiries</p>
+                            <a href={`mailto:${COMPANY_INFO.email}`} class="font-medium text-brand text-sm hover:underline break-all">
                                 {COMPANY_INFO.email}
                             </a>
                         </div>
 
                         <!-- Location -->
-                        <div
-                            class="bg-zinc-50 p-8 rounded-sm border border-zinc-100 hover:shadow-md transition-shadow"
-                        >
-                            <div
-                                class="w-10 h-10 bg-zinc-900 text-white flex items-center justify-center rounded-sm mb-4"
-                            >
-                                <MapPin size={20} />
+                        <div class="bg-white p-6 rounded-xl border border-slate-100 hover:bg-brand-light/30 transition-colors duration-200">
+                            <div class="w-10 h-10 bg-brand text-white flex items-center justify-center rounded-full mb-3">
+                                <MapPin size={18} />
                             </div>
-                            <h3 class="font-bold text-zinc-900 mb-2">
-                                Location
-                            </h3>
-                            <p class="text-zinc-600 font-medium">
-                                KNUST Ayeduase
-                            </p>
-                            <p class="text-sm text-zinc-500 mt-1">
+                            <h3 class="font-bold text-text-main text-sm mb-1">Location</h3>
+                            <p class="text-text-main font-medium text-sm">KNUST Ayeduase</p>
+                            <p class="text-xs text-text-muted mt-1">
                                 Near Laud K. Pharmacy<br />
                                 (Hydes Hostel)<br />
                                 Kumasi, Ghana
@@ -154,9 +111,7 @@ const seoData = {
                     </div>
 
                     <!-- Map -->
-                    <div
-                        class="lg:col-span-2 h-full min-h-[400px] bg-zinc-100 rounded-sm overflow-hidden relative border border-zinc-200"
-                    >
+                    <div class="lg:col-span-2 h-full min-h-[350px] bg-slate-100 rounded-xl overflow-hidden relative border border-slate-200">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.6!2d-1.5626!3d6.6885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDEnMTguNiJOIDHCsDMzJzQ1LjQiVw!5e0!3m2!1sen!2sgh!4v1234567890"
                             width="100%"
@@ -173,7 +128,6 @@ const seoData = {
             </div>
         </section>
 
-        <!-- Appointment Form Section -->
         <AppointmentForm client:visible />
     </main>
 </Layout>

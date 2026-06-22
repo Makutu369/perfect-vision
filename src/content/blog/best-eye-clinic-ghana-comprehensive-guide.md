@@ -1,7 +1,7 @@
 ---
 title: "The Best Eye Clinic in Ghana: A Comprehensive Guide to Quality Vision Care"
 description: "Discover the best eye clinics in Ghana, from Accra to Kumasi. Learn about HeFRA standards, common eye diseases like Glaucoma and Cataracts, and how to choose the right specialist for your family's eye health."
-pubDate: 2026-02-04
+pubDate: 02-04
 heroImage: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1200"
 category: "Eye Health"
 author: "Perfect Vision Editorial"
@@ -108,7 +108,7 @@ Not every "good" clinic is the "best" for *you*. Use this checklist:
 
 ## 7. The Perfect Vision Difference: Why We Lead in Kumasi
 
-At **Perfect Vision Eye Care Clinic**, we don’t just "test eyes." We provide a vision for your future. Our clinic was established in 2018 with a single mission: to bring world-class eye standards to the people of Kumasi without the "big hospital" wait times.
+At **Perfect Vision Eye Care Clinic**, we don’t just "test eyes." We provide a vision for your future. Our clinic was established with a single mission: to bring world-class eye standards to the people of Kumasi without the "big hospital" wait times.
 
 ### Our Specialized Services:
 *   **Comprehensive Family Exams:** We go beyond the "letters on a chart" to check the physical health of the retina and the pressure within the globe.

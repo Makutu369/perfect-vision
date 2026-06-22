@@ -1,0 +1,545 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header";
+import CTAStrip from "../components/cta-strip";
+import AppointmentForm from "../components/appointment-form";
+import { COMPANY_INFO } from "../constants";
+import {
+    CheckCircle2,
+    Phone,
+    MapPin,
+    Clock,
+    ChevronDown,
+    Shield,
+    CreditCard,
+    Eye,
+    FileText,
+} from "lucide-react";
+
+const seoData = {
+    title: "Health Insurance Accepted | GAB, ACE, Cosmopolitan, Vitality & Phoenix | Perfect Vision Eye Care Kumasi",
+    description:
+        "Perfect Vision Eye Care Clinic in Kumasi accepts GAB, ACE, Cosmopolitan, Vitality and Phoenix Health Insurance. Use your private health insurance for comprehensive eye exams, glasses, and contact lenses. Book your appointment today!",
+    keywords: [
+        "health insurance kumasi",
+        "GAB health insurance kumasi",
+        "ACE health insurance kumasi",
+        "Cosmopolitan health insurance kumasi",
+        "Vitality health insurance kumasi",
+        "Phoenix health insurance kumasi",
+        "private health insurance eye clinic",
+        "eye clinic insurance kumasi",
+        "eye care insurance ghana",
+        "insurance accepted eye clinic kumasi",
+        "health insurance eye examination",
+    ],
+};
+
+const acceptedInsurance = [
+    {
+        name: "GAB Health Insurance",
+        image: "/GAB health insurance.png",
+        alt: "GAB Health Insurance logo",
+        description:
+            "We accept GAB Health Insurance for comprehensive eye care services. Use your GAB policy for eye examinations, prescription glasses, contact lenses, and more.",
+        coverage: [
+            "Comprehensive Eye Examinations",
+            "Prescription Glasses & Frames",
+            "Contact Lens Fitting",
+            "Follow-up Consultations",
+        ],
+    },
+    {
+        name: "ACE Health Insurance",
+        image: "/Ace health insurance.png",
+        alt: "ACE Health Insurance logo",
+        description:
+            "Perfect Vision accepts ACE Health Insurance for a wide range of optical services. Present your ACE insurance card at our clinic to access quality eye care.",
+        coverage: [
+            "Eye Health Assessments",
+            "Glasses & Spectacles",
+            "Contact Lens Services",
+            "Specialist Referrals",
+        ],
+    },
+    {
+        name: "Cosmopolitan Health Insurance",
+        image: "/Cosmopolitan health insurance.png",
+        alt: "Cosmopolitan Health Insurance logo",
+        description:
+            "We are an approved provider for Cosmopolitan Health Insurance. Use your Cosmopolitan policy for professional eye care services and quality eyewear.",
+        coverage: [
+            "Routine Eye Examinations",
+            "Prescription Glasses",
+            "Contact Lens Fitting",
+            "Emergency Eye Care",
+        ],
+    },
+    {
+        name: "Vitality Health Insurance",
+        image: "/Vitality health insurance.png",
+        alt: "Vitality Health Insurance logo",
+        description:
+            "Perfect Vision accepts Vitality Health Insurance. Enjoy comprehensive eye care benefits including exams, glasses, and contact lenses with your Vitality plan.",
+        coverage: [
+            "Comprehensive Eye Exams",
+            "Designer Frames & Lenses",
+            "Contact Lens Assessments",
+            "Follow-up Care",
+        ],
+    },
+    {
+        name: "Phoenix Health Insurance",
+        image: "/Phoenix health insurance.png",
+        alt: "Phoenix Health Insurance logo",
+        description:
+            "We accept Phoenix Health Insurance for a full range of eye care services. Present your Phoenix insurance card at our clinic for quality, affordable vision care.",
+        coverage: [
+            "Eye Health Check-ups",
+            "Prescription Glasses",
+            "Contact Lens Services",
+            "Specialist Consultations",
+        ],
+    },
+];
+
+const steps = [
+    {
+        title: "Bring Your Insurance Card",
+        description: "Present your GAB, ACE, Cosmopolitan, Vitality or Phoenix Health Insurance card at our reception.",
+    },
+    {
+        title: "Verification",
+        description: "Our team will verify your coverage and explain any applicable terms.",
+    },
+    {
+        title: "Receive Eye Care",
+        description: "Enjoy comprehensive eye care services covered by your insurance plan.",
+    },
+];
+
+const benefits = [
+    {
+        title: "Insurance Providers",
+        description: "5 Accepted",
+        icon: Shield,
+    },
+    {
+        title: "Quick Verification",
+        description: "Instant check",
+        icon: CreditCard,
+    },
+    {
+        title: "Full Eye Care",
+        description: "All services covered",
+        icon: Eye,
+    },
+    {
+        title: "No Referral Needed",
+        description: "Walk in anytime",
+        icon: FileText,
+    },
+];
+
+const faqs = [
+    {
+        question: "Which insurance plans does Perfect Vision accept?",
+        answer:
+            "We accept GAB Health Insurance, ACE Health Insurance, Cosmopolitan Health Insurance, Vitality Health Insurance, and Phoenix Health Insurance. If you have a different provider, please contact us to discuss your options.",
+    },
+    {
+        question: "Do I need a referral to use my insurance at Perfect Vision?",
+        answer:
+            "In most cases, no referral is needed. Simply bring your insurance card to your appointment. Some plans may have specific requirements, so we recommend calling ahead.",
+    },
+    {
+        question: "What services are covered by my insurance?",
+        answer:
+            "Coverage varies depending on your specific plan. Generally, all our accepted insurance providers cover eye examinations, prescription glasses, and contact lens fittings. Contact us for details about your specific plan.",
+    },
+    {
+        question: "Can I use my insurance for my family members?",
+        answer:
+            "Yes, most insurance plans cover dependents. Please bring the insurance card and ensure the family member's name is on the policy.",
+    },
+    {
+        question: "What if my insurance doesn't cover the full cost?",
+        answer:
+            "If your insurance doesn't cover the full cost, we offer competitive self-pay rates and flexible payment options for the remaining balance.",
+    },
+];
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+>
+    <Header client:load />
+
+    <main id="main-content" class="bg-white min-h-screen pt-20">
+        <!-- Breadcrumb -->
+        <div class="bg-zinc-50 border-b border-zinc-100">
+            <nav aria-label="Breadcrumb" class="container py-4">
+                <ol class="flex items-center gap-2 text-sm text-zinc-500">
+                    <li>
+                        <a href="/" class="hover:text-brand transition-colors">Home</a>
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li class="text-zinc-900 font-medium" aria-current="page">
+                        Health Insurance
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="relative bg-zinc-950 text-white overflow-hidden py-24 lg:py-32">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-linear-to-r from-zinc-950/80 via-zinc-950/95 to-zinc-950 z-10 w-full h-full"></div>
+                <img
+                    src="/images/comprehensive-eye.png"
+                    alt="Eye care background"
+                    class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay"
+                />
+            </div>
+
+            <div class="container relative z-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/20 border border-brand/30 text-brand-light text-sm font-medium mb-8">
+                            <Shield size={16} />
+                            Private Health Insurance Accepted
+                        </div>
+
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-white">
+                            Quality Eye Care with Your <span class="text-transparent bg-clip-text bg-linear-to-r from-brand to-blue-300">Insurance</span>
+                        </h1>
+
+                        <p class="text-xl text-zinc-300 mb-10 max-w-xl leading-relaxed">
+                            Use your GAB, ACE, Cosmopolitan, Vitality or Phoenix Health Insurance at Perfect Vision Eye Care Clinic in {COMPANY_INFO.city} for comprehensive eye examinations, glasses, and contact lenses.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#insurance-providers" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-brand text-white font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25">
+                                View Accepted Plans
+                            </a>
+                            <a href="#appointment" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-white/10 text-white font-medium hover:bg-white/20 backdrop-blur-sm transition-colors border border-white/10">
+                                Book Appointment
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Insurance Logos -->
+                    <div class="hidden lg:grid grid-cols-2 gap-4">
+                        {acceptedInsurance.map((insurance) => (
+                            <div class="bg-white/10 backdrop-blur-sm p-5 rounded-2xl border border-white/10 hover:bg-white/15 transition-colors flex items-center justify-center">
+                                <img
+                                    src={insurance.image}
+                                    alt={insurance.alt}
+                                    class="h-16 w-auto object-contain"
+                                    loading="eager"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats / Trust Indicators -->
+        <div class="bg-brand border-y border-brand-dark">
+            <div class="container py-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white">
+                    {benefits.map((benefit) => (
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                                <benefit.icon size={24} />
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold">{benefit.description}</div>
+                                <div class="text-brand-light text-sm">{benefit.title}</div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+
+        <!-- Insurance Providers Section -->
+        <section id="insurance-providers" class="section-lg bg-zinc-50 relative overflow-hidden py-24">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="container relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Accepted Providers</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Your Insurance, Our Care</h2>
+                    <p class="text-zinc-600 text-lg">We partner with leading insurance providers to bring you affordable, quality eye care in Kumasi.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    {acceptedInsurance.map((insurance) => (
+                        <div class="bg-white p-8 lg:p-10 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-zinc-100 hover:-translate-y-1 transition-transform duration-300 group">
+                            <div class="flex items-center gap-5 mb-8">
+                                <div class="w-24 h-24 bg-zinc-50 rounded-2xl flex items-center justify-center overflow-hidden group-hover:shadow-md transition-shadow">
+                                    <img
+                                        src={insurance.image}
+                                        alt={insurance.alt}
+                                        class="w-full h-full object-contain p-2"
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-zinc-900">{insurance.name}</h3>
+                                    <span class="inline-flex items-center gap-1.5 text-sm text-brand font-medium mt-1">
+                                        <CheckCircle2 size={14} />
+                                        Accepted Here
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p class="text-zinc-600 mb-8 leading-relaxed">
+                                {insurance.description}
+                            </p>
+
+                            <div class="border-t border-zinc-100 pt-6">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-4">
+                                    Covered Services
+                                </h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    {insurance.coverage.map((item) => (
+                                        <div class="flex items-center gap-2.5 text-sm text-zinc-700">
+                                            <div class="w-5 h-5 bg-brand/10 rounded-full flex items-center justify-center shrink-0">
+                                                <CheckCircle2 size={12} className="text-brand" />
+                                            </div>
+                                            <span>{item}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <!-- Left: Steps -->
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">Using Your Insurance Is Simple</h2>
+                            <p class="text-zinc-600 text-lg leading-relaxed mb-8">
+                                Getting quality eye care with your insurance is straightforward. Follow these three easy steps.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            {steps.map((step, index) => (
+                                <div class="flex items-start gap-4 p-5 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/20 transition-colors">
+                                    <div class="w-10 h-10 bg-brand text-white rounded-full flex items-center justify-center shrink-0 font-bold text-sm">
+                                        {index + 1}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-zinc-900 text-lg mb-1">{step.title}</h4>
+                                        <p class="text-zinc-600 text-sm leading-relaxed">{step.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <!-- Right: Visual -->
+                    <div class="bg-zinc-900 text-white p-10 lg:p-14 rounded-3xl shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand rounded-full blur-[120px] opacity-40"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent rounded-full blur-[120px] opacity-20 transform translate-x-12 translate-y-12"></div>
+
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-8">What to Bring</h3>
+
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10">
+                                    <div class="w-10 h-10 bg-brand/20 rounded-lg flex items-center justify-center shrink-0">
+                                        <CreditCard size={20} className="text-brand-light" />
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-white">Insurance Card</div>
+                                        <div class="text-zinc-400 text-sm">Your insurance provider card</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10">
+                                    <div class="w-10 h-10 bg-brand/20 rounded-lg flex items-center justify-center shrink-0">
+                                        <FileText size={20} className="text-brand-light" />
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-white">Valid ID</div>
+                                        <div class="text-zinc-400 text-sm">Ghana Card or Passport</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/10">
+                                    <div class="w-10 h-10 bg-brand/20 rounded-lg flex items-center justify-center shrink-0">
+                                        <Eye size={20} className="text-brand-light" />
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-white">Current Glasses/Contacts</div>
+                                        <div class="text-zinc-400 text-sm">If you wear vision correction</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section-lg bg-zinc-50 border-y border-zinc-100 py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Questions?</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900">Insurance FAQ</h2>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    {faqs.map((faq) => (
+                        <details class="bg-white p-6 rounded-2xl shadow-sm border border-zinc-100 group">
+                            <summary class="flex items-center justify-between cursor-pointer list-none">
+                                <h3 class="text-lg font-semibold text-zinc-900 pr-4">
+                                    {faq.question}
+                                </h3>
+                                <ChevronDown
+                                    size={20}
+                                    className="text-zinc-400 group-open:rotate-180 transition-transform shrink-0"
+                                />
+                            </summary>
+                            <p class="text-zinc-600 text-sm leading-relaxed mt-4 pt-4 border-t border-zinc-100">
+                                {faq.answer}
+                            </p>
+                        </details>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Banner -->
+        <section class="border-y border-zinc-200 bg-zinc-50 overflow-hidden">
+            <div class="container py-12 md:py-16">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-zinc-100">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-zinc-900 mb-2">Visit Us at {COMPANY_INFO.address.split(",")[0]}</h3>
+                        <p class="text-zinc-600 mb-6">Conveniently located for easy access in {COMPANY_INFO.city}. Walk-ins are welcome.</p>
+
+                        <div class="flex items-center gap-6">
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <MapPin className="text-brand" size={20} />
+                                {COMPANY_INFO.city}, {COMPANY_INFO.region}
+                            </div>
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <Phone className="text-brand" size={20} />
+                                {COMPANY_INFO.phone}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="shrink-0 w-full md:w-auto">
+                        <a href="/contact" class="inline-flex w-full md:w-auto items-center justify-center h-14 px-8 rounded-sm bg-zinc-900 text-white font-medium hover:bg-zinc-800 transition-colors">
+                            Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+
+        <div id="appointment">
+            <AppointmentForm client:visible />
+        </div>
+    </main>
+
+    <!-- Insurance Page Structured Data -->
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Health Insurance Accepted - Perfect Vision Eye Care",
+            description:
+                "Perfect Vision Eye Care Clinic in Kumasi accepts GAB, ACE, Cosmopolitan, Vitality and Phoenix Health Insurance for eye care services.",
+            url: "https://perfectvisioneyecare.com/insurance",
+            mainEntity: {
+                "@type": "ItemList",
+                name: "Accepted Health Insurance Providers",
+                itemListElement: [
+                    {
+                        "@type": "ListItem",
+                        position: 1,
+                        item: {
+                            "@type": "Organization",
+                            name: "GAB Health Insurance",
+                            description:
+                                "GAB Health Insurance accepted at Perfect Vision Eye Care Clinic",
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 2,
+                        item: {
+                            "@type": "Organization",
+                            name: "ACE Health Insurance",
+                            description:
+                                "ACE Health Insurance accepted at Perfect Vision Eye Care Clinic",
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 3,
+                        item: {
+                            "@type": "Organization",
+                            name: "Cosmopolitan Health Insurance",
+                            description:
+                                "Cosmopolitan Health Insurance accepted at Perfect Vision Eye Care Clinic",
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 4,
+                        item: {
+                            "@type": "Organization",
+                            name: "Vitality Health Insurance",
+                            description:
+                                "Vitality Health Insurance accepted at Perfect Vision Eye Care Clinic",
+                        },
+                    },
+                    {
+                        "@type": "ListItem",
+                        position: 5,
+                        item: {
+                            "@type": "Organization",
+                            name: "Phoenix Health Insurance",
+                            description:
+                                "Phoenix Health Insurance accepted at Perfect Vision Eye Care Clinic",
+                        },
+                    },
+                ],
+            },
+        })}
+    />
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: faq.answer,
+                },
+            })),
+        })}
+    />
+</Layout>

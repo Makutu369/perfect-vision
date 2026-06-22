@@ -45,6 +45,14 @@ export default defineConfig({
             changefreq: 'daily',
           };
         }
+        // Insurance page - important for conversions
+        if (item.url === 'https://perfectvisioneyecare.com/insurance/') {
+          return {
+            ...item,
+            priority: 0.9,
+            changefreq: 'weekly',
+          };
+        }
         // Blog index page
         if (item.url === 'https://perfectvisioneyecare.com/blog/') {
           return {

@@ -1,0 +1,313 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header";
+import CTAStrip from "../components/cta-strip";
+import AppointmentForm from "../components/appointment-form";
+import { COMPANY_INFO } from "../constants";
+import {
+    Car,
+    CheckCircle2,
+    Clock,
+    Eye,
+    FileText,
+    MapPin,
+    Phone,
+    ShieldCheck,
+    AlertCircle
+} from "lucide-react";
+
+const seoData = {
+    title: "Official DVLA Eye Test Center in Kumasi | Perfect Vision",
+    description:
+        "Get your official DVLA eye test for driver's license application or renewal at Perfect Vision Eye Care Clinic in Kumasi. Fast, accurate, and approved certification.",
+    keywords: [
+        "DVLA eye test",
+        "DVLA eye test kumasi",
+        "driving license eye test",
+        "eye test for driving",
+        "eye test for driver's license",
+        "approved dvla eye clinic",
+        "perfect vision eye care",
+    ],
+};
+
+const benefits = [
+    {
+        title: "Official DVLA Certification",
+        description: "We provide official and recognized eye test certificates directly integrated with the DVLA system.",
+        icon: ShieldCheck,
+    },
+    {
+        title: "Same-Day Results",
+        description: "No need to wait. Walk in, get tested, and walk out with your result instantly.",
+        icon: Clock,
+    },
+    {
+        title: "Comprehensive Assessment",
+        description: "We test visual acuity, peripheral vision, and color blindness to ensure you are road-safe.",
+        icon: Eye,
+    },
+];
+
+const steps = [
+    {
+        title: "Book an Appointment or Walk In",
+        description: `Schedule your visit online or visit our clinic at ${COMPANY_INFO.address}.`,
+    },
+    {
+        title: "Undergo the Eye Assessment",
+        description: "Our optometrists will perform a quick, painless vision assessment required by the DVLA.",
+    },
+    {
+        title: "Get Your Certification",
+        description: "Receive your authentic DVLA eye test certificate immediately upon passing.",
+    },
+];
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+>
+    <Header client:load />
+
+    <main id="main-content" class="bg-white min-h-screen pt-20">
+        <!-- Breadcrumb -->
+        <div class="bg-zinc-50 border-b border-zinc-100">
+            <nav aria-label="Breadcrumb" class="container py-4">
+                <ol class="flex items-center gap-2 text-sm text-zinc-500">
+                    <li>
+                        <a href="/" class="hover:text-brand transition-colors">Home</a>
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li>
+                        <a href="/services" class="hover:text-brand transition-colors">Services</a>
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li class="text-zinc-900 font-medium" aria-current="page">
+                        DVLA Eye Test
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="relative bg-zinc-950 text-white overflow-hidden py-24 lg:py-32">
+            <div class="absolute inset-0 z-0 bg-zinc-950/5">
+                <div className="absolute inset-0 bg-linear-to-r from-zinc-950/50 via-zinc-900/90 to-transparent z-10 w-full h-full lg:w-3/4"></div>
+                <!-- We place the image strictly to the right on large screens and cover back to center -->
+                <img 
+                    src="/dvla-image.png" 
+                    alt="DVLA Eye Test at Perfect Vision" 
+                    class="absolute inset-0 lg:left-1/3 w-full lg:w-2/3 h-full object-cover lg:object-right opacity-40 mix-blend-overlay lg:opacity-70 transition-all duration-700"
+                />
+            </div>
+            
+            <div class="container relative z-20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/20 border border-brand/30 text-brand-light text-sm font-medium mb-8">
+                        <ShieldCheck size={16} />
+                        Officially Approved DVLA Partner
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight text-white">
+                        Drive safely with our <span className="text-transparent bg-clip-text bg-linear-to-r from-brand to-orange-400">Official DVLA Eye Test</span>
+                    </h1>
+                    
+                    <p class="text-xl text-zinc-300 mb-10 max-w-2xl leading-relaxed">
+                        Fast, accurate, and fully accredited eye examinations for your driver's license application and renewal in {COMPANY_INFO.city}.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#appointment" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-brand text-white font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25">
+                            Book Your Test Now
+                        </a>
+                        <a href="#requirements" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-white/10 text-white font-medium hover:bg-white/20 backdrop-blur-sm transition-colors border border-white/10">
+                            View Requirements
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats / Trust Indicators -->
+        <div class="bg-brand border-y border-brand-dark">
+            <div class="container py-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <Clock size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">15 Min</div>
+                            <div class="text-brand-light text-sm">Average Test Time</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <FileText size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">Same Day</div>
+                            <div class="text-brand-light text-sm">Certification</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <Car size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">All Classes</div>
+                            <div class="text-brand-light text-sm">License Categories</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <ShieldCheck size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">100%</div>
+                            <div class="text-brand-light text-sm">DVLA Approved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <section class="section-lg bg-zinc-50 relative overflow-hidden py-24">
+            <!-- Decorative blur -->
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <div class="container relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Why Choose Us</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Seamless driver certification process</h2>
+                    <p class="text-zinc-600 text-lg">We streamline your driving license journey by offering prompt, official, and hassle-free eye health assessments.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {benefits.map((benefit) => (
+                        <div class="bg-white p-8 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-zinc-100 hover:-translate-y-1 transition-transform duration-300">
+                            <div class="w-14 h-14 bg-zinc-50 text-brand rounded-xl flex items-center justify-center mb-6 transition-colors">
+                                <benefit.icon size={28} stroke-width={1.5} />
+                            </div>
+                            <h3 class="text-xl font-bold text-zinc-900 mb-3">{benefit.title}</h3>
+                            <p class="text-zinc-600 leading-relaxed">{benefit.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Requirements & Steps Split Section -->
+        <section id="requirements" class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    
+                    <!-- Left: Requirements -->
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">What you need to bring</h2>
+                            <p class="text-zinc-600 text-lg leading-relaxed mb-8">
+                                Prepare for your visit by bringing the required documentation to ensure a swift and smooth certification process.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/20 transition-colors">
+                                <CheckCircle2 className="text-brand shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">Valid Identification</h4>
+                                    <p class="text-zinc-600">Ghana Card or Passport for identity verification.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/20 transition-colors">
+                                <CheckCircle2 className="text-brand shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">Current Glasses/Contacts</h4>
+                                    <p class="text-zinc-600">If you already wear vision correction, please bring them along.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-orange-50 border border-orange-100">
+                                <AlertCircle className="text-orange-600 shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">Renewal Notice (If applicable)</h4>
+                                    <p class="text-zinc-600">Bring your expiring license or renewal documentation from the DVLA.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Steps -->
+                    <div class="bg-zinc-900 text-white p-10 lg:p-14 rounded-3xl shadow-2xl relative overflow-hidden">
+                        <!-- Abstract shapes -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand rounded-full blur-[120px] opacity-40"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent rounded-full blur-[120px] opacity-20 transform translate-x-12 translate-y-12"></div>
+
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-10">How it works</h3>
+                            
+                            <div class="space-y-8">
+                                {steps.map((step, index) => (
+                                    <div class="flex gap-6 relative group">
+                                        <!-- Timeline line -->
+                                        {index !== steps.length - 1 && (
+                                            <div className="absolute left-6 top-14 -bottom-8 w-[2px] bg-zinc-800"></div>
+                                        )}
+                                        
+                                        <!-- Number circle -->
+                                        <div class="w-12 h-12 rounded-full bg-zinc-800 border-2 border-zinc-700 text-brand-light font-bold flex items-center justify-center shrink-0 z-10 group-hover:border-brand group-hover:bg-zinc-950 transition-colors">
+                                            {index + 1}
+                                        </div>
+                                        
+                                        <div class="pt-2">
+                                            <h4 class="font-bold text-xl mb-2 text-white">{step.title}</h4>
+                                            <p class="text-zinc-400 leading-relaxed">{step.description}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location banner -->
+        <section class="border-y border-zinc-200 bg-zinc-50 overflow-hidden">
+            <div class="container py-12 md:py-16">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-zinc-100">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-zinc-900 mb-2">Visit us at {COMPANY_INFO.address.split(',')[0]}</h3>
+                        <p class="text-zinc-600 mb-6">Conveniently located for easy access in {COMPANY_INFO.city}. Walk-ins are welcome for DVLA eye tests.</p>
+                        
+                        <div class="flex items-center gap-6">
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <MapPin className="text-brand" size={20} />
+                                {COMPANY_INFO.city}, {COMPANY_INFO.region}
+                            </div>
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <Phone className="text-brand" size={20} />
+                                {COMPANY_INFO.phone}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="shrink-0 w-full md:w-auto">
+                        <a href="/contact" class="inline-flex w-full md:w-auto items-center justify-center h-14 px-8 rounded-sm bg-zinc-900 text-white font-medium hover:bg-zinc-800 transition-colors">
+                            Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+
+        <div id="appointment">
+            <AppointmentForm client:visible />
+        </div>
+    </main>
+</Layout>

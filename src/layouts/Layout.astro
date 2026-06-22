@@ -21,7 +21,7 @@ const {
 	title = "Best Eye Clinic in Kumasi, Ghana | Perfect Vision Eye Care",
 	description = "Perfect Vision Eye Care Clinic is the leading eye clinic in Kumasi, Ghana. We offer comprehensive eye examinations, glasses, contact lenses, DVLA eye tests, and specialist eye care services at KNUST Ayeduase. Book your appointment today!",
 	keywords = [],
-	image = "/images/og-default.jpg",
+	image = "/og-image.png",
 	type = "website",
 	canonical,
 	noindex = false,
@@ -37,6 +37,15 @@ const siteUrl = "https://perfectvisioneyecare.com";
 <!doctype html>
 <html lang="en">
 	<head>
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-K7RY2SPNWC"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-K7RY2SPNWC');
+		</script>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -96,166 +105,123 @@ const siteUrl = "https://perfectvisioneyecare.com";
 		/>
 	</head>
 	<body>
-		<slot />
-
 		<!-- Skip to content link for accessibility -->
 		<a href="#main-content" class="skip-link sr-only focus:not-sr-only"
 			>Skip to main content</a
 		>
 
-		<!-- Footer with structured data hints -->
-		<footer id="footer" class="bg-zinc-900 text-white py-16 lg:py-20">
+		<slot />
+
+		<!-- Footer -->
+		<footer id="footer" class="bg-brand-dark text-white py-16 lg:py-20">
 			<div class="container">
-				<div
-					class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12"
-				>
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
 					<!-- Company Info -->
 					<div>
 						<div class="flex items-center gap-3 mb-6">
-							<span class="font-heading font-bold text-xl"
-								>Perfect Vision</span
-							>
+							<img src="/logo.jpeg" alt="Perfect Vision" class="w-10 h-auto rounded-lg" />
+							<div>
+								<span class="font-heading font-bold text-lg block">Perfect Vision</span>
+								<span class="text-white/60 text-xs">Eye Care Clinic</span>
+							</div>
 						</div>
-						<p class="text-zinc-400 text-sm mb-6 leading-relaxed">
+						<p class="text-white/70 text-sm mb-6 leading-relaxed">
 							Leading eye care clinic in Kumasi, Ghana. Providing
 							comprehensive eye examinations, glasses, contact
-							lenses, and specialist eye care services since {
-								COMPANY_INFO.founded
-							}.
+							lenses, and specialist eye care services.
 						</p>
 						<div class="flex flex-wrap gap-3">
-							<span
-								class="text-xs font-semibold bg-brand/20 text-brand-light px-3 py-1 rounded-sm"
-								>HeFRA Licensed</span
-							>
-							<span
-								class="text-xs font-semibold bg-accent/20 text-accent-light px-3 py-1 rounded-sm"
-								>DVLA Approved</span
-							>
+							<span class="text-xs font-semibold bg-white/10 text-white/90 px-3 py-1.5 rounded-lg border border-white/10">
+								HeFRA Licensed
+							</span>
+							<span class="text-xs font-semibold bg-white/10 text-white/90 px-3 py-1.5 rounded-lg border border-white/10">
+								DVLA Approved
+							</span>
 						</div>
 					</div>
 
 					<!-- Quick Links -->
 					<div>
-						<h3
-							class="font-heading font-semibold text-base mb-6 text-white"
-						>
+						<h3 class="font-heading font-semibold text-base mb-6 text-white">
 							Quick Links
 						</h3>
 						<nav aria-label="Footer navigation">
 							<ul class="space-y-3 text-sm">
-								<li>
-									<a
-										href="/"
-										class="text-zinc-400 hover:text-brand transition-colors"
-										>Home</a
-									>
-								</li>
-								<li>
-									<a
-										href="/about"
-										class="text-zinc-400 hover:text-brand transition-colors"
-										>About Us</a
-									>
-								</li>
-								<li>
-									<a
-										href="/services"
-										class="text-zinc-400 hover:text-brand transition-colors"
-										>Our Services</a
-									>
-								</li>
-								<li>
-									<a
-										href="/blog"
-										class="text-zinc-400 hover:text-brand transition-colors"
-										>Eye Care Blog</a
-									>
-								</li>
-								<li>
-									<a
-										href="/contact"
-										class="text-zinc-400 hover:text-brand transition-colors"
-										>Contact Us</a
-									>
-								</li>
+								<li><a href="/" class="text-white/70 hover:text-white transition-colors">Home</a></li>
+								<li><a href="/about" class="text-white/70 hover:text-white transition-colors">About Us</a></li>
+								<li><a href="/services" class="text-white/70 hover:text-white transition-colors">Our Services</a></li>
+								<li><a href="/insurance" class="text-white/70 hover:text-white transition-colors">Insurance Accepted</a></li>
+								<li><a href="/dvla-eye-test" class="text-white/70 hover:text-white transition-colors">DVLA Eye Test</a></li>
+								<li><a href="/blog" class="text-white/70 hover:text-white transition-colors">Eye Care Blog</a></li>
+								<li><a href="/contact" class="text-white/70 hover:text-white transition-colors">Contact Us</a></li>
 							</ul>
 						</nav>
 					</div>
 
 					<!-- Services -->
 					<div>
-						<h3
-							class="font-heading font-semibold text-base mb-6 text-white"
-						>
+						<h3 class="font-heading font-semibold text-base mb-6 text-white">
 							Our Services
 						</h3>
-						<ul class="space-y-3 text-sm text-zinc-400">
-							<li>Comprehensive Eye Examination</li>
-							<li>Glasses & Contact Lenses</li>
-							<li>DVLA Eye Test</li>
-							<li>Paediatric Eye Care</li>
-							<li>Low Vision Assessment</li>
-							<li>Corporate Eye Screening</li>
+						<ul class="space-y-3 text-sm text-white/70">
+							<li class="flex items-center gap-2">
+								<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+								Comprehensive Eye Examination
+							</li>
+							<li class="flex items-center gap-2">
+								<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+								Glasses & Contact Lenses
+							</li>
+							<li class="flex items-center gap-2">
+								<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+								DVLA Eye Test
+							</li>
+							<li class="flex items-center gap-2">
+								<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+								Paediatric Eye Care
+							</li>
+							<li class="flex items-center gap-2">
+								<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+								Low Vision Assessment
+							</li>
+							<li class="flex items-center gap-2">
+								<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+								Corporate Eye Screening
+							</li>
 						</ul>
 					</div>
 
 					<!-- Contact Info -->
 					<div itemscope itemtype="https://schema.org/LocalBusiness">
-						<h3
-							class="font-heading font-semibold text-base mb-6 text-white"
-						>
+						<h3 class="font-heading font-semibold text-base mb-6 text-white">
 							Contact Us
 						</h3>
-						<address
-							class="not-italic text-sm space-y-4 text-zinc-400"
-						>
-							<p
-								itemprop="address"
-								itemscope
-								itemtype="https://schema.org/PostalAddress"
-							>
-								<span itemprop="streetAddress"
-									>{COMPANY_INFO.address}</span
-								><br />
+						<address class="not-italic text-sm space-y-4 text-white/70">
+							<p itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+								<span itemprop="streetAddress">{COMPANY_INFO.address}</span><br />
 								<span itemprop="addressLocality">Kumasi</span>,
-								<span itemprop="addressRegion"
-									>Ashanti Region</span
-								><br />
+								<span itemprop="addressRegion">Ashanti Region</span><br />
 								<span itemprop="addressCountry">Ghana</span>
 							</p>
 							<p>
-								<a
-									href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}
-									itemprop="telephone"
-									class="hover:text-brand transition-colors block"
-								>
+								<a href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`} itemprop="telephone" class="hover:text-white transition-colors block font-medium">
 									{COMPANY_INFO.phone}
 								</a>
 							</p>
 							<p>
-								<a
-									href={`tel:${COMPANY_INFO.altPhone.replace(/\s/g, "")}`}
-									class="hover:text-brand transition-colors block"
-								>
+								<a href={`tel:${COMPANY_INFO.altPhone.replace(/\s/g, "")}`} class="hover:text-white transition-colors block font-medium">
 									{COMPANY_INFO.altPhone}
 								</a>
 							</p>
 							<p>
-								<a
-									href={`mailto:${COMPANY_INFO.email}`}
-									itemprop="email"
-									class="hover:text-brand transition-colors"
-								>
+								<a href={`mailto:${COMPANY_INFO.email}`} itemprop="email" class="hover:text-white transition-colors">
 									{COMPANY_INFO.email}
 								</a>
 							</p>
 						</address>
 						<div class="mt-6">
-							<p class="text-zinc-400 text-sm">
-								<strong class="text-white"
-									>Opening Hours:</strong
-								><br />
+							<p class="text-white/70 text-sm">
+								<strong class="text-white">Opening Hours:</strong><br />
 								{COMPANY_INFO.hours.weekdays}<br />
 								{COMPANY_INFO.hours.weekends}
 							</p>
@@ -264,18 +230,79 @@ const siteUrl = "https://perfectvisioneyecare.com";
 				</div>
 
 				<!-- Copyright -->
-				<div
-					class="border-t border-zinc-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
-				>
-					<p class="text-zinc-500 text-sm">
-						© {new Date().getFullYear()}
-						{COMPANY_INFO.name}. All rights reserved.
+				<div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+					<p class="text-white/50 text-sm">
+						© {COMPANY_INFO.name}. All rights reserved.
 					</p>
-					<p class="text-zinc-500 text-sm">
+					<p class="text-white/50 text-sm">
 						Best Eye Clinic in Kumasi, Ghana
 					</p>
 				</div>
 			</div>
 		</footer>
+
+		<script>
+			import Lenis from 'lenis';
+			import gsap from 'gsap';
+			import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+			gsap.registerPlugin(ScrollTrigger);
+
+			document.addEventListener('DOMContentLoaded', () => {
+				// Lenis smooth scroll
+				const lenis = new Lenis({
+					duration: 1.2,
+					easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+					touchMultiplier: 2,
+					smoothWheel: true,
+				});
+
+				lenis.on('scroll', ScrollTrigger.update);
+
+				gsap.ticker.add((time) => {
+					lenis.raf(time * 1000);
+				});
+				gsap.ticker.lagSmoothing(0);
+
+				// Footer stagger reveal
+				const footerCols = document.querySelectorAll('#footer .grid > div');
+				if (footerCols.length > 0) {
+					gsap.set(footerCols, { opacity: 0, y: 40 });
+					gsap.to(footerCols, {
+						opacity: 1,
+						y: 0,
+						duration: 0.8,
+						stagger: 0.1,
+						ease: 'power3.out',
+						scrollTrigger: {
+							trigger: '#footer',
+							start: 'top 90%',
+							toggleActions: 'play none none none',
+						},
+					});
+				}
+
+				// Magnetic effect on buttons
+				document.querySelectorAll('.magnetic').forEach((btn: Element) => {
+					const el = btn as HTMLElement;
+					el.addEventListener('mousemove', (e: MouseEvent) => {
+						const rect = el.getBoundingClientRect();
+						const x = e.clientX - rect.left - rect.width / 2;
+						const y = e.clientY - rect.top - rect.height / 2;
+						gsap.to(el, {
+							x: x * 0.3,
+							y: y * 0.3,
+							duration: 0.3,
+							ease: 'power2.out',
+						});
+					});
+					el.addEventListener('mouseleave', () => {
+						gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
+					});
+				});
+
+				ScrollTrigger.refresh();
+			});
+		</script>
 	</body>
 </html>

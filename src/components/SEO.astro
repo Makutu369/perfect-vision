@@ -19,7 +19,7 @@ const {
     title,
     description,
     keywords = [],
-    image = "/images/og-default.jpg",
+    image = "/og-image.png",
     type = "website",
     canonical,
     noindex = false,
@@ -58,6 +58,12 @@ const coreKeywords = [
     "perfect vision eye care",
     "DVLA eye test kumasi",
     "eye screening kumasi",
+    "health insurance eye clinic",
+    "GAB health insurance",
+    "ACE health insurance",
+    "Cosmopolitan health insurance",
+    "Vitality health insurance",
+    "Phoenix health insurance",
 ];
 
 const allKeywords = [...new Set([...coreKeywords, ...keywords])].join(", ");
@@ -74,7 +80,6 @@ const localBusinessSchema = {
     url: siteUrl,
     telephone: [COMPANY_INFO.phone, COMPANY_INFO.altPhone],
     email: COMPANY_INFO.email,
-    foundingDate: COMPANY_INFO.founded,
     address: {
         "@type": "PostalAddress",
         streetAddress: COMPANY_INFO.address,
@@ -182,6 +187,28 @@ const localBusinessSchema = {
         "https://www.facebook.com/perfectvisioneyecare",
         "https://www.instagram.com/perfectvisioneyecare",
         "https://twitter.com/perfectvisioneye",
+    ],
+    hasPaymentAccepted: [
+        {
+            "@type": "PaymentMethod",
+            name: "GAB Health Insurance",
+        },
+        {
+            "@type": "PaymentMethod",
+            name: "ACE Health Insurance",
+        },
+        {
+            "@type": "PaymentMethod",
+            name: "Cosmopolitan Health Insurance",
+        },
+        {
+            "@type": "PaymentMethod",
+            name: "Vitality Health Insurance",
+        },
+        {
+            "@type": "PaymentMethod",
+            name: "Phoenix Health Insurance",
+        },
     ],
     image: `${siteUrl}/logo.jpeg`,
     logo: `${siteUrl}/logo.jpeg`,

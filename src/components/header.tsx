@@ -1,115 +1,168 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, Phone, Clock } from 'lucide-react';
 import { NAV_ITEMS, COMPANY_INFO } from '../constants';
+import gsap from 'gsap';
 
 const Header: React.FC = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const headerRef = useRef<HTMLElement>(null);
+    const topBarRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
+            const scrolled = window.scrollY > 20;
+            setIsScrolled(scrolled);
+
+            if (topBarRef.current) {
+                gsap.to(topBarRef.current, {
+                    height: scrolled ? 0 : 32,
+                    duration: 0.3,
+                    ease: 'power2.inOut',
+                });
+            }
+
+            if (headerRef.current) {
+                gsap.to(headerRef.current, {
+                    boxShadow: scrolled ? '0 1px 3px rgba(0,0,0,0.08)' : '0 0px 0px rgba(0,0,0,0)',
+                    duration: 0.3,
+                });
+            }
         };
-        window.addEventListener('scroll', handleScroll);
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+
         if (mobileMenuOpen) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = 'unset';
         }
+
         return () => window.removeEventListener('scroll', handleScroll);
+    }, [mobileMenuOpen]);
+
+    // Animate mobile menu
+    useEffect(() => {
+        if (mobileMenuOpen) {
+            const menuItems = document.querySelectorAll('#mobile-menu nav a');
+            gsap.fromTo(menuItems,
+                { opacity: 0, x: -20 },
+                { opacity: 1, x: 0, duration: 0.3, stagger: 0.05, ease: 'power2.out', delay: 0.1 }
+            );
+        }
     }, [mobileMenuOpen]);
 
     return (
         <>
+            {/* Top Bar */}
+            <div
+                ref={topBarRef}
+                className="bg-brand-dark text-white hidden md:block overflow-hidden h-8"
+            >
+                <div className="container flex items-center justify-between h-8">
+                    <div className="flex items-center gap-6 text-[11px]">
+                        <div className="flex items-center gap-1.5">
+                            <Clock size={11} className="text-white/50" />
+                            <span className="font-medium">{COMPANY_INFO.hours.weekdays} | {COMPANY_INFO.hours.weekends}</span>
+                        </div>
+                        <span className="text-white/20">|</span>
+                        <span className="font-medium">{COMPANY_INFO.address.split(',').slice(0, 2).join(',')}</span>
+                    </div>
+                    <span className="text-[11px] text-white/40">HeFRA Licensed &bull; DVLA Approved</span>
+                </div>
+            </div>
+
+            {/* Main Header */}
             <header
-                className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 ${isScrolled
-                    ? 'bg-white/95 backdrop-blur-md shadow-sm py-3'
-                    : 'bg-white py-5'
-                    }`}
+                ref={headerRef}
+                className={`fixed left-0 w-full z-[100] bg-white transition-all duration-300 ${
+                    isScrolled ? 'py-2.5 top-0' : 'py-2.5 top-8'
+                }`}
             >
                 <div className="container">
-                    <div className="flex justify-between items-center">
+                    <div className="flex items-center justify-between">
                         {/* Logo */}
-                        <a href="/" className="flex items-center gap-3 relative z-[110]">
+                        <a href="/" className="flex items-center gap-2 shrink-0">
                             <img
                                 src="/logo.jpeg"
                                 alt="Perfect Vision Eye Care Clinic"
-                                className="w-14 md:w-16 h-auto"
+                                className="w-9 h-auto"
                             />
-                            <div className="hidden sm:block">
-                                <span className="block text-zinc-900 font-bold text-sm leading-tight">Perfect Vision</span>
-                                <span className="block text-zinc-500 text-xs">Eye Care Clinic</span>
+                            <div>
+                                <span className="block text-text-main font-bold text-[13px] leading-tight">Perfect Vision</span>
+                                <span className="block text-text-muted text-[10px]">Eye Care Clinic</span>
                             </div>
                         </a>
 
                         {/* Desktop Nav */}
-                        <nav className="hidden lg:flex items-center gap-8">
+                        <nav className="hidden lg:flex items-center ml-8">
                             {NAV_ITEMS.map((item) => (
                                 <a
                                     key={item.label}
                                     href={item.href}
-                                    className="text-zinc-600 hover:text-brand font-medium text-sm transition-colors relative group"
+                                    className="relative text-text-secondary hover:text-brand font-medium text-sm px-3 py-2 transition-colors duration-200 group"
                                 >
                                     {item.label}
-                                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand group-hover:w-full transition-all duration-300"></span>
+                                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-brand rounded-full transition-all duration-300 group-hover:w-4/5"></span>
                                 </a>
                             ))}
                         </nav>
 
-                        {/* Actions */}
-                        <div className="flex items-center gap-4 relative z-[110]">
+                        {/* Right Side */}
+                        <div className="hidden lg:flex items-center gap-4 ml-auto">
                             <a
                                 href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}
-                                className="hidden md:flex items-center gap-2 text-zinc-600 hover:text-brand transition-colors"
+                                className="flex items-center gap-2 text-text-secondary hover:text-brand transition-colors duration-200"
                             >
-                                <Phone size={18} />
-                                <span className="font-medium text-sm">{COMPANY_INFO.phone}</span>
+                                <div className="w-8 h-8 bg-brand-light text-brand rounded-full flex items-center justify-center">
+                                    <Phone size={14} />
+                                </div>
+                                <span className="font-semibold text-sm">{COMPANY_INFO.phone}</span>
                             </a>
 
                             <a
                                 href="#appointment"
-                                className="hidden md:flex btn-primary py-2.5 px-5"
+                                className="magnetic bg-brand text-white py-2 px-5 text-sm font-semibold rounded-full hover:bg-brand-dark transition-colors duration-200"
                             >
-                                Book Now
+                                Book Appointment
                             </a>
-
-                            {/* Hamburger */}
-                            <button
-                                className="lg:hidden w-11 h-11 flex items-center justify-center border border-zinc-200 rounded-full text-zinc-700 hover:bg-zinc-50 transition-colors"
-                                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                                aria-label="Toggle Menu"
-                            >
-                                {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-                            </button>
                         </div>
+
+                        {/* Mobile Hamburger */}
+                        <button
+                            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-full border border-slate-200 text-text-secondary"
+                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            aria-label="Toggle Menu"
+                        >
+                            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+                        </button>
                     </div>
                 </div>
             </header>
 
-            {/* Mobile Menu Overlay */}
+            {/* Mobile Menu */}
             <div
-                className={`fixed inset-0 z-[90] lg:hidden transition-all duration-300 ${mobileMenuOpen
-                    ? 'opacity-100 pointer-events-auto'
-                    : 'opacity-0 pointer-events-none'
-                    }`}
+                id="mobile-menu"
+                className={`fixed inset-0 z-[90] lg:hidden transition-all duration-300 ${
+                    mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                }`}
             >
-                {/* Backdrop */}
                 <div
-                    className="absolute inset-0 bg-zinc-900/20 backdrop-blur-sm"
+                    className="absolute inset-0 bg-black/20"
                     onClick={() => setMobileMenuOpen(false)}
                 />
 
-                {/* Menu Content */}
                 <div
-                    className={`absolute inset-x-0 top-0 bg-white pt-24 pb-12 px-6 shadow-2xl transition-transform duration-300 ${mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'
-                        }`}
+                    className={`absolute inset-x-0 top-0 bg-white pt-20 pb-8 px-6 transition-transform duration-300 ease-out ${
+                        mobileMenuOpen ? 'translate-y-0' : '-translate-y-full'
+                    }`}
                 >
-                    <nav className="flex flex-col gap-1">
+                    <nav className="flex flex-col">
                         {NAV_ITEMS.map((item) => (
                             <a
                                 key={item.label}
                                 href={item.href}
-                                className="py-4 px-4 text-lg font-medium text-zinc-700 hover:text-brand hover:bg-brand-light transition-colors"
+                                className="py-3 px-4 text-base font-medium text-text-secondary hover:text-brand hover:bg-brand-light rounded-full transition-all duration-200"
                                 onClick={() => setMobileMenuOpen(false)}
                             >
                                 {item.label}
@@ -117,27 +170,26 @@ const Header: React.FC = () => {
                         ))}
                     </nav>
 
-                    <div className="mt-8 pt-6 border-t border-zinc-100">
+                    <div className="mt-5 pt-5 border-t border-slate-100">
                         <a
                             href="#appointment"
-                            className="btn-primary w-full justify-center py-4"
+                            className="bg-brand text-white w-full justify-center py-3 font-semibold rounded-full inline-flex items-center text-sm hover:bg-brand-dark transition-colors duration-200"
                             onClick={() => setMobileMenuOpen(false)}
                         >
                             Book Appointment
                         </a>
                         <a
                             href={`tel:${COMPANY_INFO.phone.replace(/\s/g, "")}`}
-                            className="mt-4 flex items-center justify-center gap-2 py-3 text-zinc-600"
+                            className="mt-3 flex items-center justify-center gap-2 py-2 text-text-secondary hover:text-brand transition-colors text-sm"
                         >
-                            <Phone size={18} />
-                            <span className="font-medium">{COMPANY_INFO.phone}</span>
+                            <Phone size={16} />
+                            <span className="font-semibold">{COMPANY_INFO.phone}</span>
                         </a>
                     </div>
                 </div>
             </div>
 
-            {/* Spacer to prevent content jump due to fixed header */}
-            <div className="h-[80px] md:h-[88px]"></div>
+            <div className="h-[92px] md:h-[92px]"></div>
         </>
     );
 };

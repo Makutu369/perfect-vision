@@ -2,7 +2,7 @@
 title: "What is Comprehensive Eye Care? A Deep Dive into Total Vision Wellness"
 description: "Confused between a vision screening and a comprehensive eye exam? Learn what a true comprehensive eye assessment involves, the 8 critical steps of a professional exam, and how it protects your health."
 pubDate: 2026-02-04
-heroImage: "https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?auto=format&fit=crop&q=80&w=1200"
+heroImage: "/images/comprehensive.png"
 author: "Perfect Vision Editorial"
 category: "Education"
 tags: ["Comprehensive Eye Care", "Eye Exam Guide", "Optometry Testing", "Clinical Standards", "Vision Health"]

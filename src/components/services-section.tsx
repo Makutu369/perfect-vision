@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
     ArrowRight,
     ClipboardList,
@@ -11,118 +11,185 @@ import {
     Building2,
     Car
 } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ServicesSection: React.FC = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const headerRef = useRef<HTMLElement>(null);
+    const gridRef = useRef<HTMLDivElement>(null);
+    const additionalRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Header reveal
+            if (headerRef.current) {
+                gsap.set(headerRef.current, { opacity: 0, y: 40 });
+                gsap.to(headerRef.current, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: headerRef.current,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none',
+                    },
+                });
+            }
+
+            // Service cards stagger
+            if (gridRef.current) {
+                const cards = gridRef.current.querySelectorAll('[data-stagger]');
+                gsap.set(cards, { opacity: 0, y: 60, scale: 0.95 });
+                gsap.to(cards, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.7,
+                    stagger: 0.08,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: gridRef.current,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none',
+                    },
+                });
+            }
+
+            // Additional services reveal
+            if (additionalRef.current) {
+                gsap.set(additionalRef.current, { opacity: 0, y: 40 });
+                gsap.to(additionalRef.current, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: additionalRef.current,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none',
+                    },
+                });
+            }
+        }, sectionRef);
+
+        return () => ctx.revert();
+    }, []);
+
     const services = [
         {
             title: "Comprehensive Eye Examination",
             desc: "Complete eye health assessment including vision testing, eye pressure, and retinal examination.",
-            icon: <ClipboardList size={22} />,
-            image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800"
+            icon: <ClipboardList size={20} />,
+            image: "/images/comprehensive-eye.png",
         },
         {
             title: "Glasses & Spectacles",
             desc: "Quality designer frames and prescription glasses. Wide selection for all budgets.",
-            icon: <Glasses size={22} />,
-            image: "https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&q=80&w=800"
+            icon: <Glasses size={20} />,
+            image: "/images/glasses.png",
         },
         {
             title: "Contact Lens Services",
             desc: "Professional contact lens fitting, assessment, and premium lens solutions.",
-            icon: <ScanEye size={22} />,
-            image: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&q=80&w=800"
+            icon: <ScanEye size={20} />,
+            image: "/images/contact-lens.png",
         },
         {
             title: "DVLA Eye Test",
             desc: "Approved DVLA eye testing center for driver's license requirements.",
-            icon: <Car size={22} />,
-            image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=800"
+            icon: <Car size={20} />,
+            image: "/dvla.png",
         },
         {
             title: "Paediatric Eye Care",
             desc: "Specialized children's eye examinations for early vision problem detection.",
-            icon: <Smile size={22} />,
-            image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&q=80&w=800"
+            icon: <Smile size={20} />,
+            image: "/images/pediatric.png",
         },
         {
             title: "Low Vision Assessment",
             desc: "Evaluation and visual aids for patients with significant vision impairment.",
-            icon: <ZoomIn size={22} />,
+            icon: <ZoomIn size={20} />,
             image: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=800"
         },
         {
             title: "Binocular Vision Assessment",
             desc: "Testing eye coordination, depth perception, and visual comfort.",
-            icon: <Activity size={22} />,
-            image: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=800"
+            icon: <Activity size={20} />,
+            image: "/images/binocular.png"
         },
         {
             title: "Corporate Eye Screening",
             desc: "On-site eye examinations for businesses across Kumasi and Ashanti Region.",
-            icon: <Building2 size={22} />,
+            icon: <Building2 size={20} />,
             image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=800"
         }
     ];
 
     return (
         <section
+            ref={sectionRef}
             id="services"
-            className="section-lg bg-zinc-50"
+            className="py-16 md:py-24 bg-white"
             aria-labelledby="services-heading"
             itemScope
             itemType="https://schema.org/MedicalBusiness"
         >
             <div className="container">
-                <header className="text-center max-w-2xl mx-auto mb-16">
-                    <span className="label mb-4 block">Our Services</span>
+                <header ref={headerRef} className="text-center max-w-2xl mx-auto mb-12">
+                    <span className="label mb-3 block">Our Services</span>
                     <h2
                         id="services-heading"
-                        className="text-3xl lg:text-4xl font-bold text-zinc-900 mb-6"
+                        className="text-2xl lg:text-3xl font-bold text-text-main mb-4"
                     >
                         Comprehensive Eye Care Services
                     </h2>
-                    <p className="text-zinc-600 text-lg">
+                    <p className="text-text-muted text-base">
                         From routine eye exams to specialist consultations, we offer complete
                         eye care services for the whole family at our Kumasi clinic.
                     </p>
                 </header>
 
                 <div
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+                    ref={gridRef}
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
                     role="list"
                     aria-label="Eye care services offered"
                 >
                     {services.map((service, index) => (
                         <article
                             key={index}
-                            className="bg-white rounded-2xl overflow-hidden group hover:shadow-xl hover:shadow-zinc-200/50 hover:-translate-y-1 transition-all duration-300 border border-zinc-100"
+                            data-stagger
+                            className="group relative bg-white rounded-xl overflow-hidden border border-slate-100 hover:border-brand/20 hover:bg-brand-light/30 transition-all duration-300"
                             role="listitem"
                             itemScope
                             itemType="https://schema.org/Service"
                         >
-                            {/* Image Header */}
-                            <div className="relative h-48 overflow-hidden">
+                            <div className="relative h-40 overflow-hidden bg-slate-100">
                                 <img
                                     src={service.image}
                                     alt={service.title}
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
-                                <div className="absolute top-4 left-4 w-10 h-10 bg-white/95 backdrop-blur-sm rounded-xl flex items-center justify-center text-brand shadow-sm">
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="absolute top-3 left-3 w-9 h-9 bg-white rounded-full flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-all duration-300">
                                     {service.icon}
                                 </div>
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                             </div>
 
-                            {/* Content */}
-                            <div className="p-8">
+                            <div className="p-5">
                                 <h3
-                                    className="text-lg font-bold text-zinc-900 mb-3 group-hover:text-brand transition-colors"
+                                    className="text-sm font-bold text-text-main mb-1.5 group-hover:text-brand transition-colors duration-200"
                                     itemProp="name"
                                 >
                                     {service.title}
                                 </h3>
                                 <p
-                                    className="text-zinc-600 text-sm leading-relaxed"
+                                    className="text-text-muted text-xs leading-relaxed"
                                     itemProp="description"
                                 >
                                     {service.desc}
@@ -134,67 +201,62 @@ const ServicesSection: React.FC = () => {
                     ))}
                 </div>
 
-                {/* Additional services note */}
-                <div className="mt-16 bg-white p-8 lg:p-12 rounded-2xl">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Additional Services */}
+                <div ref={additionalRef} className="mt-12 bg-slate-50 p-6 lg:p-8 rounded-2xl">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div>
-                            <h3 className="text-xl font-semibold text-zinc-900 mb-4">
+                            <h3 className="text-base font-bold text-text-main mb-3 flex items-center gap-2">
+                                <div className="w-7 h-7 bg-brand-light rounded-full flex items-center justify-center">
+                                    <Glasses size={14} className="text-brand" />
+                                </div>
                                 Eyewear & Products
                             </h3>
-                            <ul className="space-y-3 text-zinc-600">
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-brand mt-2 flex-shrink-0"></span>
-                                    Quality Designer Spectacle Frames & Accessories
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-brand mt-2 flex-shrink-0"></span>
-                                    Prescription & Fashion Sunglasses
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-brand mt-2 flex-shrink-0"></span>
-                                    Contact Lenses & Solutions
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-brand mt-2 flex-shrink-0"></span>
-                                    Low Vision Aids & Magnifiers
-                                </li>
+                            <ul className="space-y-2 text-text-secondary">
+                                {[
+                                    "Quality Designer Spectacle Frames & Accessories",
+                                    "Prescription & Fashion Sunglasses",
+                                    "Contact Lenses & Solutions",
+                                    "Low Vision Aids & Magnifiers"
+                                ].map((item, i) => (
+                                    <li key={i} className="flex items-center gap-2">
+                                        <span className="w-1 h-1 bg-brand rounded-full shrink-0"></span>
+                                        <span className="text-xs">{item}</span>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                         <div>
-                            <h3 className="text-xl font-semibold text-zinc-900 mb-4">
+                            <h3 className="text-base font-bold text-text-main mb-3 flex items-center gap-2">
+                                <div className="w-7 h-7 bg-accent-light rounded-full flex items-center justify-center">
+                                    <Stethoscope size={14} className="text-accent" />
+                                </div>
                                 Extended Services
                             </h3>
-                            <ul className="space-y-3 text-zinc-600">
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-accent mt-2 flex-shrink-0"></span>
-                                    Eye Health Outreaches & Mobile Eye Care
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-accent mt-2 flex-shrink-0"></span>
-                                    Glasses Dispensing & Repairs
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-accent mt-2 flex-shrink-0"></span>
-                                    Blood Glucose & BP Screening
-                                </li>
-                                <li className="flex items-start gap-3">
-                                    <span className="w-1.5 h-1.5 bg-accent mt-2 flex-shrink-0"></span>
-                                    Training & Eye Health Education
-                                </li>
+                            <ul className="space-y-2 text-text-secondary">
+                                {[
+                                    "Eye Health Outreaches & Mobile Eye Care",
+                                    "Glasses Dispensing & Repairs",
+                                    "Blood Glucose & BP Screening",
+                                    "Training & Eye Health Education"
+                                ].map((item, i) => (
+                                    <li key={i} className="flex items-center gap-2">
+                                        <span className="w-1 h-1 bg-accent rounded-full shrink-0"></span>
+                                        <span className="text-xs">{item}</span>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                {/* CTA for booking */}
-                <div className="mt-12 text-center">
+                <div className="mt-10 text-center">
                     <a
                         href="#appointment"
-                        className="btn-primary gap-2 py-4 px-10"
+                        className="magnetic btn-primary gap-2 py-3 px-8"
                         aria-label="Book an appointment for any of our eye care services"
                     >
                         Book Your Eye Exam
-                        <ArrowRight size={18} />
+                        <ArrowRight size={16} />
                     </a>
                 </div>
             </div>

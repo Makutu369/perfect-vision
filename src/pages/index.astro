@@ -43,8 +43,14 @@ const seoData = {
 		"affordable eye care kumasi",
 		"licensed eye clinic kumasi",
 		"HeFRA approved eye clinic",
+		"GAB health insurance kumasi",
+		"ACE health insurance kumasi",
+		"Cosmopolitan health insurance kumasi",
+		"Vitality health insurance kumasi",
+		"Phoenix health insurance kumasi",
+		"health insurance eye clinic",
 	],
-	image: "/images/og-home.jpg",
+	image: "/og-image.png",
 };
 
 // FAQ Schema for homepage
@@ -89,7 +95,7 @@ const faqSchema = {
 			name: "Does Perfect Vision Eye Care accept health insurance?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "Yes, Perfect Vision Eye Care accepts private health insurance. Please contact us or visit our clinic with your insurance details for verification.",
+				text: "Yes, Perfect Vision Eye Care accepts GAB, ACE, Cosmopolitan, Vitality and Phoenix Health Insurance. Bring your insurance card to your appointment and our team will verify your coverage. Visit our insurance page for more details.",
 			},
 		},
 		{
@@ -195,13 +201,13 @@ const serviceSchema = {
 >
 	<Header client:load />
 	<main id="main-content">
-		<Hero />
-		<FeatureIcons />
-		<AboutSection />
-		<ServicesSection />
+		<Hero client:load />
+		<FeatureIcons client:load />
+		<AboutSection client:load />
+		<ServicesSection client:load />
 		<AppointmentForm client:load />
 		<BlogAndTestimonial client:load />
-		<CTAStrip />
+		<CTAStrip client:load />
 		<MapSection client:visible />
 	</main>
 

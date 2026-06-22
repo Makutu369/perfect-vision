@@ -16,7 +16,7 @@ import {
 const seoData = {
     title: "About Perfect Vision Eye Care | Leading Eye Clinic in Kumasi Ghana",
     description:
-        "Learn about Perfect Vision Eye Care Clinic, Kumasi's trusted eye care provider since 2018. HeFRA licensed, DVLA approved, with experienced optometrists serving the Ashanti Region.",
+        "Learn about Perfect Vision Eye Care Clinic, Kumasi's trusted eye care provider. HeFRA licensed, DVLA approved, with experienced optometrists serving the Ashanti Region.",
     keywords: [
         "about perfect vision eye care",
         "eye clinic kumasi history",
@@ -50,13 +50,6 @@ const values = [
     },
 ];
 
-const milestones = [
-    { year: "2018", event: "Established at KNUST Ayeduase" },
-    { year: "2019", event: "Achieved HeFRA licensing" },
-    { year: "2020", event: "Approved as DVLA Eye Test Center" },
-    { year: "2021", event: "Started Corporate Screening Programs" },
-    { year: "2023", event: "Expanded Outreach Services" },
-];
 ---
 
 <Layout
@@ -95,7 +88,7 @@ const milestones = [
                         <h1
                             class="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 mb-6 leading-tight"
                         >
-                            Trusted Eye Care <br /> Since 2018
+                            Trusted Eye Care <br /> Specialists
                         </h1>
                         <p class="text-zinc-600 text-lg leading-relaxed mb-8">
                             Perfect Vision Eye Care Clinic has been serving the
@@ -199,50 +192,6 @@ const milestones = [
             </div>
         </section>
 
-        <!-- Timeline -->
-        <section class="section-lg bg-zinc-900 text-white">
-            <div class="container">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                    <div>
-                        <span
-                            class="text-brand-light font-bold text-sm tracking-wider uppercase mb-4 block"
-                            >Our Journey</span
-                        >
-                        <h2 class="text-3xl lg:text-4xl font-bold mb-6">
-                            Growing with Kumasi
-                        </h2>
-                        <p class="text-zinc-400 text-lg leading-relaxed mb-8">
-                            From our humble beginnings to becoming one of
-                            Kumasi's leading eye clinics, our journey has been
-                            driven by a passion for vision care excellence.
-                        </p>
-                        <a href="#appointment" class="btn-primary">
-                            Become Part of Our Story
-                        </a>
-                    </div>
-
-                    <div class="space-y-8">
-                        {
-                            milestones.map((milestone) => (
-                                <div class="flex gap-6 group">
-                                    <div class="w-16 flex-shrink-0 pt-1">
-                                        <span class="text-brand font-bold text-xl group-hover:text-white transition-colors duration-300">
-                                            {milestone.year}
-                                        </span>
-                                    </div>
-                                    <div class="relative pb-8 border-l border-zinc-800 pl-8 last:pb-0 last:border-l-0">
-                                        <div class="absolute top-2 -left-[5px] w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-brand transition-colors duration-300" />
-                                        <p class="text-lg font-medium text-zinc-200">
-                                            {milestone.event}
-                                        </p>
-                                    </div>
-                                </div>
-                            ))
-                        }
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <CTAStrip />
         <AppointmentForm client:visible />

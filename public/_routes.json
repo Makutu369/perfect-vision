@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/_astro/*",
+    "/favicon.ico",
+    "/robots.txt",
+    "/manifest.json",
+    "/rss.xml",
+    "/blog/*",
+    "/images/*",
+    "/dvla.png",
+    "/hefra.png",
+    "/founder.png",
+    "/founder-rm.png",
+    "/logo.jpeg"
+  ]
+}
