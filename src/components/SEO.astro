@@ -13,6 +13,8 @@ interface Props {
     modifiedTime?: string;
     author?: string;
     section?: string;
+    breadcrumbs?: { name: string; url: string }[];
+    medical?: boolean;
 }
 
 const {
@@ -27,6 +29,8 @@ const {
     modifiedTime,
     author,
     section,
+    breadcrumbs = [],
+    medical = false,
 } = Astro.props;
 
 const siteUrl = "https://perfectvisioneyecare.com";
@@ -64,6 +68,10 @@ const coreKeywords = [
     "Cosmopolitan health insurance",
     "Vitality health insurance",
     "Phoenix health insurance",
+    "eye clinic near me",
+    "eye doctor near me kumasi",
+    "optometrist near me",
+    "eye exam near me",
 ];
 
 const allKeywords = [...new Set([...coreKeywords, ...keywords])].join(", ");
@@ -219,6 +227,36 @@ const localBusinessSchema = {
         bestRating: "5",
         worstRating: "1",
     },
+    review: [
+        {
+            "@type": "Review",
+            author: { "@type": "Person", name: "Richmond Dagadu" },
+            reviewBody: "At Perfect Vision Eye Care Centre, they make your vision their priority. Their experienced team uses advanced technology to provide top-quality eye care tailored to your needs. From comprehensive eye exams to precise optical solutions, they deliver exceptional care at prices you can afford.",
+            name: "Excellent eye care service",
+            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+        },
+        {
+            "@type": "Review",
+            author: { "@type": "Person", name: "Patient" },
+            reviewBody: "Perfect Vision Eye Clinic is the best eye care clinic in Kumasi so far and even in Ghana due to their high level of professionalism, friendly and caring Doctors and staff in general. They have the best and standard medical equipment for your eye and visual health care.",
+            name: "Best eye clinic in Kumasi",
+            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+        },
+        {
+            "@type": "Review",
+            author: { "@type": "Person", name: "Patient" },
+            reviewBody: "A top-notch eye care centre with very sophisticated equipment to meet any demand of eye care. Perfect vision is the best place to turn to for your best and optimum eye care services. Services are affordable and patients feel at ease and get value for their money.",
+            name: "Top-notch eye care centre",
+            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+        },
+        {
+            "@type": "Review",
+            author: { "@type": "Person", name: "Patient" },
+            reviewBody: "Perfect Vision Eye Clinic handle their patients well. Best treatment and management of my condition so far. They have excellent doctors to solve your eye problems and strong frames and quality lenses. Indeed perfect vision eye clinic is second to none.",
+            name: "Excellent patient care",
+            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+        },
+    ],
 };
 
 // Website Schema
@@ -243,17 +281,19 @@ const websiteSchema = {
 };
 
 // Breadcrumb Schema
+const breadcrumbItems = [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+    ...breadcrumbs.map((bc, i) => ({
+        "@type": "ListItem" as const,
+        position: i + 2,
+        name: bc.name,
+        item: bc.url.startsWith("http") ? bc.url : `${siteUrl}${bc.url}`,
+    })),
+];
 const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-        {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteUrl,
-        },
-    ],
+    itemListElement: breadcrumbItems,
 };
 
 // Article Schema (for blog posts)
@@ -393,7 +433,11 @@ const medicalWebPageSchema = {
         />
     )
 }
-<script
-    type="application/ld+json"
-    set:html={JSON.stringify(medicalWebPageSchema)}
-/>
+{
+    medical && (
+        <script
+            type="application/ld+json"
+            set:html={JSON.stringify(medicalWebPageSchema)}
+        />
+    )
+}

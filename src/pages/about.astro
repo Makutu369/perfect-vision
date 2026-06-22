@@ -56,6 +56,11 @@ const values = [
     title={seoData.title}
     description={seoData.description}
     keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "About", url: "/about" },
+    ]}
+    medical
 >
     <Header client:load />
 

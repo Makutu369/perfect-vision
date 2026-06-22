@@ -69,6 +69,12 @@ const steps = [
     title={seoData.title}
     description={seoData.description}
     keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
+        { name: "DVLA Eye Test", url: "/dvla-eye-test" },
+    ]}
+    medical
 >
     <Header client:load />
 

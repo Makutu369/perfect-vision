@@ -31,6 +31,10 @@ const seoData = {
     description={seoData.description}
     keywords={seoData.keywords}
     image={seoData.image}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Blog", url: "/blog" },
+    ]}
 >
     <Header client:load />
 

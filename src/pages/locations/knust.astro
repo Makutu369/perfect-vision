@@ -1,0 +1,442 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/header";
+import AppointmentForm from "../../components/appointment-form";
+import CTAStrip from "../../components/cta-strip";
+import {
+    MapPin,
+    Phone,
+    Clock,
+    CheckCircle2,
+    Navigation,
+    Star,
+    GraduationCap,
+    Users,
+    Eye,
+    ClipboardList,
+    Glasses,
+    ScanEye,
+    Car,
+} from "lucide-react";
+
+const seoData = {
+    title: "Eye Clinic Near KNUST | Optometrist Near KNUST Campus Kumasi",
+    description:
+        "Looking for an eye clinic near KNUST? Perfect Vision Eye Care is located just minutes from KNUST campus in Ayeduase. Comprehensive eye exams, glasses, contact lenses & DVLA eye tests. Call 054 748 4611.",
+    keywords: [
+        "eye clinic near KNUST",
+        "KNUST eye doctor",
+        "eye care near KNUST campus",
+        "optometrist near KNUST",
+        "KNUST eye examination",
+        "eye test near KNUST university",
+        "glasses near KNUST",
+        "contact lenses KNUST",
+        "eye clinic Ayeduase KNUST",
+        "student eye care Kumasi",
+    ],
+};
+
+const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+        {
+            "@type": "Question",
+            name: "Where is the nearest eye clinic to KNUST campus?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Perfect Vision Eye Care Clinic is the closest eye clinic to KNUST campus, located on Ayeduase Kotei Road, just a 5-10 minute walk from the university. We are near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Do you offer student discounts at your eye clinic near KNUST?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, we offer competitive pricing for KNUST students and staff. We accept various health insurance plans including GAB, ACE, Cosmopolitan, Vitality, and Phoenix Insurance. Contact us at 054 748 4611 for current student offers.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What eye care services do you offer for university students?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "We offer comprehensive eye examinations, glasses and spectacle fitting, contact lens services, DVLA eye tests for students needing driver's licenses, and screening for computer vision syndrome common among students. We stock affordable frames suitable for student budgets.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "How far is Perfect Vision Eye Care from KNUST main gate?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Perfect Vision Eye Care is approximately 1.5 km from KNUST main gate. It's a short walk down Ayeduase Kotei Road, or you can take a short taxi ride. We are located near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting.",
+            },
+        },
+    ],
+};
+
+const services = [
+    {
+        icon: ClipboardList,
+        title: "Comprehensive Eye Exam",
+        desc: "Full eye health assessment including vision testing, pressure checks, and retinal screening.",
+    },
+    {
+        icon: Glasses,
+        title: "Glasses & Frames",
+        desc: "Affordable designer frames and quality prescription lenses for students and staff.",
+    },
+    {
+        icon: ScanEye,
+        title: "Contact Lenses",
+        desc: "Professional fitting for daily, weekly, and monthly disposable contact lenses.",
+    },
+    {
+        icon: Car,
+        title: "DVLA Eye Test",
+        desc: "Approved DVLA eye test center for your driver's license requirements.",
+    },
+    {
+        icon: Eye,
+        title: "Computer Vision Screening",
+        desc: "Specialized assessment for screen-related eye strain common among students.",
+    },
+    {
+        icon: Users,
+        title: "Group Eye Screening",
+        desc: "Corporate and group eye screening programs for KNUST departments and halls.",
+    },
+];
+
+const stats = [
+    { value: "5 min", label: "Walk from KNUST" },
+    { value: "1000+", label: "Students Served" },
+    { value: "4.9", label: "Google Rating" },
+    { value: "10+", label: "Years Experience" },
+];
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Locations", url: "/" },
+        { name: "KNUST", url: "/locations/knust" },
+    ]}
+    medical
+>
+    <Header client:load />
+
+    <main id="main-content" class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="relative bg-zinc-900 overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand/20 via-transparent to-brand/10"></div>
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+
+            <div class="container relative z-10">
+                <div class="max-w-3xl">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="inline-flex items-center gap-1.5 bg-brand/20 text-brand-light text-xs font-semibold px-3 py-1.5 rounded-full border border-brand/30">
+                            <GraduationCap size={14} />
+                            Near KNUST Campus
+                        </span>
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                        Eye Clinic Near <span class="text-brand-light">KNUST</span>
+                    </h1>
+
+                    <p class="text-white/70 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+                        Your trusted eye care provider just steps from KNUST campus. Professional eye examinations, quality glasses, and contact lenses for students, staff, and the entire Ayeduase community.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=6.6885,-1.5626"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="magnetic inline-flex items-center gap-2 bg-brand text-white py-3 px-6 rounded-full font-semibold hover:bg-brand/90 transition-colors text-sm"
+                        >
+                            <Navigation size={16} />
+                            Get Directions
+                        </a>
+                        <a
+                            href="tel:+233547484611"
+                            class="magnetic inline-flex items-center gap-2 border border-white/30 text-white py-3 px-6 rounded-full font-semibold hover:bg-white/10 transition-colors text-sm"
+                        >
+                            <Phone size={16} />
+                            Call Now
+                        </a>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        {stats.map((stat) => (
+                            <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold text-white mb-1">{stat.value}</div>
+                                <div class="text-white/50 text-xs">{stat.label}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Details -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="label mb-4 block">Our Location</span>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-6">
+                            Walking Distance from KNUST
+                        </h2>
+                        <p class="text-zinc-600 leading-relaxed mb-8">
+                            Perfect Vision Eye Care Clinic is conveniently located on Ayeduase Kotei Road, just a short walk from KNUST campus. Whether you're a student heading to class or staff member on campus, quality eye care is right at your doorstep.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <MapPin size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Address</h4>
+                                    <p class="text-zinc-600 text-sm">Ayeduase Kotei Rd, Near Laud K. Pharmacy (Hydes Hostel), Opposite Ford Fitting, Kumasi</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Phone size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Phone</h4>
+                                    <p class="text-zinc-600 text-sm">054 748 4611 | 050 310 5367</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Clock size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Opening Hours</h4>
+                                    <p class="text-zinc-600 text-sm">Mon - Fri: 8am - 6pm | Sat: 9am - 3pm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&destination=6.6885,-1.5626"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 bg-brand text-white py-3 px-6 rounded-full font-semibold hover:bg-brand/90 transition-colors text-sm"
+                            >
+                                <Navigation size={16} />
+                                Get Directions from KNUST
+                            </a>
+                            <a
+                                href="https://search.google.com/local/writereview?placeid=ChIJPerfectVision"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 border border-zinc-200 text-zinc-700 py-3 px-6 rounded-full font-semibold hover:bg-zinc-50 transition-colors text-sm"
+                            >
+                                <Star size={16} />
+                                Review us on Google
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="h-[400px] lg:h-[500px] bg-zinc-100 rounded-xl overflow-hidden border border-zinc-200">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.6!2d-1.5626!3d6.6885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDEnMTguNiJOIDHCsDMzJzQ1LjQiVw!5e0!3m2!1sen!2sgh!4v1234567890"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Perfect Vision Eye Care Clinic near KNUST"
+                            class="grayscale hover:grayscale-0 transition-all duration-500"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="label mb-3 block">For KNUST Community</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">
+                        Eye Care Services Near Campus
+                    </h2>
+                    <p class="text-zinc-600 leading-relaxed">
+                        From routine eye exams to specialized screenings, we provide comprehensive eye care tailored for students, faculty, and staff.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {services.map((service) => (
+                        <div class="bg-white p-8 rounded-sm shadow-sm hover:shadow-lg transition-all duration-300 group">
+                            <div class="w-12 h-12 bg-zinc-100 text-zinc-900 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors rounded-sm">
+                                <service.icon size={24} stroke-width={1.5} />
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-900 mb-3">{service.title}</h3>
+                            <p class="text-zinc-600 text-sm leading-relaxed">{service.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Why KNUST Students Choose Us -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="label mb-4 block">Why Choose Us</span>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-6">
+                            Why KNUST Students Choose Perfect Vision
+                        </h2>
+                        <p class="text-zinc-600 leading-relaxed mb-8">
+                            We understand the unique needs of university students. From screen-related eye strain to affordable eyewear options, we've got you covered.
+                        </p>
+
+                        <div class="space-y-4">
+                            {[
+                                "Conveniently located near campus - walk over between classes",
+                                "Student-friendly pricing and flexible payment options",
+                                "Quick appointments - perfect for busy schedules",
+                                "Screen fatigue assessment for heavy computer users",
+                                "Insurance accepted - GAB, ACE, Cosmopolitan, Vitality, Phoenix",
+                                "DVLA eye tests for students getting driver's licenses",
+                            ].map((item) => (
+                                <div class="flex items-start gap-3">
+                                    <CheckCircle2 size={20} className="text-brand mt-0.5 shrink-0" />
+                                    <span class="text-zinc-700 text-sm leading-relaxed">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-50 p-8 rounded-xl border border-zinc-100">
+                        <h3 class="text-xl font-bold text-zinc-900 mb-6">Directions from KNUST</h3>
+                        <div class="space-y-4">
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 bg-brand text-white flex items-center justify-center rounded-full text-sm font-bold shrink-0">1</div>
+                                <p class="text-zinc-600 text-sm">Exit KNUST campus through the main gate or Ayeduase gate</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 bg-brand text-white flex items-center justify-center rounded-full text-sm font-bold shrink-0">2</div>
+                                <p class="text-zinc-600 text-sm">Walk down Ayeduase Kotei Road towards the main road</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 bg-brand text-white flex items-center justify-center rounded-full text-sm font-bold shrink-0">3</div>
+                                <p class="text-zinc-600 text-sm">Pass Laud K. Pharmacy (Hydes Hostel) on your right</p>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 bg-brand text-white flex items-center justify-center rounded-full text-sm font-bold shrink-0">4</div>
+                                <p class="text-zinc-600 text-sm">Perfect Vision Eye Care Clinic is opposite Ford Fitting - about 5-10 minutes walk</p>
+                            </div>
+                        </div>
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=6.6885,-1.5626"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-brand text-white py-3 px-6 rounded-full font-semibold hover:bg-brand/90 transition-colors text-sm"
+                        >
+                            <Navigation size={16} />
+                            Open in Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="label mb-3 block">FAQs</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900">
+                        Frequently Asked Questions
+                    </h2>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <details class="bg-white border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>Where is the nearest eye clinic to KNUST campus?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Perfect Vision Eye Care Clinic is the closest eye clinic to KNUST campus, located on Ayeduase Kotei Road, just a 5-10 minute walk from the university. We are near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting.
+                        </div>
+                    </details>
+
+                    <details class="bg-white border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>Do you offer student discounts?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Yes, we offer competitive pricing for KNUST students and staff. We accept various health insurance plans including GAB, ACE, Cosmopolitan, Vitality, and Phoenix Insurance. Contact us at 054 748 4611 for current student offers.
+                        </div>
+                    </details>
+
+                    <details class="bg-white border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>What eye care services do you offer for students?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            We offer comprehensive eye examinations, glasses and spectacle fitting, contact lens services, DVLA eye tests for students needing driver's licenses, and screening for computer vision syndrome common among students. We stock affordable frames suitable for student budgets.
+                        </div>
+                    </details>
+
+                    <details class="bg-white border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>How far is the clinic from KNUST main gate?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Perfect Vision Eye Care is approximately 1.5 km from KNUST main gate. It's a short walk down Ayeduase Kotei Road, or you can take a short taxi ride. We are located near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review CTA -->
+        <section class="py-12 bg-brand">
+            <div class="container">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">Love Our Service?</h3>
+                        <p class="text-white/80 text-sm">Share your experience and help other KNUST students find quality eye care.</p>
+                    </div>
+                    <a
+                        href="https://search.google.com/local/writereview?placeid=ChIJPerfectVision"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-white text-brand py-3 px-6 rounded-full font-semibold hover:bg-zinc-100 transition-colors text-sm shrink-0"
+                    >
+                        <Star size={16} />
+                        Review us on Google
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+        <AppointmentForm client:visible />
+    </main>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Layout>

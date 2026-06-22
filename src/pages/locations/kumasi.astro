@@ -1,0 +1,586 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/header";
+import AppointmentForm from "../../components/appointment-form";
+import CTAStrip from "../../components/cta-strip";
+import {
+    MapPin,
+    Phone,
+    Clock,
+    CheckCircle2,
+    Navigation,
+    Star,
+    Building2,
+    Eye,
+    ClipboardList,
+    Glasses,
+    ScanEye,
+    Car,
+    Shield,
+    Users,
+    ZoomIn,
+} from "lucide-react";
+
+const seoData = {
+    title: "Eye Clinic Kumasi | Best Eye Doctor in Kumasi Ghana | Eye Care Ashanti Region",
+    description:
+        "Perfect Vision Eye Care is the best eye clinic in Kumasi, Ghana. Comprehensive eye exams, glasses, contact lenses, DVLA eye tests & specialist care. Serving all of Ashanti Region. Call 054 748 4611.",
+    keywords: [
+        "eye clinic Kumasi",
+        "best eye clinic in Kumasi",
+        "eye doctor Kumasi Ghana",
+        "eye care Ashanti Region",
+        "optometrist Kumasi",
+        "optician Kumasi Ghana",
+        "eye examination Kumasi",
+        "eye test Kumasi",
+        "glasses Kumasi",
+        "spectacles Kumasi",
+        "contact lenses Kumasi",
+        "DVLA eye test Kumasi",
+        "paediatric eye care Kumasi",
+        "children eye doctor Kumasi",
+        "corporate eye screening Kumasi",
+        "health insurance eye clinic Kumasi",
+        "GAB insurance eye care",
+        "ACE insurance eye services",
+        "eye specialist Kumasi",
+        "perfect vision Kumasi",
+        "eye clinic near me Kumasi",
+        "eye doctor near me Kumasi",
+    ],
+};
+
+const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+        {
+            "@type": "Question",
+            name: "What is the best eye clinic in Kumasi?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Perfect Vision Eye Care Clinic is widely regarded as one of the best eye clinics in Kumasi, Ghana. Located at Ayeduase Kotei Road, we offer comprehensive eye examinations, glasses, contact lenses, DVLA eye tests, and specialist eye care services. We are HeFRA licensed and have been serving the Kumasi community for over 10 years.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Do you accept health insurance in Kumasi?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, Perfect Vision Eye Care accepts multiple health insurance plans including GAB Health Insurance, ACE Health Insurance, Cosmopolitan Health Insurance, Vitality Health Insurance, and Phoenix Health Insurance. Simply bring your insurance card to your appointment.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What services does Perfect Vision Eye Care offer?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "We offer a full range of eye care services: Comprehensive Eye Examinations, Glasses & Spectacles, Contact Lens Fitting, DVLA Eye Tests, Paediatric Eye Care, Low Vision Assessment, Binocular Vision Assessment, and Corporate Eye Screening. We also stock designer frames, sunglasses, and contact lens solutions.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "How do I get to Perfect Vision Eye Care from Kumasi city center?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "From Kumasi city center (Kejetia/Adum), take a taxi or trotro towards KNUST/Ayeduase. Our clinic is located on Ayeduase Kotei Road, near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting. The journey takes approximately 15-20 minutes by car. You can also use Google Maps for directions.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What are the opening hours of Perfect Vision Eye Care?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Our opening hours are: Monday to Friday: 8:00 AM to 6:00 PM, Saturday: 9:00 AM to 3:00 PM. We are closed on Sundays and public holidays. Walk-ins are welcome, but we recommend calling ahead at 054 748 4611.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Is Perfect Vision an approved DVLA eye test center?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, Perfect Vision Eye Care is an approved DVLA Eye Test Center in Kumasi. We conduct the official eye examinations required for driver's license applications and renewals. Results are provided on the same day.",
+            },
+        },
+    ],
+};
+
+const services = [
+    {
+        icon: ClipboardList,
+        title: "Comprehensive Eye Examination",
+        desc: "Complete eye health assessment including vision testing, eye pressure measurement, retinal examination, and screening for glaucoma, cataracts, and other conditions.",
+    },
+    {
+        icon: Glasses,
+        title: "Glasses & Spectacles",
+        desc: "Wide selection of designer and affordable frames with quality prescription lenses. Progressive lenses, reading glasses, and fashion eyewear available.",
+    },
+    {
+        icon: ScanEye,
+        title: "Contact Lens Services",
+        desc: "Professional contact lens fitting and assessment. Daily, weekly, and monthly disposable lenses, plus specialty lenses for astigmatism and presbyopia.",
+    },
+    {
+        icon: Car,
+        title: "DVLA Eye Test",
+        desc: "Officially approved DVLA Eye Test Center. Get your eye examination for driver's license application or renewal with same-day certification.",
+    },
+    {
+        icon: Eye,
+        title: "Paediatric Eye Care",
+        desc: "Specialized eye examinations for children with gentle, child-friendly assessments. Early detection of vision problems in young eyes.",
+    },
+    {
+        icon: ZoomIn,
+        title: "Low Vision Assessment",
+        desc: "Specialized evaluation and visual aids for patients with significant vision impairment. Magnifiers, telescopes, and assistive devices.",
+    },
+    {
+        icon: Building2,
+        title: "Corporate Eye Screening",
+        desc: "On-site eye screening programs for companies and organizations in Kumasi and the Ashanti Region. Group discounts available.",
+    },
+    {
+        icon: Shield,
+        title: "Health Insurance Accepted",
+        desc: "We accept GAB, ACE, Cosmopolitan, Vitality, and Phoenix Health Insurance. Bring your insurance card to your appointment.",
+    },
+    {
+        icon: Users,
+        title: "Binocular Vision Assessment",
+        desc: "Evaluation of eye coordination and alignment. Treatment for strabismus and amblyopia in both children and adults.",
+    },
+];
+
+const directions = [
+    {
+        area: "From Kejetia / Adum (City Center)",
+        direction: "Take a taxi or trotro towards KNUST/Ayeduase. Travel down University Road, turn onto Ayeduase Kotei Road. We are near Laud K. Pharmacy, opposite Ford Fitting. Journey: ~15-20 minutes.",
+    },
+    {
+        area: "From Adum",
+        direction: "Head towards KNUST via University Road. Continue past the main campus gate. Turn onto Ayeduase Kotei Road. Look for Laud K. Pharmacy (Hydes Hostel) - we are opposite Ford Fitting.",
+    },
+    {
+        area: "From Ahodwo",
+        direction: "Take the Ahodwo-KNUST road towards the university. Continue past the KNUST hospital area. Turn onto Ayeduase Kotei Road. We are a short drive from the Ahodwo roundabout.",
+    },
+    {
+        area: "From Bantama",
+        direction: "Take the road towards KNUST. Pass through the main campus area. Turn onto Ayeduase Kotei Road. We are near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting.",
+    },
+    {
+        area: "From Ejisu",
+        direction: "Take the Kumasi-Ejisu road towards the city. Enter Kumasi via the KNUST area. Turn onto Ayeduase Kotei Road. We are approximately 20 minutes from Ejisu by car.",
+    },
+    {
+        area: "From Ashanti Region (Outside Kumasi)",
+        direction: "Head towards Kumasi city center. Follow signs to KNUST/Ayeduase. Our clinic is on Ayeduase Kotei Road, near Laud K. Pharmacy (Hydes Hostel). We serve patients from all over the Ashanti Region.",
+    },
+];
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Locations", url: "/" },
+        { name: "Kumasi", url: "/locations/kumasi" },
+    ]}
+    medical
+>
+    <Header client:load />
+
+    <main id="main-content" class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="relative bg-zinc-900 overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand/20 via-transparent to-brand/10"></div>
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+
+            <div class="container relative z-10">
+                <div class="max-w-4xl">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="inline-flex items-center gap-1.5 bg-brand/20 text-brand-light text-xs font-semibold px-3 py-1.5 rounded-full border border-brand/30">
+                            <Building2 size={14} />
+                            Serving All of Kumasi
+                        </span>
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                        The Best Eye Clinic in <span class="text-brand-light">Kumasi</span>
+                    </h1>
+
+                    <p class="text-white/70 text-lg md:text-xl leading-relaxed mb-8 max-w-3xl">
+                        Perfect Vision Eye Care Clinic is Kumasi's trusted provider of comprehensive eye care services. From routine eye exams to specialist treatments, we serve individuals and families across Kumasi and the entire Ashanti Region.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=6.6885,-1.5626"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="magnetic inline-flex items-center gap-2 bg-brand text-white py-3 px-6 rounded-full font-semibold hover:bg-brand/90 transition-colors text-sm"
+                        >
+                            <Navigation size={16} />
+                            Get Directions
+                        </a>
+                        <a
+                            href="tel:+233547484611"
+                            class="magnetic inline-flex items-center gap-2 border border-white/30 text-white py-3 px-6 rounded-full font-semibold hover:bg-white/10 transition-colors text-sm"
+                        >
+                            <Phone size={16} />
+                            Call Now
+                        </a>
+                        <a
+                            href="/services"
+                            class="magnetic inline-flex items-center gap-2 border border-white/30 text-white py-3 px-6 rounded-full font-semibold hover:bg-white/10 transition-colors text-sm"
+                        >
+                            <Eye size={16} />
+                            View Services
+                        </a>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">10+</div>
+                            <div class="text-white/50 text-xs">Years Serving Kumasi</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">5000+</div>
+                            <div class="text-white/50 text-xs">Happy Patients</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">4.9</div>
+                            <div class="text-white/50 text-xs">Google Rating</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">5</div>
+                            <div class="text-white/50 text-xs">Insurance Plans</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Details -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="label mb-4 block">Find Us</span>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-6">
+                            Located in the Heart of Kumasi
+                        </h2>
+                        <p class="text-zinc-600 leading-relaxed mb-8">
+                            Perfect Vision Eye Care Clinic is centrally located on Ayeduase Kotei Road, making us easily accessible from all parts of Kumasi. Whether you're coming from the city center, Adum, Ahodwo, or any other part of the Ashanti Region, we're conveniently positioned to serve you.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <MapPin size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Address</h4>
+                                    <p class="text-zinc-600 text-sm">Ayeduase Kotei Rd, Near Laud K. Pharmacy (Hydes Hostel), Opposite Ford Fitting, Kumasi, Ghana</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Phone size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Phone</h4>
+                                    <p class="text-zinc-600 text-sm">054 748 4611 | 050 310 5367</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Clock size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Opening Hours</h4>
+                                    <p class="text-zinc-600 text-sm">Mon - Fri: 8am - 6pm | Sat: 9am - 3pm</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Shield size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Insurance Accepted</h4>
+                                    <p class="text-zinc-600 text-sm">GAB, ACE, Cosmopolitan, Vitality, Phoenix Health Insurance</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&destination=6.6885,-1.5626"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 bg-brand text-white py-3 px-6 rounded-full font-semibold hover:bg-brand/90 transition-colors text-sm"
+                            >
+                                <Navigation size={16} />
+                                Get Directions
+                            </a>
+                            <a
+                                href="https://search.google.com/local/writereview?placeid=ChIJPerfectVision"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 border border-zinc-200 text-zinc-700 py-3 px-6 rounded-full font-semibold hover:bg-zinc-50 transition-colors text-sm"
+                            >
+                                <Star size={16} />
+                                Review us on Google
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="h-[400px] lg:h-[500px] bg-zinc-100 rounded-xl overflow-hidden border border-zinc-200">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.6!2d-1.5626!3d6.6885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDEnMTguNiJOIDHCsDMzJzQ1LjQiVw!5e0!3m2!1sen!2sgh!4v1234567890"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Perfect Vision Eye Care Clinic Kumasi"
+                            class="grayscale hover:grayscale-0 transition-all duration-500"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="label mb-3 block">Our Services</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">
+                        Complete Eye Care for Kumasi
+                    </h2>
+                    <p class="text-zinc-600 leading-relaxed">
+                        We provide a comprehensive range of eye care services using modern diagnostic equipment and proven techniques.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {services.map((service) => (
+                        <div class="bg-white p-8 rounded-sm shadow-sm hover:shadow-lg transition-all duration-300 group border border-zinc-100">
+                            <div class="w-12 h-12 bg-zinc-100 text-zinc-900 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors rounded-sm">
+                                <service.icon size={24} stroke-width={1.5} />
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-900 mb-3">{service.title}</h3>
+                            <p class="text-zinc-600 text-sm leading-relaxed">{service.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Directions from Various Parts of Kumasi -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="label mb-3 block">Getting Here</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">
+                        Directions from Around Kumasi
+                    </h2>
+                    <p class="text-zinc-600 leading-relaxed">
+                        No matter where you are in Kumasi, we're easy to find. Here are directions from popular areas across the city.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    {directions.map((item) => (
+                        <div class="bg-zinc-50 p-6 rounded-xl border border-zinc-100">
+                            <div class="flex items-start gap-3 mb-3">
+                                <div class="w-8 h-8 bg-brand text-white flex items-center justify-center rounded-full shrink-0">
+                                    <Navigation size={14} />
+                                </div>
+                                <h3 class="font-bold text-zinc-900">{item.area}</h3>
+                            </div>
+                            <p class="text-zinc-600 text-sm leading-relaxed pl-11">{item.direction}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="label mb-4 block">Why Perfect Vision</span>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-6">
+                            Why Kumasi Trusts Perfect Vision
+                        </h2>
+                        <p class="text-zinc-600 leading-relaxed mb-8">
+                            For over a decade, Perfect Vision Eye Care has been the trusted eye care provider for families across Kumasi and the Ashanti Region. Here's why thousands choose us:
+                        </p>
+
+                        <div class="space-y-4">
+                            {[
+                                "HeFRA licensed healthcare facility",
+                                "Approved DVLA Eye Test Center",
+                                "Modern diagnostic equipment",
+                                "Experienced, qualified optometrists",
+                                "5 major health insurance plans accepted",
+                                "Affordable pricing for all budgets",
+                                "Convenient location in Ayeduase",
+                                "Serving patients from all over Ashanti Region",
+                            ].map((item) => (
+                                <div class="flex items-start gap-3">
+                                    <CheckCircle2 size={20} className="text-brand mt-0.5 shrink-0" />
+                                    <span class="text-zinc-700 text-sm leading-relaxed">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl border border-zinc-100 shadow-sm">
+                        <h3 class="text-xl font-bold text-zinc-900 mb-6">Our Role in the Community</h3>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Eye size={20} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm mb-1">Community Health</h4>
+                                    <p class="text-zinc-600 text-sm">We conduct regular free eye screening programs in schools and communities across Kumasi.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Users size={20} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm mb-1">Corporate Partnerships</h4>
+                                    <p class="text-zinc-600 text-sm">We partner with businesses and organizations across Kumasi for employee eye wellness programs.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Building2 size={20} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm mb-1">Serving Ashanti Region</h4>
+                                    <p class="text-zinc-600 text-sm">Patients travel from Ejisu, Konongo, Mampong, Obuasi, and beyond for our quality eye care services.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="label mb-3 block">FAQs</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900">
+                        Frequently Asked Questions
+                    </h2>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>What is the best eye clinic in Kumasi?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Perfect Vision Eye Care Clinic is widely regarded as one of the best eye clinics in Kumasi, Ghana. Located at Ayeduase Kotei Road, we offer comprehensive eye examinations, glasses, contact lenses, DVLA eye tests, and specialist eye care services. We are HeFRA licensed and have been serving the Kumasi community for over 10 years.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>Do you accept health insurance?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Yes, Perfect Vision Eye Care accepts multiple health insurance plans including GAB Health Insurance, ACE Health Insurance, Cosmopolitan Health Insurance, Vitality Health Insurance, and Phoenix Health Insurance. Simply bring your insurance card to your appointment.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>What services do you offer?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            We offer a full range of eye care services: Comprehensive Eye Examinations, Glasses & Spectacles, Contact Lens Fitting, DVLA Eye Tests, Paediatric Eye Care, Low Vision Assessment, Binocular Vision Assessment, and Corporate Eye Screening. We also stock designer frames, sunglasses, and contact lens solutions.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>How do I get to your clinic from Kumasi city center?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            From Kumasi city center (Kejetia/Adum), take a taxi or trotro towards KNUST/Ayeduase. Our clinic is located on Ayeduase Kotei Road, near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting. The journey takes approximately 15-20 minutes by car. You can also use Google Maps for directions.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>What are your opening hours?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Our opening hours are: Monday to Friday: 8:00 AM to 6:00 PM, Saturday: 9:00 AM to 3:00 PM. We are closed on Sundays and public holidays. Walk-ins are welcome, but we recommend calling ahead at 054 748 4611.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>Is Perfect Vision an approved DVLA eye test center?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Yes, Perfect Vision Eye Care is an approved DVLA Eye Test Center in Kumasi. We conduct the official eye examinations required for driver's license applications and renewals. Results are provided on the same day.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review CTA -->
+        <section class="py-12 bg-brand">
+            <div class="container">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">Love Our Service?</h3>
+                        <p class="text-white/80 text-sm">Share your experience and help others in Kumasi find quality eye care.</p>
+                    </div>
+                    <a
+                        href="https://search.google.com/local/writereview?placeid=ChIJPerfectVision"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-white text-brand py-3 px-6 rounded-full font-semibold hover:bg-zinc-100 transition-colors text-sm shrink-0"
+                    >
+                        <Star size={16} />
+                        Review us on Google
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+        <AppointmentForm client:visible />
+    </main>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Layout>

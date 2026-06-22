@@ -1,0 +1,514 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/header";
+import CTAStrip from "../../components/cta-strip";
+import AppointmentForm from "../../components/appointment-form";
+import { COMPANY_INFO } from "../../constants";
+import {
+    Eye,
+    CheckCircle2,
+    Clock,
+    FileText,
+    MapPin,
+    Phone,
+    ShieldCheck,
+    AlertCircle,
+    Search,
+    Activity,
+    Glasses,
+    Heart,
+    Users,
+    Stethoscope
+} from "lucide-react";
+
+const seoData = {
+    title: "Comprehensive Eye Examination in Kumasi | Perfect Vision Eye Care",
+    description:
+        "Get a comprehensive eye exam near me in Kumasi, Ghana. Professional eye examination including visual acuity, eye pressure, retinal exam & glaucoma screening at Perfect Vision Eye Care Clinic.",
+    keywords: [
+        "eye exam kumasi",
+        "eye examination near me",
+        "eye test near me kumasi",
+        "comprehensive eye exam kumasi",
+        "eye doctor kumasi",
+        "eye checkup kumasi",
+        "eye screening kumasi",
+        "optometrist kumasi",
+        "eye exam near me",
+        "eye test near me",
+    ],
+};
+
+const benefits = [
+    {
+        title: "Advanced Diagnostic Equipment",
+        description: "We use state-of-the-art technology including digital retinal imaging and non-contact tonometry for accurate results.",
+        icon: Search,
+    },
+    {
+        title: "Thorough Assessment",
+        description: "Our eye exams go beyond basic vision tests. We screen for glaucoma, cataracts, macular degeneration, and other eye conditions.",
+        icon: Eye,
+    },
+    {
+        title: "Expert Optometrists",
+        description: "Our licensed and experienced eye care professionals provide personalized recommendations for your visual health.",
+        icon: Stethoscope,
+    },
+];
+
+const whatIsIncluded = [
+    {
+        title: "Visual Acuity Testing",
+        description: "Precise measurement of your sharpness of vision at near and distance using standardized eye charts.",
+        icon: Eye,
+    },
+    {
+        title: "Eye Pressure Measurement",
+        description: "Non-contact tonometry test to detect early signs of glaucoma — completely painless and takes seconds.",
+        icon: Activity,
+    },
+    {
+        title: "Retinal Examination",
+        description: "Detailed examination of the back of your eye to detect diabetic retinopathy, macular degeneration, and other retinal conditions.",
+        icon: Search,
+    },
+    {
+        title: "Glaucoma Screening",
+        description: "Comprehensive screening to measure your intraocular pressure and assess your optic nerve health for early glaucoma detection.",
+        icon: ShieldCheck,
+    },
+    {
+        title: "Binocular Vision Assessment",
+        description: "Evaluation of how your eyes work together to detect issues like strabismus, convergence insufficiency, and eye muscle imbalances.",
+        icon: Glasses,
+    },
+    {
+        title: "Lens Prescription",
+        description: "Accurate prescription determination for glasses or contact lenses tailored to your specific visual needs.",
+        icon: FileText,
+    },
+];
+
+const steps = [
+    {
+        title: "Book Your Appointment",
+        description: `Schedule your comprehensive eye exam online or call us at ${COMPANY_INFO.phone}. Walk-ins are also welcome.`,
+    },
+    {
+        title: "Complete Eye Assessment",
+        description: "Our optometrist will perform a series of tests including visual acuity, eye pressure, refraction, and retinal examination.",
+    },
+    {
+        title: "Review Your Results",
+        description: "Get a detailed explanation of your eye health and receive your personalized prescription if needed.",
+    },
+    {
+        title: "Personalized Recommendations",
+        description: "Our team will recommend the best vision correction options — glasses, contact lenses, or specialist referral if required.",
+    },
+];
+
+const faqs = [
+    {
+        question: "How often should I get my eyes examined?",
+        answer: "We recommend a comprehensive eye exam every 1-2 years for adults under 40, and annually for those over 40 or with existing eye conditions. Children should have their first eye exam between 6-12 months.",
+    },
+    {
+        question: "What should I bring to my eye examination?",
+        answer: "Bring your current glasses or contact lenses (if any), a list of current medications, your health insurance card, and any previous eye test results. Your Ghana Card or valid ID is also required.",
+    },
+    {
+        question: "How long does a comprehensive eye exam take?",
+        answer: "A standard comprehensive eye exam at Perfect Vision takes approximately 30-45 minutes. This allows sufficient time for all diagnostic tests and a thorough consultation with our optometrist.",
+    },
+    {
+        question: "Do I need a referral for an eye exam?",
+        answer: "No, you do not need a referral. You can book an appointment directly with us for a comprehensive eye examination. However, if you have a referral from your doctor, please bring it along.",
+    },
+    {
+        question: "What eye conditions can be detected during an exam?",
+        answer: "Our comprehensive eye exams can detect refractive errors (nearsightedness, farsightedness, astigmatism), glaucoma, cataracts, diabetic retinopathy, macular degeneration, dry eye disease, and other eye conditions.",
+    },
+    {
+        question: "Is the eye exam covered by insurance?",
+        answer: "Many health insurance plans cover eye examinations. We accept GAB Health Insurance, ACE Health Insurance, Cosmopolitan Health Insurance, Vitality Health Insurance, and Phoenix Health Insurance. Please contact us to verify your coverage.",
+    },
+];
+
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "MedicalProcedure",
+    "name": "Comprehensive Eye Examination",
+    "description": "Complete eye health assessment including visual acuity testing, eye pressure measurement, retinal examination, and glaucoma screening.",
+    "procedureType": "https://schema.org/DiagnosticProcedure",
+    "howPerformed": "A series of painless tests including eye chart reading, non-contact tonometry, retinal imaging, and visual field testing.",
+    "preparation": "Bring current glasses or contact lenses, list of medications, and valid identification.",
+    "followup": "Results are discussed immediately. Prescription provided if corrective lenses are needed.",
+    "availableService": {
+        "@type": "MedicalBusiness",
+        "name": COMPANY_INFO.name,
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": COMPANY_INFO.address,
+            "addressLocality": COMPANY_INFO.city,
+            "addressRegion": COMPANY_INFO.region,
+            "addressCountry": "GH",
+        },
+        "telephone": COMPANY_INFO.phoneIntl,
+    },
+};
+
+const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+        },
+    })),
+};
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
+        { name: "Eye Examination", url: "/services/eye-examination" },
+    ]}
+    medical
+>
+    <Header client:load />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqStructuredData)} />
+
+    <main id="main-content" class="bg-white min-h-screen pt-20">
+        <!-- Breadcrumb -->
+        <div class="bg-zinc-50 border-b border-zinc-100">
+            <nav aria-label="Breadcrumb" class="container py-4">
+                <ol class="flex items-center gap-2 text-sm text-zinc-500">
+                    <li>
+                        <a href="/" class="hover:text-brand transition-colors">Home</a>
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li>
+                        <a href="/services" class="hover:text-brand transition-colors">Services</a>
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li class="text-zinc-900 font-medium" aria-current="page">
+                        Eye Examination
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="relative bg-zinc-950 text-white overflow-hidden py-24 lg:py-32">
+            <div class="absolute inset-0 z-0 bg-zinc-950/5">
+                <div className="absolute inset-0 bg-linear-to-r from-zinc-950/50 via-zinc-900/90 to-transparent z-10 w-full h-full lg:w-3/4"></div>
+                <img 
+                    src="/hero-clinic.jpg" 
+                    alt="Eye Examination at Perfect Vision Kumasi" 
+                    class="absolute inset-0 lg:left-1/3 w-full lg:w-2/3 h-full object-cover lg:object-right opacity-40 mix-blend-overlay lg:opacity-70 transition-all duration-700"
+                />
+            </div>
+            
+            <div class="container relative z-20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/20 border border-brand/30 text-brand-light text-sm font-medium mb-8">
+                        <Eye size={16} />
+                        Professional Eye Care
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight text-white">
+                        Comprehensive <span className="text-transparent bg-clip-text bg-linear-to-r from-brand to-cyan-400">Eye Examination</span> in {COMPANY_INFO.city}
+                    </h1>
+                    
+                    <p class="text-xl text-zinc-300 mb-10 max-w-2xl leading-relaxed">
+                        Protect your vision with a thorough eye exam at Perfect Vision. Our advanced diagnostics detect problems early and keep your eyes healthy for years to come.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#appointment" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-brand text-white font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25">
+                            Book Eye Exam Now
+                        </a>
+                        <a href="#whats-included" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-white/10 text-white font-medium hover:bg-white/20 backdrop-blur-sm transition-colors border border-white/10">
+                            What's Included
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats / Trust Indicators -->
+        <div class="bg-brand border-y border-brand-dark">
+            <div class="container py-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <Clock size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">30-45 Min</div>
+                            <div class="text-brand-light text-sm">Exam Duration</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <Eye size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">6-Point</div>
+                            <div class="text-brand-light text-sm">Complete Assessment</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <ShieldCheck size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">Early</div>
+                            <div class="text-brand-light text-sm">Disease Detection</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <FileText size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">Same Day</div>
+                            <div class="text-brand-light text-sm">Prescription Ready</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <section class="section-lg bg-zinc-50 relative overflow-hidden py-24">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <div class="container relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Why Choose Us</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Advanced eye care you can trust</h2>
+                    <p class="text-zinc-600 text-lg">Our comprehensive eye examinations use the latest technology to give you the most accurate assessment of your visual health.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {benefits.map((benefit) => (
+                        <div class="bg-white p-8 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-zinc-100 hover:-translate-y-1 transition-transform duration-300">
+                            <div class="w-14 h-14 bg-zinc-50 text-brand rounded-xl flex items-center justify-center mb-6 transition-colors">
+                                <benefit.icon size={28} stroke-width={1.5} />
+                            </div>
+                            <h3 class="text-xl font-bold text-zinc-900 mb-3">{benefit.title}</h3>
+                            <p class="text-zinc-600 leading-relaxed">{benefit.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- What's Included Section -->
+        <section id="whats-included" class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Complete Assessment</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">What's included in your eye exam</h2>
+                    <p class="text-zinc-600 text-lg">Every comprehensive eye examination at Perfect Vision includes the following tests and assessments.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {whatIsIncluded.map((item) => (
+                        <div class="flex items-start gap-4 p-6 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/20 transition-colors">
+                            <div class="w-12 h-12 bg-brand/10 text-brand rounded-xl flex items-center justify-center shrink-0">
+                                <item.icon size={24} stroke-width={1.5} />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-zinc-900 text-lg mb-1">{item.title}</h4>
+                                <p class="text-zinc-600 text-sm leading-relaxed">{item.description}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Who Should Get an Eye Exam & How Often -->
+        <section class="section-lg bg-zinc-50 py-24">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <!-- Who Should Get One -->
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">Who should get an eye exam?</h2>
+                            <p class="text-zinc-600 text-lg leading-relaxed mb-8">
+                                Everyone should have regular eye exams, but some people are at higher risk and need more frequent check-ups.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-zinc-100 hover:border-brand/20 transition-colors">
+                                <CheckCircle2 className="text-brand shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">Adults Over 40</h4>
+                                    <p class="text-zinc-600">Increased risk of presbyopia, glaucoma, and macular degeneration. Annual exams recommended.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-zinc-100 hover:border-brand/20 transition-colors">
+                                <CheckCircle2 className="text-brand shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">People with Diabetes</h4>
+                                    <p class="text-zinc-600">Diabetic retinopathy is a leading cause of blindness. Annual dilated eye exams are essential.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-zinc-100 hover:border-brand/20 transition-colors">
+                                <CheckCircle2 className="text-brand shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">Children & Students</h4>
+                                    <p class="text-zinc-600">Vision problems can affect learning and academic performance. Regular screenings are important.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-zinc-100 hover:border-brand/20 transition-colors">
+                                <CheckCircle2 className="text-brand shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">People with Family History</h4>
+                                    <p class="text-zinc-600">If glaucoma or macular degeneration runs in your family, you need regular screening.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-orange-50 border border-orange-100">
+                                <AlertCircle className="text-orange-600 shrink-0 mt-0.5" />
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 text-lg mb-1">Those Experiencing Symptoms</h4>
+                                    <p class="text-zinc-600">Blurred vision, eye pain, floaters, or frequent headaches warrant an immediate eye exam.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="bg-zinc-900 text-white p-10 lg:p-14 rounded-3xl shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand rounded-full blur-[120px] opacity-40"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500 rounded-full blur-[120px] opacity-20 transform translate-x-12 translate-y-12"></div>
+
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-10">What to expect during your visit</h3>
+                            
+                            <div class="space-y-8">
+                                {steps.map((step, index) => (
+                                    <div class="flex gap-6 relative group">
+                                        {index !== steps.length - 1 && (
+                                            <div className="absolute left-6 top-14 -bottom-8 w-[2px] bg-zinc-800"></div>
+                                        )}
+                                        
+                                        <div class="w-12 h-12 rounded-full bg-zinc-800 border-2 border-zinc-700 text-brand-light font-bold flex items-center justify-center shrink-0 z-10 group-hover:border-brand group-hover:bg-zinc-950 transition-colors">
+                                            {index + 1}
+                                        </div>
+                                        
+                                        <div class="pt-2">
+                                            <h4 class="font-bold text-xl mb-2 text-white">{step.title}</h4>
+                                            <p class="text-zinc-400 leading-relaxed">{step.description}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">FAQs</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Frequently asked questions</h2>
+                    <p class="text-zinc-600 text-lg">Find answers to common questions about eye examinations at Perfect Vision.</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    {faqs.map((faq, index) => (
+                        <details class="group border border-zinc-200 rounded-2xl overflow-hidden hover:border-brand/30 transition-colors">
+                            <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer bg-zinc-50 hover:bg-zinc-100 transition-colors">
+                                <h3 class="font-bold text-zinc-900 text-lg">{faq.question}</h3>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform shrink-0 text-2xl">+</span>
+                            </summary>
+                            <div class="p-6 pt-0 text-zinc-600 leading-relaxed">
+                                {faq.answer}
+                            </div>
+                        </details>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Location banner -->
+        <section class="border-y border-zinc-200 bg-zinc-50 overflow-hidden">
+            <div class="container py-12 md:py-16">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-zinc-100">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-zinc-900 mb-2">Visit us at {COMPANY_INFO.address.split(',')[0]}</h3>
+                        <p class="text-zinc-600 mb-6">Conveniently located for easy access in {COMPANY_INFO.city}. Walk-ins are welcome for eye examinations.</p>
+                        
+                        <div class="flex items-center gap-6">
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <MapPin className="text-brand" size={20} />
+                                {COMPANY_INFO.city}, {COMPANY_INFO.region}
+                            </div>
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <Phone className="text-brand" size={20} />
+                                {COMPANY_INFO.phone}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="shrink-0 w-full md:w-auto">
+                        <a href="/contact" class="inline-flex w-full md:w-auto items-center justify-center h-14 px-8 rounded-sm bg-zinc-900 text-white font-medium hover:bg-zinc-800 transition-colors">
+                            Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review Us on Google -->
+        <section class="py-16 bg-zinc-50">
+            <div class="container">
+                <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-zinc-100 text-center">
+                    <div class="flex items-center justify-center gap-1 text-amber-400 mb-4 text-2xl">
+                        ★★★★★
+                    </div>
+                    <h3 class="text-2xl font-bold text-zinc-900 mb-3">Love our service?</h3>
+                    <p class="text-zinc-600 mb-6 max-w-lg mx-auto">
+                        Your feedback helps us serve the {COMPANY_INFO.city} community better. Share your experience on Google!
+                    </p>
+                    <a
+                        href="https://g.page/r/CYourGoogleReviewLink/review"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 h-14 px-8 rounded-sm bg-brand text-white font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25"
+                    >
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm4.441 16.892c-2.102.144-6.784.144-8.883 0C6.671 16.748 6.1 15.918 6.1 12c0-3.918.571-4.748 1.458-4.892 2.099-.144 6.782-.144 8.883 0 .888.144 1.458.974 1.458 4.892 0 3.918-.57 4.748-1.458 4.892zM10 13.188V10.09l5.293 3.049-5.293 3.049z"/>
+                        </svg>
+                        Review us on Google
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+
+        <div id="appointment">
+            <AppointmentForm client:visible />
+        </div>
+    </main>
+</Layout>

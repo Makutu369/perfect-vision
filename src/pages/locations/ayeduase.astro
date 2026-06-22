@@ -1,0 +1,476 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/header";
+import AppointmentForm from "../../components/appointment-form";
+import CTAStrip from "../../components/cta-strip";
+import {
+    MapPin,
+    Phone,
+    Clock,
+    CheckCircle2,
+    Navigation,
+    Star,
+    Home,
+    Heart,
+    Eye,
+    ClipboardList,
+    Glasses,
+    ScanEye,
+    Car,
+    Shield,
+} from "lucide-react";
+
+const seoData = {
+    title: "Eye Care Ayeduase | Eye Clinic Ayeduase Kumasi | Optician Near Ayeduase",
+    description:
+        "Perfect Vision Eye Care is your trusted neighborhood eye clinic in Ayeduase, Kumasi. Comprehensive eye exams, glasses, contact lenses & DVLA tests. Walk-in friendly! Call 054 748 4611.",
+    keywords: [
+        "eye care Ayeduase",
+        "eye clinic Ayeduase Kumasi",
+        "optician near Ayeduase",
+        "eye doctor Ayeduase",
+        "eye examination Ayeduase",
+        "glasses Ayeduase Kumasi",
+        "optometrist Ayeduase",
+        "eye test Ayeduase",
+        "contact lenses Ayeduase",
+        "KNUST Ayeduase eye care",
+    ],
+};
+
+const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+        {
+            "@type": "Question",
+            name: "Where is Perfect Vision Eye Care Clinic in Ayeduase?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Perfect Vision Eye Care Clinic is located on Ayeduase Kotei Road, near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting, Kumasi. We are in the heart of the Ayeduase community, easily accessible from all parts of the neighborhood.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "What eye care services do you offer in Ayeduase?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "We offer comprehensive eye examinations, glasses and spectacle fitting, contact lens services, DVLA eye tests, paediatric eye care, low vision assessment, and corporate eye screening. We also accept GAB, ACE, Cosmopolitan, Vitality, and Phoenix Health Insurance.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Do you accept walk-ins at your Ayeduase clinic?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, we welcome walk-in patients at our Ayeduase location. However, we recommend calling ahead at 054 748 4611 to minimize your wait time. Our opening hours are Mon-Fri 8am-6pm and Sat 9am-3pm.",
+            },
+        },
+        {
+            "@type": "Question",
+            name: "Is your eye clinic near Laud K. Pharmacy in Ayeduase?",
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, we are located right near Laud K. Pharmacy (Hydes Hostel) on Ayeduase Kotei Road, opposite Ford Fitting. We are one of the most conveniently located eye clinics in the Ayeduase area.",
+            },
+        },
+    ],
+};
+
+const services = [
+    {
+        icon: ClipboardList,
+        title: "Comprehensive Eye Exam",
+        desc: "Complete eye health assessment with modern diagnostic equipment for all ages.",
+    },
+    {
+        icon: Glasses,
+        title: "Glasses & Spectacles",
+        desc: "Wide selection of designer and affordable frames with quality prescription lenses.",
+    },
+    {
+        icon: ScanEye,
+        title: "Contact Lenses",
+        desc: "Professional fitting for daily, weekly, and monthly disposable contact lenses.",
+    },
+    {
+        icon: Car,
+        title: "DVLA Eye Test",
+        desc: "Approved DVLA eye test center for driver's license requirements.",
+    },
+    {
+        icon: Eye,
+        title: "Paediatric Eye Care",
+        desc: "Specialized eye care for children with gentle, child-friendly examinations.",
+    },
+    {
+        icon: Shield,
+        title: "Insurance Accepted",
+        desc: "We accept GAB, ACE, Cosmopolitan, Vitality, and Phoenix Health Insurance.",
+    },
+];
+
+const landmarks = [
+    { name: "Laud K. Pharmacy (Hydes Hostel)", distance: "Next door" },
+    { name: "Ford Fitting", distance: "Opposite" },
+    { name: "KNUST Campus", distance: "5 min walk" },
+    { name: "Ayeduase Market", distance: "3 min walk" },
+    { name: "Kotei Road Junction", distance: "2 min walk" },
+];
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Locations", url: "/" },
+        { name: "Ayeduase", url: "/locations/ayeduase" },
+    ]}
+    medical
+>
+    <Header client:load />
+
+    <main id="main-content" class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="relative bg-zinc-900 overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
+            <div class="absolute inset-0 bg-gradient-to-br from-brand/20 via-transparent to-brand/10"></div>
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 40px 40px;"></div>
+
+            <div class="container relative z-10">
+                <div class="max-w-3xl">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="inline-flex items-center gap-1.5 bg-brand/20 text-brand-light text-xs font-semibold px-3 py-1.5 rounded-full border border-brand/30">
+                            <Home size={14} />
+                            Our Home Neighborhood
+                        </span>
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                        Eye Care in <span class="text-brand-light">Ayeduase</span>
+                    </h1>
+
+                    <p class="text-white/70 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+                        Proudly serving the Ayeduase community with professional, compassionate eye care. Your neighborhood eye clinic, right here on Kotei Road.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&destination=6.6885,-1.5626"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="magnetic inline-flex items-center gap-2 bg-brand text-white py-3 px-6 rounded-full font-semibold hover:bg-brand/90 transition-colors text-sm"
+                        >
+                            <Navigation size={16} />
+                            Get Directions
+                        </a>
+                        <a
+                            href="tel:+233547484611"
+                            class="magnetic inline-flex items-center gap-2 border border-white/30 text-white py-3 px-6 rounded-full font-semibold hover:bg-white/10 transition-colors text-sm"
+                        >
+                            <Phone size={16} />
+                            Call Now
+                        </a>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">10+</div>
+                            <div class="text-white/50 text-xs">Years in Ayeduase</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">2000+</div>
+                            <div class="text-white/50 text-xs">Patients Served</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">4.9</div>
+                            <div class="text-white/50 text-xs">Google Rating</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl font-bold text-white mb-1">5</div>
+                            <div class="text-white/50 text-xs">Insurance Plans</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Details -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="label mb-4 block">Find Us</span>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-6">
+                            In the Heart of Ayeduase
+                        </h2>
+                        <p class="text-zinc-600 leading-relaxed mb-8">
+                            Perfect Vision Eye Care Clinic is your trusted neighbor in Ayeduase. Located on the busy Kotei Road, we're surrounded by familiar landmarks that make us easy to find. Whether you're coming from the market, KNUST campus, or anywhere in the neighborhood, we're just a short walk away.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <MapPin size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Address</h4>
+                                    <p class="text-zinc-600 text-sm">Ayeduase Kotei Rd, Near Laud K. Pharmacy (Hydes Hostel), Opposite Ford Fitting, Kumasi</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Phone size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Phone</h4>
+                                    <p class="text-zinc-600 text-sm">054 748 4611 | 050 310 5367</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                    <Clock size={18} />
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-zinc-900 text-sm">Opening Hours</h4>
+                                    <p class="text-zinc-600 text-sm">Mon - Fri: 8am - 6pm | Sat: 9am - 3pm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&destination=6.6885,-1.5626"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 bg-brand text-white py-3 px-6 rounded-full font-semibold hover:bg-brand/90 transition-colors text-sm"
+                            >
+                                <Navigation size={16} />
+                                Get Directions
+                            </a>
+                            <a
+                                href="https://search.google.com/local/writereview?placeid=ChIJPerfectVision"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 border border-zinc-200 text-zinc-700 py-3 px-6 rounded-full font-semibold hover:bg-zinc-50 transition-colors text-sm"
+                            >
+                                <Star size={16} />
+                                Review us on Google
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="h-[400px] lg:h-[500px] bg-zinc-100 rounded-xl overflow-hidden border border-zinc-200">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.6!2d-1.5626!3d6.6885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDEnMTguNiJOIDHCsDMzJzQ1LjQiVw!5e0!3m2!1sen!2sgh!4v1234567890"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Perfect Vision Eye Care Clinic Ayeduase"
+                            class="grayscale hover:grayscale-0 transition-all duration-500"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nearby Landmarks -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="label mb-3 block">Convenient Location</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">
+                        Walking Distance from Local Landmarks
+                    </h2>
+                    <p class="text-zinc-600 leading-relaxed">
+                        We're surrounded by familiar landmarks that make finding us easy, no matter where you are in Ayeduase.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                    {landmarks.map((landmark) => (
+                        <div class="bg-white p-5 rounded-lg border border-zinc-100 flex items-center gap-4 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 bg-brand/10 text-brand flex items-center justify-center rounded-lg shrink-0">
+                                <MapPin size={18} />
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-zinc-900 text-sm">{landmark.name}</h4>
+                                <p class="text-zinc-500 text-xs">{landmark.distance}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="label mb-3 block">Our Services</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">
+                        Complete Eye Care for Ayeduase
+                    </h2>
+                    <p class="text-zinc-600 leading-relaxed">
+                        From routine check-ups to specialized treatments, we provide comprehensive eye care for the entire Ayeduase community.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {services.map((service) => (
+                        <div class="bg-white p-8 rounded-sm shadow-sm hover:shadow-lg transition-all duration-300 group border border-zinc-100">
+                            <div class="w-12 h-12 bg-zinc-100 text-zinc-900 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:text-white transition-colors rounded-sm">
+                                <service.icon size={24} stroke-width={1.5} />
+                            </div>
+                            <h3 class="text-lg font-bold text-zinc-900 mb-3">{service.title}</h3>
+                            <p class="text-zinc-600 text-sm leading-relaxed">{service.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Focus -->
+        <section class="section-md bg-zinc-50 border-y border-zinc-100">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="label mb-4 block">Community First</span>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-6">
+                            Your Neighborhood Eye Clinic
+                        </h2>
+                        <p class="text-zinc-600 leading-relaxed mb-8">
+                            As a part of the Ayeduase community, we're committed to providing personalized, caring eye care to our neighbors. We know our patients by name and take pride in being the trusted eye care provider for families across the neighborhood.
+                        </p>
+
+                        <div class="space-y-4">
+                            {[
+                                "Family-friendly environment for all ages",
+                                "Walk-in appointments welcome",
+                                "Personalized care from a team that knows you",
+                                "Community health talks and eye screening events",
+                                "Supporting local Ayeduase businesses and schools",
+                                "Convenient location on the main Kotei Road",
+                            ].map((item) => (
+                                <div class="flex items-start gap-3">
+                                    <CheckCircle2 size={20} className="text-brand mt-0.5 shrink-0" />
+                                    <span class="text-zinc-700 text-sm leading-relaxed">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl border border-zinc-100 shadow-sm">
+                        <div class="flex items-center gap-3 mb-6">
+                            <Heart size={24} className="text-brand" />
+                            <h3 class="text-xl font-bold text-zinc-900">Proudly Serving Ayeduase</h3>
+                        </div>
+                        <p class="text-zinc-600 text-sm leading-relaxed mb-6">
+                            From students at KNUST to families in the surrounding streets, Perfect Vision Eye Care has been the go-to eye clinic in Ayeduase for over a decade. We're not just a clinic - we're your neighbors.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 bg-zinc-50 rounded-lg">
+                                <MapPin size={16} className="text-brand shrink-0" />
+                                <span class="text-sm text-zinc-700">Ayeduase Kotei Road</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-zinc-50 rounded-lg">
+                                <Home size={16} className="text-brand shrink-0" />
+                                <span class="text-sm text-zinc-700">Near Laud K. Pharmacy (Hydes Hostel)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-zinc-50 rounded-lg">
+                                <Navigation size={16} className="text-brand shrink-0" />
+                                <span class="text-sm text-zinc-700">Opposite Ford Fitting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section-md bg-white">
+            <div class="container">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="label mb-3 block">FAQs</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900">
+                        Frequently Asked Questions
+                    </h2>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>Where is Perfect Vision Eye Care Clinic in Ayeduase?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            We are located on Ayeduase Kotei Road, near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting, Kumasi. We are in the heart of the Ayeduase community, easily accessible from all parts of the neighborhood.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>What eye care services do you offer?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            We offer comprehensive eye examinations, glasses and spectacle fitting, contact lens services, DVLA eye tests, paediatric eye care, low vision assessment, and corporate eye screening. We also accept GAB, ACE, Cosmopolitan, Vitality, and Phoenix Health Insurance.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>Do you accept walk-ins?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Yes, we welcome walk-in patients at our Ayeduase location. However, we recommend calling ahead at 054 748 4611 to minimize your wait time. Our opening hours are Mon-Fri 8am-6pm and Sat 9am-3pm.
+                        </div>
+                    </details>
+
+                    <details class="bg-zinc-50 border border-zinc-100 rounded-lg group">
+                        <summary class="flex items-center justify-between p-6 cursor-pointer font-semibold text-zinc-900">
+                            <span>Is your clinic near Laud K. Pharmacy?</span>
+                            <span class="text-brand group-open:rotate-180 transition-transform">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-zinc-600 text-sm leading-relaxed">
+                            Yes, we are located right next to Laud K. Pharmacy (Hydes Hostel) on Ayeduase Kotei Road, opposite Ford Fitting. We are one of the most conveniently located eye clinics in the Ayeduase area.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review CTA -->
+        <section class="py-12 bg-brand">
+            <div class="container">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">Happy with Our Service?</h3>
+                        <p class="text-white/80 text-sm">Your review helps other Ayeduase residents find quality eye care.</p>
+                    </div>
+                    <a
+                        href="https://search.google.com/local/writereview?placeid=ChIJPerfectVision"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-white text-brand py-3 px-6 rounded-full font-semibold hover:bg-zinc-100 transition-colors text-sm shrink-0"
+                    >
+                        <Star size={16} />
+                        Review us on Google
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+        <AppointmentForm client:visible />
+    </main>
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Layout>

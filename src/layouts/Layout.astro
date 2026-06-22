@@ -15,6 +15,8 @@ interface Props {
 	modifiedTime?: string;
 	author?: string;
 	section?: string;
+	breadcrumbs?: { name: string; url: string }[];
+	medical?: boolean;
 }
 
 const {
@@ -29,6 +31,8 @@ const {
 	modifiedTime,
 	author,
 	section,
+	breadcrumbs = [],
+	medical = false,
 } = Astro.props;
 
 const siteUrl = "https://perfectvisioneyecare.com";
@@ -54,7 +58,7 @@ const siteUrl = "https://perfectvisioneyecare.com";
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="manifest" href="/manifest.json" />
-		<meta name="theme-color" content="#da251d" />
+		<meta name="theme-color" content="#1565C0" />
 
 		<!-- Preconnect to important domains -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,6 +88,8 @@ const siteUrl = "https://perfectvisioneyecare.com";
 			modifiedTime={modifiedTime}
 			author={author}
 			section={section}
+			breadcrumbs={breadcrumbs}
+			medical={medical}
 		/>
 
 		<!-- Additional SEO-critical tags -->
@@ -302,6 +308,66 @@ const siteUrl = "https://perfectvisioneyecare.com";
 				});
 
 				ScrollTrigger.refresh();
+
+				// GA4 Event Tracking
+				// Track click-to-call
+				document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+					link.addEventListener('click', () => {
+						gtag('event', 'click_to_call', {
+							phone_number: (link as HTMLAnchorElement).href.replace('tel:', ''),
+						});
+					});
+				});
+
+				// Track email clicks
+				document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+					link.addEventListener('click', () => {
+						gtag('event', 'email_click', {
+							email: (link as HTMLAnchorElement).href.replace('mailto:', ''),
+						});
+					});
+				});
+
+				// Track form submissions
+				document.querySelectorAll('form').forEach((form) => {
+					form.addEventListener('submit', () => {
+						gtag('event', 'form_submission', {
+							form_id: form.id || 'unknown',
+							page_location: window.location.href,
+						});
+					});
+				});
+
+				// Track outbound links
+				document.querySelectorAll('a[href^="http"]').forEach((link) => {
+					const anchor = link as HTMLAnchorElement;
+					if (!anchor.href.includes(window.location.hostname)) {
+						anchor.addEventListener('click', () => {
+							gtag('event', 'outbound_click', {
+								link_url: anchor.href,
+								link_text: anchor.textContent?.trim() || '',
+							});
+						});
+					}
+				});
+
+				// Track scroll depth (25%, 50%, 75%, 100%)
+				const scrollThresholds = [25, 50, 75, 100];
+				const firedThresholds = new Set<number>();
+				window.addEventListener('scroll', () => {
+					const scrollPercent = Math.round(
+						(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
+					);
+					scrollThresholds.forEach((threshold) => {
+						if (scrollPercent >= threshold && !firedThresholds.has(threshold)) {
+							firedThresholds.add(threshold);
+							gtag('event', 'scroll_depth', {
+								percent_scrolled: threshold,
+								page_location: window.location.href,
+							});
+						}
+					});
+				});
 			});
 		</script>
 	</body>

@@ -5,10 +5,9 @@
 User-agent: *
 Allow: /
 
-# Block admin or non-public paths (if any)
+# Block admin or non-public paths
 Disallow: /api/
 Disallow: /_astro/
-Disallow: /*.json$
 
 # Allow important resources
 Allow: /images/
@@ -30,7 +29,6 @@ Crawl-delay: 0
 # Google Images
 User-agent: Googlebot-Image
 Allow: /images/
-Allow: /public/
 
 # Bing
 User-agent: Bingbot

@@ -1,0 +1,602 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/header";
+import CTAStrip from "../../components/cta-strip";
+import AppointmentForm from "../../components/appointment-form";
+import { COMPANY_INFO } from "../../constants";
+import {
+    Eye,
+    CheckCircle2,
+    Clock,
+    FileText,
+    MapPin,
+    Phone,
+    ShieldCheck,
+    AlertCircle,
+    Droplets,
+    Calendar,
+    Heart,
+    Users,
+    Sparkles,
+    AlertTriangle
+} from "lucide-react";
+
+const seoData = {
+    title: "Contact Lenses in Kumasi | Perfect Vision Eye Care",
+    description:
+        "Buy contact lenses in Kumasi, Ghana. Professional contact lens fitting, daily, weekly & monthly lenses from top brands at Perfect Vision Eye Care Clinic.",
+    keywords: [
+        "contact lenses kumasi",
+        "contact lens fitting near me",
+        "buy contact lenses kumasi",
+        "contact lens shop kumasi",
+        "colored contact lenses kumasi",
+        "disposable contact lenses kumasi",
+        "contact lens near me",
+        "contact lenses near me",
+    ],
+};
+
+const benefits = [
+    {
+        title: "Professional Fitting",
+        description: "Our contact lens fitting process ensures optimal comfort, vision, and eye health. We take precise measurements for a custom fit.",
+        icon: Eye,
+    },
+    {
+        title: "Top Brand Selection",
+        description: "We stock premium contact lenses from Acuvue, CooperVision, Alcon, and Bausch + Lomb for every visual need.",
+        icon: Sparkles,
+    },
+    {
+        title: "Ongoing Aftercare",
+        description: "We provide follow-up appointments and care guidance to ensure your eyes stay healthy while wearing contact lenses.",
+        icon: Heart,
+    },
+];
+
+const lensTypes = [
+    {
+        title: "Daily Disposable Lenses",
+        description: "Wear a fresh pair every day and discard. The most hygienic and convenient option — no cleaning required.",
+        benefits: ["Maximum hygiene", "Ideal for occasional wear", "Great for allergies", "Travel-friendly"],
+        popular: true,
+    },
+    {
+        title: "Weekly / Bi-Weekly Lenses",
+        description: "Wear for up to two weeks before replacing. A cost-effective option for regular contact lens wearers.",
+        benefits: ["Good value for money", "Suitable for daily wear", "Requires nightly cleaning", "Wide prescription range"],
+        popular: false,
+    },
+    {
+        title: "Monthly Lenses",
+        description: "Replace once a month. Designed for extended wear with materials that allow more oxygen to reach your eyes.",
+        benefits: ["Most affordable", "Extended wear options", "Requires regular cleaning", "Durable material"],
+        popular: false,
+    },
+    {
+        title: "Toric Lenses (Astigmatism)",
+        description: "Specialized lenses designed to correct astigmatism. Custom-fitted to rotate correctly on your eye.",
+        benefits: ["Corrects astigmatism", "Stable vision", "Custom fitting required", "Available in all replacement schedules"],
+        popular: false,
+    },
+];
+
+const brands = [
+    "Acuvue (Johnson & Johnson)",
+    "Air Optix (Alcon)",
+    "Biofinity (CooperVision)",
+    "PureVision (Bausch + Lomb)",
+    "Dailies (Alcon)",
+    "Clariti (CooperVision)",
+    "Frequency (CooperVision)",
+    "Local & Value Brands",
+];
+
+const fittingProcess = [
+    {
+        title: "Comprehensive Eye Exam",
+        description: "We start with a full eye health assessment to ensure your eyes are suitable for contact lens wear.",
+    },
+    {
+        title: "Corneal Measurements",
+        description: "Using a corneal topographer, we map the surface of your eye to determine the exact lens curvature and size needed.",
+    },
+    {
+        title: "Trial Lens Fitting",
+        description: "You'll try on trial lenses to evaluate comfort, vision, and fit. We make adjustments as needed.",
+    },
+    {
+        title: "Training & Care Instructions",
+        description: "First-time wearers receive hands-on training for inserting, removing, and caring for their contact lenses.",
+    },
+    {
+        title: "Follow-Up Appointment",
+        description: "We schedule a follow-up within 1-2 weeks to check for any issues and ensure your lenses are performing well.",
+    },
+];
+
+const careTips = [
+    {
+        title: "Wash Your Hands",
+        description: "Always wash and dry your hands thoroughly before handling your contact lenses to prevent infection.",
+        icon: Droplets,
+    },
+    {
+        title: "Follow Replacement Schedule",
+        description: "Never wear lenses longer than recommended. Overwearing increases the risk of serious eye infections.",
+        icon: Calendar,
+    },
+    {
+        title: "Use Fresh Solution",
+        description: "Always use fresh multipurpose solution for cleaning and storing. Never top up old solution or use water.",
+        icon: AlertTriangle,
+    },
+    {
+        title: "No Sleeping in Lenses",
+        description: "Unless specifically approved by your optometrist, never sleep in your contact lenses. This can cause corneal damage.",
+        icon: ShieldCheck,
+    },
+];
+
+const whoCanWear = [
+    {
+        title: "Nearsightedness (Myopia)",
+        description: "Contact lenses are excellent for correcting distance vision without the obstruction of spectacle frames.",
+    },
+    {
+        title: "Farsightedness (Hyperopia)",
+        description: "Corrects near and distance vision problems with a comfortable, natural field of view.",
+    },
+    {
+        title: "Astigmatism",
+        description: "Toric contact lenses are specially designed to correct astigmatism and provide stable, clear vision.",
+    },
+    {
+        title: "Presbyopia",
+        description: "Multifocal contact lenses allow you to see clearly at all distances — near, intermediate, and far.",
+    },
+    {
+        title: "Active Lifestyle",
+        description: "Contact lenses are ideal for sports, fitness activities, and anyone who wants vision correction without glasses.",
+    },
+    {
+        title: "Cosmetic Enhancement",
+        description: "Colored and cosmetic lenses can enhance or change your eye color for a natural or dramatic look.",
+    },
+];
+
+const faqs = [
+    {
+        question: "How much do contact lenses cost in Kumasi?",
+        answer: "Contact lens prices vary by type and brand. Daily disposables start from approximately GH₵ 150 per box (30 lenses). Monthly lenses start from GH₵ 100 per box (6 lenses). We offer competitive pricing and package deals for regular wearers.",
+    },
+    {
+        question: "Do I need a prescription to buy contact lenses?",
+        answer: "Yes, a valid contact lens prescription is required. Contact lens prescriptions are different from glasses prescriptions because they include base curve and diameter measurements. You can get your prescription during our fitting appointment.",
+    },
+    {
+        question: "Can I wear contact lenses if I have astigmatism?",
+        answer: "Yes! Toric contact lenses are specifically designed to correct astigmatism. While they require a more precise fitting, modern toric lenses provide excellent comfort and stable vision for most people with astigmatism.",
+    },
+    {
+        question: "How long does a contact lens fitting take?",
+        answer: "A standard contact lens fitting takes approximately 45-60 minutes. This includes the eye examination, corneal measurements, trial lens insertion, and care training. First-time wearers may need an additional follow-up appointment.",
+    },
+    {
+        question: "Are contact lenses safe?",
+        answer: "Contact lenses are very safe when worn and cared for properly. The key is following your replacement schedule, maintaining proper hygiene, and attending regular check-ups. Our optometrist will ensure you're a suitable candidate.",
+    },
+    {
+        question: "Can children wear contact lenses?",
+        answer: "Yes, children and teenagers can wear contact lenses if they are responsible enough to handle the care and hygiene requirements. Many young athletes and active children benefit greatly from contact lenses.",
+    },
+    {
+        question: "What if my contact lenses feel uncomfortable?",
+        answer: "If your lenses feel uncomfortable, remove them immediately and contact us. Discomfort can indicate improper fit, dryness, or an eye health issue. We offer free follow-up adjustments for lenses purchased at our clinic.",
+    },
+];
+
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Contact Lenses",
+    "description": "Professional contact lens fitting and quality contact lenses from top brands in Kumasi, Ghana.",
+    "brand": {
+        "@type": "Brand",
+        "name": "Perfect Vision Eye Care",
+    },
+    "offers": {
+        "@type": "AggregateOffer",
+        "lowPrice": "100",
+        "highPrice": "500",
+        "priceCurrency": "GHS",
+        "offerCount": "30+",
+        "availability": "https://schema.org/InStock",
+    },
+    "seller": {
+        "@type": "MedicalBusiness",
+        "name": COMPANY_INFO.name,
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": COMPANY_INFO.address,
+            "addressLocality": COMPANY_INFO.city,
+            "addressRegion": COMPANY_INFO.region,
+            "addressCountry": "GH",
+        },
+        "telephone": COMPANY_INFO.phoneIntl,
+    },
+};
+
+const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+        },
+    })),
+};
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Services", url: "/services" },
+        { name: "Contact Lenses", url: "/services/contact-lenses" },
+    ]}
+    medical
+>
+    <Header client:load />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqStructuredData)} />
+
+    <main id="main-content" class="bg-white min-h-screen pt-20">
+        <!-- Breadcrumb -->
+        <div class="bg-zinc-50 border-b border-zinc-100">
+            <nav aria-label="Breadcrumb" class="container py-4">
+                <ol class="flex items-center gap-2 text-sm text-zinc-500">
+                    <li>
+                        <a href="/" class="hover:text-brand transition-colors">Home</a>
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li>
+                        <a href="/services" class="hover:text-brand transition-colors">Services</a>
+                    </li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li class="text-zinc-900 font-medium" aria-current="page">
+                        Contact Lenses
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="relative bg-zinc-950 text-white overflow-hidden py-24 lg:py-32">
+            <div class="absolute inset-0 z-0 bg-zinc-950/5">
+                <div className="absolute inset-0 bg-linear-to-r from-zinc-950/50 via-zinc-900/90 to-transparent z-10 w-full h-full lg:w-3/4"></div>
+                <img 
+                    src="/hero-clinic.jpg" 
+                    alt="Contact Lenses at Perfect Vision Kumasi" 
+                    class="absolute inset-0 lg:left-1/3 w-full lg:w-2/3 h-full object-cover lg:object-right opacity-40 mix-blend-overlay lg:opacity-70 transition-all duration-700"
+                />
+            </div>
+            
+            <div class="container relative z-20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/20 border border-brand/30 text-brand-light text-sm font-medium mb-8">
+                        <Droplets size={16} />
+                        Vision Freedom
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight text-white">
+                        <span className="text-transparent bg-clip-text bg-linear-to-r from-brand to-teal-400">Contact Lenses</span> in {COMPANY_INFO.city}
+                    </h1>
+                    
+                    <p class="text-xl text-zinc-300 mb-10 max-w-2xl leading-relaxed">
+                        Experience the freedom of contact lenses. From daily disposables to specialty toric lenses, we offer the best brands and professional fitting at Perfect Vision.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#appointment" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-brand text-white font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25">
+                            Book Lens Fitting
+                        </a>
+                        <a href="#lens-types" class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-white/10 text-white font-medium hover:bg-white/20 backdrop-blur-sm transition-colors border border-white/10">
+                            Explore Lens Types
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats / Trust Indicators -->
+        <div class="bg-brand border-y border-brand-dark">
+            <div class="container py-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <Eye size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">45-60 Min</div>
+                            <div class="text-brand-light text-sm">Fitting Duration</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <Sparkles size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">8+ Brands</div>
+                            <div class="text-brand-light text-sm">Available</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <Users size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">All Ages</div>
+                            <div class="text-brand-light text-sm">Suitable Candidates</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0">
+                            <ShieldCheck size={24} />
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">Free</div>
+                            <div class="text-brand-light text-sm">Follow-Up Care</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <section class="section-lg bg-zinc-50 relative overflow-hidden py-24">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <div class="container relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Why Choose Us</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Your vision, your choice</h2>
+                    <p class="text-zinc-600 text-lg">Contact lenses give you the freedom to see clearly without glasses — perfect for sports, work, and everyday life.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {benefits.map((benefit) => (
+                        <div class="bg-white p-8 rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-zinc-100 hover:-translate-y-1 transition-transform duration-300">
+                            <div class="w-14 h-14 bg-zinc-50 text-brand rounded-xl flex items-center justify-center mb-6 transition-colors">
+                                <benefit.icon size={28} stroke-width={1.5} />
+                            </div>
+                            <h3 class="text-xl font-bold text-zinc-900 mb-3">{benefit.title}</h3>
+                            <p class="text-zinc-600 leading-relaxed">{benefit.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Lens Types Section -->
+        <section id="lens-types" class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Lens Options</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Choose your perfect lens type</h2>
+                    <p class="text-zinc-600 text-lg">We offer a wide range of contact lenses to match your lifestyle, prescription, and wearing schedule.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {lensTypes.map((lens) => (
+                        <div class={`p-8 rounded-2xl border transition-colors ${lens.popular ? 'bg-brand/5 border-brand/30 ring-1 ring-brand/10' : 'bg-zinc-50 border-zinc-100 hover:border-brand/20'}`}>
+                            <div class="flex items-start justify-between mb-4">
+                                <h4 class="font-bold text-zinc-900 text-xl">{lens.title}</h4>
+                                {lens.popular && (
+                                    <span class="text-brand font-bold text-xs bg-brand/10 px-3 py-1 rounded-full whitespace-nowrap uppercase tracking-wide">Most Popular</span>
+                                )}
+                            </div>
+                            <p class="text-zinc-600 leading-relaxed mb-4">{lens.description}</p>
+                            <div class="flex flex-wrap gap-2">
+                                {lens.benefits.map((benefit) => (
+                                    <span class="text-xs font-medium bg-white text-zinc-700 px-3 py-1.5 rounded-full border border-zinc-200">
+                                        {benefit}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <!-- Brands -->
+                <div class="mt-12 bg-zinc-900 text-white p-8 md:p-12 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-6">Brands We Carry</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {brands.map((brand) => (
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <CheckCircle2 className="text-brand shrink-0" size={18} />
+                                <span class="text-zinc-200 text-sm">{brand}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who Can Wear & Fitting Process -->
+        <section class="section-lg bg-zinc-50 py-24">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <!-- Who Can Wear -->
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-3xl lg:text-4xl font-bold text-zinc-900 mb-4">Who can wear contact lenses?</h2>
+                            <p class="text-zinc-600 text-lg leading-relaxed mb-8">
+                                Contact lenses can correct a wide range of vision problems. Here are the most common conditions we treat with contacts.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            {whoCanWear.map((item) => (
+                                <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-zinc-100 hover:border-brand/20 transition-colors">
+                                    <CheckCircle2 className="text-brand shrink-0 mt-0.5" />
+                                    <div>
+                                        <h4 class="font-bold text-zinc-900 text-lg mb-1">{item.title}</h4>
+                                        <p class="text-zinc-600">{item.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <!-- Fitting Process -->
+                    <div class="bg-zinc-900 text-white p-10 lg:p-14 rounded-3xl shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand rounded-full blur-[120px] opacity-40"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-teal-500 rounded-full blur-[120px] opacity-20 transform translate-x-12 translate-y-12"></div>
+
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-10">Our fitting process</h3>
+                            
+                            <div class="space-y-8">
+                                {fittingProcess.map((step, index) => (
+                                    <div class="flex gap-6 relative group">
+                                        {index !== fittingProcess.length - 1 && (
+                                            <div className="absolute left-6 top-14 -bottom-8 w-[2px] bg-zinc-800"></div>
+                                        )}
+                                        
+                                        <div class="w-12 h-12 rounded-full bg-zinc-800 border-2 border-zinc-700 text-brand-light font-bold flex items-center justify-center shrink-0 z-10 group-hover:border-brand group-hover:bg-zinc-950 transition-colors">
+                                            {index + 1}
+                                        </div>
+                                        
+                                        <div class="pt-2">
+                                            <h4 class="font-bold text-xl mb-2 text-white">{step.title}</h4>
+                                            <p class="text-zinc-400 leading-relaxed">{step.description}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Care Tips Section -->
+        <section class="section-lg bg-white py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Eye Care Tips</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">How to care for your contact lenses</h2>
+                    <p class="text-zinc-600 text-lg">Follow these essential tips to keep your eyes healthy and your lenses comfortable.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {careTips.map((tip) => (
+                        <div class="flex items-start gap-4 p-6 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/20 transition-colors">
+                            <div class="w-12 h-12 bg-brand/10 text-brand rounded-xl flex items-center justify-center shrink-0">
+                                <tip.icon size={24} stroke-width={1.5} />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-zinc-900 text-lg mb-1">{tip.title}</h4>
+                                <p class="text-zinc-600 text-sm leading-relaxed">{tip.description}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section-lg bg-zinc-50 py-24">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">FAQs</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Frequently asked questions</h2>
+                    <p class="text-zinc-600 text-lg">Find answers to common questions about contact lenses at Perfect Vision.</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    {faqs.map((faq, index) => (
+                        <details class="group border border-zinc-200 rounded-2xl overflow-hidden hover:border-brand/30 transition-colors">
+                            <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer bg-white hover:bg-zinc-50 transition-colors">
+                                <h3 class="font-bold text-zinc-900 text-lg">{faq.question}</h3>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform shrink-0 text-2xl">+</span>
+                            </summary>
+                            <div class="p-6 pt-0 text-zinc-600 leading-relaxed">
+                                {faq.answer}
+                            </div>
+                        </details>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Location banner -->
+        <section class="border-y border-zinc-200 bg-white overflow-hidden">
+            <div class="container py-12 md:py-16">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 bg-zinc-50 p-8 md:p-12 rounded-2xl shadow-sm border border-zinc-100">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-zinc-900 mb-2">Visit us at {COMPANY_INFO.address.split(',')[0]}</h3>
+                        <p class="text-zinc-600 mb-6">Book your contact lens fitting at our {COMPANY_INFO.city} clinic. Walk-ins welcome for existing patients.</p>
+                        
+                        <div class="flex items-center gap-6">
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <MapPin className="text-brand" size={20} />
+                                {COMPANY_INFO.city}, {COMPANY_INFO.region}
+                            </div>
+                            <div class="flex items-center gap-2 text-zinc-700 font-medium">
+                                <Phone className="text-brand" size={20} />
+                                {COMPANY_INFO.phone}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="shrink-0 w-full md:w-auto">
+                        <a href="/contact" class="inline-flex w-full md:w-auto items-center justify-center h-14 px-8 rounded-sm bg-zinc-900 text-white font-medium hover:bg-zinc-800 transition-colors">
+                            Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review Us on Google -->
+        <section class="py-16 bg-zinc-50">
+            <div class="container">
+                <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-zinc-100 text-center">
+                    <div class="flex items-center justify-center gap-1 text-amber-400 mb-4 text-2xl">
+                        ★★★★★
+                    </div>
+                    <h3 class="text-2xl font-bold text-zinc-900 mb-3">Happy with your contact lenses?</h3>
+                    <p class="text-zinc-600 mb-6 max-w-lg mx-auto">
+                        Tell others in {COMPANY_INFO.city} about your experience. Your review helps us grow!
+                    </p>
+                    <a
+                        href="https://g.page/r/CYourGoogleReviewLink/review"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 h-14 px-8 rounded-sm bg-brand text-white font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25"
+                    >
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm4.441 16.892c-2.102.144-6.784.144-8.883 0C6.671 16.748 6.1 15.918 6.1 12c0-3.918.571-4.748 1.458-4.892 2.099-.144 6.782-.144 8.883 0 .888.144 1.458.974 1.458 4.892 0 3.918-.57 4.748-1.458 4.892zM10 13.188V10.09l5.293 3.049-5.293 3.049z"/>
+                        </svg>
+                        Review us on Google
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+
+        <div id="appointment">
+            <AppointmentForm client:visible />
+        </div>
+    </main>
+</Layout>
