@@ -7,7 +7,7 @@ const SmartGlasses = () => {
             <div className="container">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
                     <div className="flex items-center gap-4">
-                        <img loading="lazy" decoding="async" src="/logo.svg" alt="Perfect Vision Logo" className="h-10 w-auto" />
+                        <img loading="lazy" decoding="async" src="/logo.jpeg" alt="Perfect Vision Logo" className="h-10 w-auto" />
                         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 tracking-tight">
                             Smart Recording Glasses
                         </h2>
