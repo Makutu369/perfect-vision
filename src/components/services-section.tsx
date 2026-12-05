@@ -84,31 +84,31 @@ const ServicesSection: React.FC = () => {
             title: "Comprehensive Eye Examination",
             desc: "Complete eye health assessment including vision testing, eye pressure, and retinal examination.",
             icon: <ClipboardList size={20} />,
-            image: "/images/comprehensive-eye.png",
+            image: "/images/comprehensive-eye.webp",
         },
         {
             title: "Glasses & Spectacles",
             desc: "Quality designer frames and prescription glasses. Wide selection for all budgets.",
             icon: <Glasses size={20} />,
-            image: "/images/glasses.png",
+            image: "/images/glasses.webp",
         },
         {
             title: "Contact Lens Services",
             desc: "Professional contact lens fitting, assessment, and premium lens solutions.",
             icon: <ScanEye size={20} />,
-            image: "/images/contact-lens.png",
+            image: "/images/contact-lens.webp",
         },
         {
             title: "DVLA Eye Test",
             desc: "Approved DVLA eye testing center for driver's license requirements.",
             icon: <Car size={20} />,
-            image: "/dvla.png",
+            image: "/dvla.webp",
         },
         {
             title: "Paediatric Eye Care",
             desc: "Specialized children's eye examinations for early vision problem detection.",
             icon: <Smile size={20} />,
-            image: "/images/pediatric.png",
+            image: "/images/pediatric.webp",
         },
         {
             title: "Low Vision Assessment",
@@ -120,7 +120,7 @@ const ServicesSection: React.FC = () => {
             title: "Binocular Vision Assessment",
             desc: "Testing eye coordination, depth perception, and visual comfort.",
             icon: <Activity size={20} />,
-            image: "/images/binocular.png"
+            image: "/images/binocular.webp"
         },
         {
             title: "Corporate Eye Screening",
@@ -170,7 +170,7 @@ const ServicesSection: React.FC = () => {
                             itemType="https://schema.org/Service"
                         >
                             <div className="relative h-40 overflow-hidden bg-slate-100">
-                                <img
+                                <img loading="lazy" decoding="async"
                                     src={service.image}
                                     alt={service.title}
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

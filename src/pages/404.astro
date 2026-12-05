@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header";
+import CTAStrip from "../components/cta-strip";
+import { Home, Search, MapPin, Phone } from "lucide-react";
+import { COMPANY_INFO } from "../constants";
+---
+
+<Layout
+	title="Page Not Found | Perfect Vision Eye Care Clinic Kumasi"
+	description="The page you are looking for could not be found. Browse our eye care services in Kumasi or contact Perfect Vision Eye Care Clinic directly."
+	noindex={true}
+>
+	<Header client:load />
+	<main
+		id="main-content"
+		class="min-h-screen bg-gradient-to-b from-brand/5 to-white pt-32 pb-20"
+	>
+		<div class="container max-w-3xl mx-auto text-center">
+			<p class="text-brand font-semibold tracking-widest uppercase text-sm mb-4">
+				Error 404
+			</p>
+			<h1 class="text-4xl md:text-5xl font-bold text-brand-dark mb-6">
+				We couldn't find that page
+			</h1>
+			<p class="text-text-secondary text-lg mb-10">
+				The link may be broken or the page may have moved. You can still
+				book an eye exam or find everything you need below.
+			</p>
+
+			<div class="flex flex-col sm:flex-row gap-4 justify-center mb-14">
+				<a
+					href="/"
+					class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand text-white font-semibold hover:bg-brand-dark transition-colors"
+				>
+					<Home size={18} />
+					Back to Homepage
+				</a>
+				<a
+					href="/services/"
+					class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-brand/30 text-brand font-semibold hover:bg-brand/5 transition-colors"
+				>
+					<Search size={18} />
+					View Eye Care Services
+				</a>
+			</div>
+
+			<div class="grid sm:grid-cols-2 gap-6 text-left">
+				<a
+					href="/locations/kumasi/"
+					class="p-6 rounded-2xl border border-zinc-200 bg-white hover:border-brand/40 hover:shadow-sm transition-all"
+				>
+					<MapPin class="text-brand mb-3" size={22} />
+					<h2 class="font-bold text-brand-dark mb-1">
+						Eye Clinic in Kumasi
+					</h2>
+					<p class="text-sm text-text-secondary">
+						{COMPANY_INFO.address}, {COMPANY_INFO.city}
+					</p>
+				</a>
+				<a
+					href={`tel:${COMPANY_INFO.phoneIntl}`}
+					class="p-6 rounded-2xl border border-zinc-200 bg-white hover:border-brand/40 hover:shadow-sm transition-all"
+				>
+					<Phone class="text-brand mb-3" size={22} />
+					<h2 class="font-bold text-brand-dark mb-1">Call Us</h2>
+					<p class="text-sm text-text-secondary">
+						{COMPANY_INFO.phone} / {COMPANY_INFO.altPhone}
+					</p>
+				</a>
+			</div>
+		</div>
+	</main>
+	<CTAStrip />
+</Layout>

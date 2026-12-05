@@ -139,7 +139,7 @@ const AboutSection: React.FC = () => {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                                 <div className="flex items-center gap-3 p-3 rounded-full bg-brand-light border border-brand/10">
                                     <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm shrink-0">
-                                        <img src="/hefra.png" alt="" className='w-7' />
+                                        <img loading="lazy" decoding="async" src="/hefra.png" alt="" className='w-7' />
                                     </div>
                                     <div>
                                         <span className="block font-bold text-text-main text-xs">HeFRA Licensed</span>
@@ -148,7 +148,7 @@ const AboutSection: React.FC = () => {
                                 </div>
                                 <div className="flex items-center gap-3 p-3 rounded-full bg-slate-50 border border-slate-100">
                                     <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm shrink-0">
-                                        <img src="/dvla.png" alt="" className='w-7' />
+                                        <img loading="lazy" decoding="async" src="/dvla.webp" alt="" className='w-7' />
                                     </div>
                                     <div>
                                         <span className="block font-bold text-text-main text-xs">DVLA Approved</span>

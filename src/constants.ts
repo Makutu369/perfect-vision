@@ -6,12 +6,12 @@ export const COMPANY_INFO = {
     altPhone: "050 310 5367",
     phoneIntl: "+233547484611",
     altPhoneIntl: "+233503105367",
-    address: "Ayeduase Kotei Rd, Near Laud K. Pharmacy (Hydes Hostel), Opposite Ford Fitting",
-    locationDetail: "(Off Ayeduase - Kotei Road)",
+    address: "118 Kotei Road, Ayeduase (Near KNUST), Kumasi",
+    locationDetail: "Near Laud K. Pharmacy (Hydes Hostel), Opposite Ford Fitting",
     city: "Kumasi",
     region: "Ashanti Region",
     country: "Ghana",
-    email: "info@perfectvision.com",
+    email: "info@perfectvisioneyeclinic.com",
     hours: {
         weekdays: "Mon - Fri: 8am - 6pm",
         weekends: "Sat: 9am - 3pm",
@@ -21,15 +21,15 @@ export const COMPANY_INFO = {
     license: "Licensed by HeFRA",
     approvals: ["Approved DVLA Eye Test Center", "GAB Health Insurance Accepted", "ACE Health Insurance Accepted", "Cosmopolitan Health Insurance Accepted", "Vitality Health Insurance Accepted", "Phoenix Health Insurance Accepted"],
     coordinates: {
-        lat: 6.6885,
-        lng: -1.5626
+        lat: 6.6710118,
+        lng: -1.5585644
     },
     socialMedia: {
-        facebook: "https://www.facebook.com/perfectvisioneyecare",
+        facebook: "https://www.facebook.com/perfectvision.medeyecare",
         instagram: "https://www.instagram.com/perfectvisioneyecare",
-        twitter: "https://twitter.com/perfectvisioneye"
+        twitter: ""
     },
-    siteUrl: "https://perfectvisioneyecare.com"
+    siteUrl: "https://perfectvisioneyeclinic.com"
 };
 
 export const NAV_ITEMS = [

@@ -2,7 +2,7 @@
 title: "The Importance of Regular Eye Exams: More Than Just Vision"
 description: "Discover why regular eye examinations are critical for your health. Backed by WHO and IAPB data, learn how an eye checkup can detect systemic diseases like diabetes and hypertension before any other symptoms appear."
 pubDate: 2026-02-04
-heroImage: "/images/importance.jpeg"
+heroImage: "/images/importance.webp"
 author: "Perfect Vision Editorial"
 category: "Education"
 tags: ["Eye Exams", "Preventative Care", "Diabetes Detection", "Ghana Health", "Vision Science"]

@@ -120,7 +120,7 @@ const Hero: React.FC = () => {
             {/* Background with parallax */}
             <div ref={bgRef} className="absolute inset-0 z-0">
                 <img
-                    src="/images/hero-bg.png"
+                    src="/images/hero-bg.webp"
                     alt="Perfect Vision Eye Care Clinic professional atmosphere"
                     className="w-full h-[120%] object-cover will-change-transform"
                     loading="eager"
@@ -260,44 +260,7 @@ const Hero: React.FC = () => {
                 </div>
             </div>
 
-            <script type="application/ld+json" dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "LocalBusiness",
-                    "name": "Perfect Vision Eye Care Clinic",
-                    "image": "https://perfectvisioneyecare.com/logo.jpeg",
-                    "@id": "https://perfectvisioneyecare.com",
-                    "url": "https://perfectvisioneyecare.com",
-                    "telephone": "+233547484611",
-                    "priceRange": "$$",
-                    "address": {
-                        "@type": "PostalAddress",
-                        "streetAddress": "KNUST Ayeduase, Near Laud K. Pharmacy (Hydes Hostel)",
-                        "addressLocality": "Kumasi",
-                        "addressRegion": "Ashanti Region",
-                        "addressCountry": "GH"
-                    },
-                    "geo": {
-                        "@type": "GeoCoordinates",
-                        "latitude": 6.6885,
-                        "longitude": -1.5626
-                    },
-                    "openingHoursSpecification": [
-                        {
-                            "@type": "OpeningHoursSpecification",
-                            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                            "opens": "08:00",
-                            "closes": "18:00"
-                        },
-                        {
-                            "@type": "OpeningHoursSpecification",
-                            "dayOfWeek": "Saturday",
-                            "opens": "09:00",
-                            "closes": "15:00"
-                        }
-                    ]
-                })
-            }} />
+            {/* LocalBusiness schema is emitted once by SEO.astro to avoid duplicate NAP data */}
         </section>
     );
 };

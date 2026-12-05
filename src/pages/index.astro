@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/header";
 import Hero from "../components/hero";
 import FeatureIcons from "../components/feature-icon";
+import VideoStory from "../components/video-story";
 import AboutSection from "../components/about";
 import ServicesSection from "../components/services-section";
 import AppointmentForm from "../components/appointment-form";
@@ -14,7 +15,7 @@ import MapSection from "../components/map-section";
 const seoData = {
 	title: "Best Eye Clinic in Kumasi, Ghana | Perfect Vision Eye Care Clinic",
 	description:
-		"Perfect Vision Eye Care is the #1 rated eye clinic in Kumasi, Ghana. We offer comprehensive eye exams, glasses, contact lenses, DVLA eye tests, and specialist eye care at KNUST Ayeduase. Book your appointment today! ☎ 054 748 4611",
+		"Perfect Vision Eye Care is a leading eye clinic in Kumasi, Ghana. Comprehensive eye exams, glasses, contact lenses, DVLA eye tests and specialist care at KNUST Ayeduase. ☎ 054 748 4611",
 	keywords: [
 		"eye clinic kumasi",
 		"eye clinics in kumasi",
@@ -209,6 +210,7 @@ const serviceSchema = {
 	<main id="main-content">
 		<Hero client:load />
 		<FeatureIcons client:load />
+		<VideoStory client:load />
 		<AboutSection client:load />
 		<ServicesSection client:load />
 		<AppointmentForm client:load />

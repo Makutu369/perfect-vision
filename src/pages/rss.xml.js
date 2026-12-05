@@ -43,11 +43,11 @@ export async function GET(context) {
       <managingEditor>${COMPANY_INFO.email} (${COMPANY_INFO.name})</managingEditor>
       <webMaster>${COMPANY_INFO.email} (${COMPANY_INFO.name})</webMaster>
       <image>
-        <url>https://perfectvisioneyecare.com/logo.jpeg</url>
+        <url>${COMPANY_INFO.siteUrl}/logo.jpeg</url>
         <title>${COMPANY_INFO.name}</title>
-        <link>https://perfectvisioneyecare.com</link>
+        <link>${COMPANY_INFO.siteUrl}</link>
       </image>
-      <atom:link href="https://perfectvisioneyecare.com/rss.xml" rel="self" type="application/rss+xml"/>
+      <atom:link href="${COMPANY_INFO.siteUrl}/rss.xml" rel="self" type="application/rss+xml"/>
     `,
 
     // Stylesheet for pretty RSS viewing in browsers

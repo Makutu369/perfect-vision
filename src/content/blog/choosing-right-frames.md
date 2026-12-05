@@ -2,7 +2,7 @@
 title: "Choosing the Right Frames for Your Face Shape"
 description: "A guide to finding the most flattering glasses for every face type."
 pubDate: "2024-03-25"
-heroImage: "/blog/frames-display.png"
+heroImage: "/blog/frames-display.webp"
 author: "Perfect Vision Styles"
 category: "Fashion"
 ---

@@ -33,11 +33,13 @@ const {
     medical = false,
 } = Astro.props;
 
-const siteUrl = "https://perfectvisioneyecare.com";
+const siteUrl = "https://perfectvisioneyeclinic.com";
 const currentUrl = canonical || Astro.url.href;
-const fullTitle = title.includes("Perfect Vision")
-    ? title
-    : `${title} | Perfect Vision Eye Care Clinic Kumasi`;
+const brandSuffix = " | Perfect Vision Eye Care Clinic Kumasi";
+const fullTitle =
+    title.includes("Perfect Vision") || title.length + brandSuffix.length > 62
+        ? title
+        : `${title}${brandSuffix}`;
 const fullImageUrl = image.startsWith("http") ? image : `${siteUrl}${image}`;
 
 // Core keywords for eye clinic in Kumasi, Ghana
@@ -48,30 +50,15 @@ const coreKeywords = [
     "eye care kumasi ghana",
     "optometrist kumasi",
     "eye doctor kumasi",
-    "vision care kumasi",
     "eye test kumasi",
     "glasses kumasi",
     "contact lenses kumasi",
-    "eye examination kumasi",
     "eye specialist kumasi",
     "KNUST eye clinic",
     "Ayeduase eye care",
-    "eye clinics in ghana",
-    "best eye clinics in ghana",
-    "ghana eye care",
-    "perfect vision eye care",
     "DVLA eye test kumasi",
-    "eye screening kumasi",
-    "health insurance eye clinic",
-    "GAB health insurance",
-    "ACE health insurance",
-    "Cosmopolitan health insurance",
-    "Vitality health insurance",
-    "Phoenix health insurance",
     "eye clinic near me",
-    "eye doctor near me kumasi",
     "optometrist near me",
-    "eye exam near me",
 ];
 
 const allKeywords = [...new Set([...coreKeywords, ...keywords])].join(", ");
@@ -79,28 +66,34 @@ const allKeywords = [...new Set([...coreKeywords, ...keywords])].join(", ");
 // LocalBusiness Schema for the clinic
 const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "Optician",
-    "@id": `${siteUrl}/#optician`,
+    "@type": ["MedicalClinic", "Optician"],
+    "@id": `${siteUrl}/#clinic`,
     name: COMPANY_INFO.name,
-    alternateName: "Perfect Vision Eye Care",
+    alternateName: [
+        "Perfect Vision Eye Care",
+        "Perfect Vision Eye Clinic Kumasi",
+        "Perfect Vision Med Eye Care",
+    ],
     description:
         "Leading eye care clinic in Kumasi, Ghana offering comprehensive eye examinations, glasses, contact lenses, and specialist eye care services. Located at KNUST Ayeduase.",
     url: siteUrl,
-    telephone: [COMPANY_INFO.phone, COMPANY_INFO.altPhone],
+    telephone: [COMPANY_INFO.phoneIntl, COMPANY_INFO.altPhoneIntl],
     email: COMPANY_INFO.email,
+    medicalSpecialty: "Optometry",
     address: {
         "@type": "PostalAddress",
         streetAddress: COMPANY_INFO.address,
         addressLocality: "Kumasi",
         addressRegion: "Ashanti Region",
-        postalCode: "",
+        postalCode: "AK-039-5741",
         addressCountry: "GH",
     },
     geo: {
         "@type": "GeoCoordinates",
-        latitude: 6.6885,
-        longitude: -1.5626,
+        latitude: COMPANY_INFO.coordinates.lat,
+        longitude: COMPANY_INFO.coordinates.lng,
     },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${COMPANY_INFO.coordinates.lat},${COMPANY_INFO.coordinates.lng}`,
     openingHoursSpecification: [
         {
             "@type": "OpeningHoursSpecification",
@@ -192,71 +185,22 @@ const localBusinessSchema = {
         ],
     },
     sameAs: [
-        "https://www.facebook.com/perfectvisioneyecare",
-        "https://www.instagram.com/perfectvisioneyecare",
-        "https://twitter.com/perfectvisioneye",
+        COMPANY_INFO.socialMedia.facebook,
+        COMPANY_INFO.socialMedia.instagram,
+        `https://www.google.com/maps/search/?api=1&query=${COMPANY_INFO.coordinates.lat},${COMPANY_INFO.coordinates.lng}`,
+    ].filter(Boolean),
+    paymentAccepted: [
+        "Cash",
+        "Mobile Money",
+        "GAB Health Insurance",
+        "ACE Health Insurance",
+        "Cosmopolitan Health Insurance",
+        "Vitality Health Insurance",
+        "Phoenix Health Insurance",
     ],
-    hasPaymentAccepted: [
-        {
-            "@type": "PaymentMethod",
-            name: "GAB Health Insurance",
-        },
-        {
-            "@type": "PaymentMethod",
-            name: "ACE Health Insurance",
-        },
-        {
-            "@type": "PaymentMethod",
-            name: "Cosmopolitan Health Insurance",
-        },
-        {
-            "@type": "PaymentMethod",
-            name: "Vitality Health Insurance",
-        },
-        {
-            "@type": "PaymentMethod",
-            name: "Phoenix Health Insurance",
-        },
-    ],
-    image: `${siteUrl}/logo.jpeg`,
+    currenciesAccepted: "GHS",
+    image: `${siteUrl}/images/hero-bg.webp`,
     logo: `${siteUrl}/logo.jpeg`,
-    aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.8",
-        reviewCount: "127",
-        bestRating: "5",
-        worstRating: "1",
-    },
-    review: [
-        {
-            "@type": "Review",
-            author: { "@type": "Person", name: "Richmond Dagadu" },
-            reviewBody: "At Perfect Vision Eye Care Centre, they make your vision their priority. Their experienced team uses advanced technology to provide top-quality eye care tailored to your needs. From comprehensive eye exams to precise optical solutions, they deliver exceptional care at prices you can afford.",
-            name: "Excellent eye care service",
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        },
-        {
-            "@type": "Review",
-            author: { "@type": "Person", name: "Patient" },
-            reviewBody: "Perfect Vision Eye Clinic is the best eye care clinic in Kumasi so far and even in Ghana due to their high level of professionalism, friendly and caring Doctors and staff in general. They have the best and standard medical equipment for your eye and visual health care.",
-            name: "Best eye clinic in Kumasi",
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        },
-        {
-            "@type": "Review",
-            author: { "@type": "Person", name: "Patient" },
-            reviewBody: "A top-notch eye care centre with very sophisticated equipment to meet any demand of eye care. Perfect vision is the best place to turn to for your best and optimum eye care services. Services are affordable and patients feel at ease and get value for their money.",
-            name: "Top-notch eye care centre",
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        },
-        {
-            "@type": "Review",
-            author: { "@type": "Person", name: "Patient" },
-            reviewBody: "Perfect Vision Eye Clinic handle their patients well. Best treatment and management of my condition so far. They have excellent doctors to solve your eye problems and strong frames and quality lenses. Indeed perfect vision eye clinic is second to none.",
-            name: "Excellent patient care",
-            reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        },
-    ],
 };
 
 // Website Schema
@@ -268,7 +212,7 @@ const websiteSchema = {
     name: COMPANY_INFO.name,
     description: description,
     publisher: {
-        "@id": `${siteUrl}/#optician`,
+        "@id": `${siteUrl}/#clinic`,
     },
     potentialAction: {
         "@type": "SearchAction",
@@ -360,8 +304,14 @@ const medicalWebPageSchema = {
 <!-- Geo Tags for Local SEO -->
 <meta name="geo.region" content="GH-AH" />
 <meta name="geo.placename" content="Kumasi" />
-<meta name="geo.position" content="6.6885;-1.5626" />
-<meta name="ICBM" content="6.6885, -1.5626" />
+<meta
+    name="geo.position"
+    content={`${COMPANY_INFO.coordinates.lat};${COMPANY_INFO.coordinates.lng}`}
+/>
+<meta
+    name="ICBM"
+    content={`${COMPANY_INFO.coordinates.lat}, ${COMPANY_INFO.coordinates.lng}`}
+/>
 
 <!-- Language and Locale -->
 <meta name="language" content="English" />
@@ -404,8 +354,7 @@ const medicalWebPageSchema = {
 <meta property="twitter:title" content={fullTitle} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={fullImageUrl} />
-<meta name="twitter:site" content="@perfectvisioneye" />
-<meta name="twitter:creator" content="@perfectvisioneye" />
+<!-- Twitter/X profile not active; card metadata above is sufficient -->
 
 <!-- Dublin Core Metadata -->
 <meta name="DC.title" content={fullTitle} />

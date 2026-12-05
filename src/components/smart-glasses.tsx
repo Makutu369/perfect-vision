@@ -7,7 +7,7 @@ const SmartGlasses = () => {
             <div className="container">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
                     <div className="flex items-center gap-4">
-                        <img src="/logo.svg" alt="Perfect Vision Logo" className="h-10 w-auto" />
+                        <img loading="lazy" decoding="async" src="/logo.svg" alt="Perfect Vision Logo" className="h-10 w-auto" />
                         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-zinc-900 tracking-tight">
                             Smart Recording Glasses
                         </h2>
@@ -24,8 +24,8 @@ const SmartGlasses = () => {
                                 Shop Now
                             </button>
                         </div>
-                        <img 
-                            src="/images/smart-glasses-hero.png" 
+                        <img loading="lazy" decoding="async" 
+                            src="/images/smart-glasses-hero.webp" 
                             alt="Person wearing smart glasses" 
                             className="absolute bottom-0 right-0 w-full h-auto object-cover object-bottom"
                         />
@@ -43,7 +43,7 @@ const SmartGlasses = () => {
                             <div>
                                 <h4 className="text-lg font-bold mb-2">Built-in Camera Lens</h4>
                                 <p className="text-sm text-zinc-600">Capture important moments clearly with the discreet 1080p camera.</p>
-                                <img src="/images/smart-glasses-lens.png" alt="Camera lens detail" className="mt-4 rounded-xl w-full h-32 object-cover" />
+                                <img loading="lazy" decoding="async" src="/images/smart-glasses-lens.webp" alt="Camera lens detail" className="mt-4 rounded-xl w-full h-32 object-cover" />
                             </div>
                         </div>
 
@@ -57,7 +57,7 @@ const SmartGlasses = () => {
                             <div>
                                 <h4 className="text-lg font-bold mb-2">Lightweight</h4>
                                 <p className="text-sm text-zinc-600">Comfortable for all-day wear, weighing no more than standard glasses.</p>
-                                <img src="/images/smart-glasses-hero.png" alt="Lightweight glasses" className="mt-4 rounded-xl w-full h-32 object-cover grayscale opacity-50" />
+                                <img loading="lazy" decoding="async" src="/images/smart-glasses-hero.webp" alt="Lightweight glasses" className="mt-4 rounded-xl w-full h-32 object-cover grayscale opacity-50" />
                             </div>
                         </div>
 
@@ -66,7 +66,7 @@ const SmartGlasses = () => {
                             <h4 className="text-xl font-bold mb-6">Video Gallery</h4>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                                 <div className="relative aspect-video rounded-2xl overflow-hidden group">
-                                    <img src="/images/smart-glasses-pov.png" alt="Video frame 1" className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                                    <img loading="lazy" decoding="async" src="/images/smart-glasses-pov.webp" alt="Video frame 1" className="w-full h-full object-cover transition-transform group-hover:scale-105" />
                                     <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                         <div className="w-10 h-10 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center">
                                             <div className="w-0 h-0 border-t-[6px] border-t-transparent border-l-10 border-l-white border-b-[6px] border-b-transparent ml-1" />
@@ -74,7 +74,7 @@ const SmartGlasses = () => {
                                     </div>
                                 </div>
                                 <div className="relative aspect-video rounded-2xl overflow-hidden group">
-                                    <img src="/images/smart-glasses-pov.png" alt="Video frame 2" className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                                    <img loading="lazy" decoding="async" src="/images/smart-glasses-pov.webp" alt="Video frame 2" className="w-full h-full object-cover transition-transform group-hover:scale-105" />
                                     <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                         <div className="w-10 h-10 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center">
                                             <div className="w-0 h-0 border-t-[6px] border-t-transparent border-l-10 border-l-white border-b-[6px] border-b-transparent ml-1" />
@@ -82,7 +82,7 @@ const SmartGlasses = () => {
                                     </div>
                                 </div>
                                 <div className="hidden md:block relative aspect-video rounded-2xl overflow-hidden group">
-                                    <img src="/images/smart-glasses-pov.png" alt="Video frame 3" className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                                    <img loading="lazy" decoding="async" src="/images/smart-glasses-pov.webp" alt="Video frame 3" className="w-full h-full object-cover transition-transform group-hover:scale-105" />
                                     <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                         <div className="w-10 h-10 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center">
                                             <div className="w-0 h-0 border-t-[6px] border-t-transparent border-l-10 border-l-white border-b-[6px] border-b-transparent ml-1" />
@@ -100,7 +100,7 @@ const SmartGlasses = () => {
                         </div>
                         <h4 className="text-lg font-bold mb-2">Memory Card Support</h4>
                         <p className="text-sm text-zinc-600 mb-4">Record without using your phone. Supports up to 128GB Micro-SD cards.</p>
-                        <img src="/images/smart-glasses-sd.png" alt="SD Card Slot" className="rounded-xl w-full h-32 object-cover" />
+                        <img loading="lazy" decoding="async" src="/images/smart-glasses-sd.webp" alt="SD Card Slot" className="rounded-xl w-full h-32 object-cover" />
                     </div>
 
                     <div className="md:col-span-3 bg-white rounded-3xl p-6 border border-zinc-200 shadow-sm">
@@ -120,7 +120,7 @@ const SmartGlasses = () => {
                             <Package size={24} />
                         </div>
                         <h4 className="text-lg font-bold mb-2">Accessories</h4>
-                        <img src="/images/smart-glasses-acc.png" alt="Accessories kit" className="rounded-xl w-full h-32 object-cover" />
+                        <img loading="lazy" decoding="async" src="/images/smart-glasses-acc.webp" alt="Accessories kit" className="rounded-xl w-full h-32 object-cover" />
                     </div>
                     
                     <div className="md:col-span-3 bg-zinc-900 rounded-3xl p-6 text-white flex flex-col justify-center items-center text-center">

@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const post = Astro.props;
 const { Content, headings } = await post.render();
 
-const siteUrl = "https://perfectvisioneyecare.com";
+const siteUrl = "https://perfectvisioneyeclinic.com";
 const articleUrl = `${siteUrl}/blog/${post.slug}`;
 
 // Calculate reading time (approx. 200 words per minute)

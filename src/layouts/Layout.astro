@@ -21,7 +21,7 @@ interface Props {
 
 const {
 	title = "Best Eye Clinic in Kumasi, Ghana | Perfect Vision Eye Care",
-	description = "Perfect Vision Eye Care Clinic is the leading eye clinic in Kumasi, Ghana. We offer comprehensive eye examinations, glasses, contact lenses, DVLA eye tests, and specialist eye care services at KNUST Ayeduase. Book your appointment today!",
+	description = "Perfect Vision Eye Care Clinic is a leading eye clinic in Kumasi, Ghana offering eye exams, glasses, contact lenses and DVLA eye tests at KNUST Ayeduase.",
 	keywords = [],
 	image = "/og-image.png",
 	type = "website",
@@ -35,7 +35,7 @@ const {
 	medical = false,
 } = Astro.props;
 
-const siteUrl = "https://perfectvisioneyecare.com";
+const siteUrl = "https://perfectvisioneyeclinic.com";
 ---
 
 <!doctype html>
@@ -125,7 +125,7 @@ const siteUrl = "https://perfectvisioneyecare.com";
 					<!-- Company Info -->
 					<div>
 						<div class="flex items-center gap-3 mb-6">
-							<img src="/logo.jpeg" alt="Perfect Vision" class="w-10 h-auto rounded-lg" />
+							<img loading="lazy" decoding="async" src="/logo.jpeg" alt="Perfect Vision" class="w-10 h-auto rounded-lg" />
 							<div>
 								<span class="font-heading font-bold text-lg block">Perfect Vision</span>
 								<span class="text-white/60 text-xs">Eye Care Clinic</span>

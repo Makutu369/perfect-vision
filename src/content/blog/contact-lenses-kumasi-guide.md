@@ -2,7 +2,7 @@
 title: "Contact Lenses in Kumasi: Your Complete Buying Guide"
 description: "Thinking about contact lenses in Kumasi? This comprehensive guide covers types of contact lenses, fitting process, care tips, where to buy quality contacts, and prices in Ghana. Expert advice from Perfect Vision Eye Care."
 pubDate: "2026-01-15"
-heroImage: "/blog/contact-lens.png"
+heroImage: "/blog/contact-lens.webp"
 author: "Perfect Vision Eye Care"
 category: "Contact Lenses"
 ---

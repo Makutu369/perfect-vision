@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   // Site URL - Important for SEO and sitemap generation
-  site: 'https://perfectvisioneyecare.com',
+  site: 'https://perfectvisioneyeclinic.com',
 
   adapter: cloudflare({
     platformProxy: {
@@ -28,7 +28,6 @@ export default defineConfig({
       // Sitemap configuration for maximum SEO value
       changefreq: 'weekly',
       priority: 0.7,
-      lastmod: new Date(),
       i18n: {
         defaultLocale: 'en',
         locales: {
@@ -38,7 +37,7 @@ export default defineConfig({
       // Custom sitemap entries with priorities
       serialize(item) {
         // Homepage gets highest priority
-        if (item.url === 'https://perfectvisioneyecare.com/') {
+        if (item.url === 'https://perfectvisioneyeclinic.com/') {
           return {
             ...item,
             priority: 1.0,
@@ -46,7 +45,7 @@ export default defineConfig({
           };
         }
         // Insurance page - important for conversions
-        if (item.url === 'https://perfectvisioneyecare.com/insurance/') {
+        if (item.url === 'https://perfectvisioneyeclinic.com/insurance/') {
           return {
             ...item,
             priority: 0.9,
@@ -54,7 +53,7 @@ export default defineConfig({
           };
         }
         // Blog index page
-        if (item.url === 'https://perfectvisioneyecare.com/blog/') {
+        if (item.url === 'https://perfectvisioneyeclinic.com/blog/') {
           return {
             ...item,
             priority: 0.9,
