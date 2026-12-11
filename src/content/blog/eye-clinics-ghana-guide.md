@@ -1,6 +1,6 @@
 ---
 title: "Eye Clinics in Ghana: Complete Guide to Vision Care Services"
-description: "Comprehensive guide to eye clinics in Ghana. Learn about eye care services available, how to find quality optometrists, and what to look for when choosing an eye clinic in Ghana. Includes information about Kumasi and Accra eye care facilities."
+description: "A practical guide to eye clinics in Ghana — the services available, how to choose an optometrist, and what to expect in Kumasi and Accra."
 pubDate: "2026-01-25"
 heroImage: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200"
 author: "Perfect Vision Eye Care"

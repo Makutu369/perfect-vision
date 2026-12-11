@@ -11,9 +11,9 @@ const posts = (await getCollection("blog")).sort(
 
 // Blog page SEO data
 const seoData = {
-    title: "Eye Care Blog | Eye Health Tips & News | Perfect Vision Kumasi",
+    title: "Eye Care Blog | Perfect Vision Eye Clinic Kumasi",
     description:
-        "Expert eye care insights from Perfect Vision Eye Care Clinic in Kumasi, Ghana. Read articles on eye health, vision care tips, choosing glasses, contact lenses, and the latest in eye care technology.",
+        "Eye health tips and guides from our Kumasi clinic — choosing glasses, contact lenses, DVLA tests and protecting your vision.",
     keywords: [
         "eye care blog",
         "eye health tips",
@@ -33,7 +33,7 @@ const seoData = {
     image={seoData.image}
     breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Blog", url: "/blog" },
+        { name: "Blog", url: "/blog/" },
     ]}
 >
     <Header client:load />
@@ -82,7 +82,7 @@ const seoData = {
                         posts.map((post) => (
                             <article class="bg-white border border-zinc-200 hover:shadow-xl hover:shadow-zinc-200/50 transition-all duration-300 group flex flex-col h-full rounded-sm overflow-hidden">
                                 <a
-                                    href={`/blog/${post.slug}`}
+                                    href={`/blog/${post.slug}/`}
                                     class="block aspect-[16/9] overflow-hidden bg-zinc-100 relative"
                                 >
                                     <img
@@ -114,7 +114,7 @@ const seoData = {
                                     </div>
 
                                     <h2 class="text-xl font-bold text-zinc-900 mb-4 group-hover:text-brand transition-colors line-clamp-2">
-                                        <a href={`/blog/${post.slug}`}>
+                                        <a href={`/blog/${post.slug}/`}>
                                             {post.data.title}
                                         </a>
                                     </h2>
@@ -134,7 +134,7 @@ const seoData = {
                                         </div>
 
                                         <a
-                                            href={`/blog/${post.slug}`}
+                                            href={`/blog/${post.slug}/`}
                                             class="text-zinc-900 flex items-center gap-2 text-xs font-bold hover:text-brand transition-colors group/link"
                                         >
                                             READ MORE

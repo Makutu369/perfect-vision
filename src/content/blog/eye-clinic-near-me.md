@@ -1,6 +1,6 @@
 ---
-title: "Eye Clinic Near Me: Find the Best Eye Care in Kumasi, Ghana"
-description: "Looking for an eye clinic near me in Kumasi? Perfect Vision Eye Care Clinic offers comprehensive eye exams, DVLA tests, glasses, and contact lenses. Visit us at KNUST Ayeduase for expert care."
+title: "Eye Clinic Near Me in Kumasi | Open Saturdays"
+description: "Searching for an eye clinic near me in Kumasi? Eye tests, DVLA tests, glasses and contact lenses at KNUST Ayeduase. Open Saturdays — call 054 748 4611."
 pubDate: 2026-06-02
 heroImage: "https://images.unsplash.com/photo-1588772848437-9b0e1b7f9c9f?auto=format&fit=crop&q=80&w=1200"
 author: "Perfect Vision Eye Care"
@@ -145,7 +145,7 @@ We are located at **KNUST Ayeduase, Near Laud K. Pharmacy (Hydes Hostel), Opposi
 
 ### Book an Appointment
 
-Don't wait until your vision gets worse. [Book an appointment](/contact) online or give us a call. When you need the best **eye clinic near me** in Kumasi, choose Perfect Vision Eye Care Clinic.
+Don't wait until your vision gets worse. [Book an appointment](/contact/) online or give us a call. When you need the best **eye clinic near me** in Kumasi, choose Perfect Vision Eye Care Clinic.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: "Best Eye Clinics in Kumasi: Your Complete Guide to Quality Eye Care in Ghana"
-description: "Looking for the best eye clinics in Kumasi? Discover top-rated eye care facilities, what services to expect, and how to choose the right optometrist in Kumasi, Ghana. Expert guide from Perfect Vision Eye Care."
+title: "Best Eye Clinics in Kumasi (2026 Guide)"
+description: "An honest look at the best eye clinics in Kumasi — services, what to check, typical costs and how Perfect Vision compares. Book an eye test on 054 748 4611."
 pubDate: "2026-02-01"
 heroImage: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1200"
 author: "Dr. Perfect Vision Team"

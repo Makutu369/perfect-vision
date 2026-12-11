@@ -1,6 +1,6 @@
 ---
 title: "DVLA Eye Test in Kumasi: Everything You Need to Know"
-description: "Need a DVLA eye test in Kumasi for your driver's license? Learn about the requirements, what to expect during the test, costs, and where to get your eye examination at an approved DVLA eye test center in Kumasi, Ghana."
+description: "Need a DVLA eye test in Kumasi for your licence? What to expect, what it costs, and where to take it. Same-day appointments — call 054 748 4611."
 pubDate: "2026-01-28"
 heroImage: "/blog/driving-vision.webp"
 author: "Perfect Vision Eye Care"

@@ -1,6 +1,6 @@
 ---
-title: "The Best Eye Clinic in Ghana: A Comprehensive Guide to Quality Vision Care"
-description: "Discover the best eye clinics in Ghana, from Accra to Kumasi. Learn about HeFRA standards, common eye diseases like Glaucoma and Cataracts, and how to choose the right specialist for your family's eye health."
+title: "Best Eye Clinics in Ghana (2026 Guide)"
+description: "Compare the best eye clinics in Ghana for 2026 — HeFRA licensing, what to check, typical costs in Accra and Kumasi, and how to choose an eye specialist."
 pubDate: 02-04
 heroImage: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1200"
 category: "Eye Health"

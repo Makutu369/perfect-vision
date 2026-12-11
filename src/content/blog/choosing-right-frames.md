@@ -1,6 +1,6 @@
 ---
-title: "Choosing the Right Frames for Your Face Shape"
-description: "A guide to finding the most flattering glasses for every face type."
+title: "Choosing the Right Frames for Your Face"
+description: "How to choose glasses frames that suit your face shape, skin tone and prescription — with free fitting at our Kumasi clinic."
 pubDate: "2024-03-25"
 heroImage: "/blog/frames-display.webp"
 author: "Perfect Vision Styles"

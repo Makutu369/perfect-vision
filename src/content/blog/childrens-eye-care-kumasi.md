@@ -1,6 +1,6 @@
 ---
-title: "Children's Eye Care in Kumasi: When to Get Your Child's Eyes Tested"
-description: "Is your child struggling in school? They might need glasses! Learn about children's eye care in Kumasi, signs your child needs an eye test, and where to find paediatric eye care services in Ghana."
+title: "Children's Eye Care in Kumasi: When to Test"
+description: "Signs your child needs an eye test, what a children's eye exam involves, and where to find paediatric eye care in Kumasi. Book on 054 748 4611."
 pubDate: "2026-01-20"
 heroImage: "/blog/child-glasses.webp"
 author: "Perfect Vision Eye Care"

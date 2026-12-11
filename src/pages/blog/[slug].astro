@@ -16,7 +16,7 @@ const post = Astro.props;
 const { Content, headings } = await post.render();
 
 const siteUrl = "https://perfectvisioneyeclinic.com";
-const articleUrl = `${siteUrl}/blog/${post.slug}`;
+const articleUrl = `${siteUrl}/blog/${post.slug}/`;
 
 // Calculate reading time (approx. 200 words per minute)
 const wordCount = post.body.split(/\s+/).length;
@@ -106,7 +106,11 @@ const articleKeywords = [
 ---
 
 <Layout
-    title={`${post.data.title} | Eye Care Blog | Perfect Vision Kumasi`}
+    title={
+        post.data.title.length + 17 > 60
+            ? post.data.title
+            : `${post.data.title} | Perfect Vision`
+    }
     description={post.data.description}
     keywords={articleKeywords}
     image={post.data.heroImage}
@@ -154,7 +158,7 @@ const articleKeywords = [
                                 <li><span class="mx-2">/</span></li>
                                 <li>
                                     <a
-                                        href="/blog"
+                                        href="/blog/"
                                         class="hover:text-white transition-colors"
                                         >Blog</a
                                     >
@@ -319,7 +323,7 @@ const articleKeywords = [
                 <!-- Back to Blog -->
                 <div class="mt-16 pt-10 border-t border-zinc-100">
                     <a
-                        href="/blog"
+                        href="/blog/"
                         class="inline-flex items-center gap-3 text-zinc-900 font-bold hover:text-brand transition-colors group"
                     >
                         <ArrowLeft

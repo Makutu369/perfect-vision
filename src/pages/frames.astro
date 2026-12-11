@@ -1,0 +1,453 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/header";
+import CTAStrip from "../components/cta-strip";
+import AppointmentForm from "../components/appointment-form";
+import { COMPANY_INFO } from "../constants";
+import {
+    Glasses,
+    CheckCircle2,
+    Clock,
+    MapPin,
+    Phone,
+    ShieldCheck,
+    Ruler,
+    Sparkles,
+    Heart,
+    Wallet,
+    Users,
+    Eye,
+} from "lucide-react";
+
+const seoData = {
+    title: "Spectacle Frames in Kumasi | Perfect Vision",
+    description:
+        "Shop spectacle frames in Kumasi — metal, acetate, titanium and kids frames. Free fitting, insurance accepted. Call 054 748 4611.",
+    keywords: [
+        "spectacle frames",
+        "spectacles frames",
+        "glasses frames",
+        "optical frames",
+        "glasses frames for men ghana",
+        "durable spectacle frames",
+        "spectacle frames in ghana",
+        "eye glasses shop near me",
+        "lens frames",
+        "frame for lenses glasses",
+        "spectacles",
+        "frames kumasi",
+    ],
+};
+
+const materials = [
+    {
+        name: "Acetate (Plastic) Frames",
+        description:
+            "Lightweight, colourful and comfortable. Acetate frames are the most popular choice for everyday spectacles and come in the widest range of shapes and colours.",
+        best: "Everyday wear, fashion frames",
+    },
+    {
+        name: "Metal & Stainless Steel Frames",
+        description:
+            "Slim, strong and professional. Metal frames suit people who prefer a discreet look and are easy to adjust for a precise fit.",
+        best: "Office and formal wear",
+    },
+    {
+        name: "Titanium Frames",
+        description:
+            "The lightest and most durable option we stock. Titanium is hypoallergenic, corrosion-resistant and ideal if you wear glasses all day.",
+        best: "All-day comfort, sensitive skin",
+    },
+    {
+        name: "TR90 Flexible Frames",
+        description:
+            "Bend-but-don't-break frames that hold their shape. TR90 is a favourite for children, students and anyone hard on their glasses.",
+        best: "Kids, students, active lifestyles",
+    },
+    {
+        name: "Rimless & Semi-Rimless Frames",
+        description:
+            "Minimal and elegant. Rimless frames keep the focus on your face and are popular for premium lenses and lighter prescriptions.",
+        best: "A clean, understated look",
+    },
+];
+
+const faceShapes = [
+    {
+        shape: "Oval face",
+        advice: "Almost any frame works. Choose a frame as wide as the broadest part of your face and avoid frames that are too narrow.",
+    },
+    {
+        shape: "Round face",
+        advice: "Angular or rectangular frames add definition. Avoid perfectly round frames that repeat the curve of your face.",
+    },
+    {
+        shape: "Square face",
+        advice: "Soft, curved or oval frames balance a strong jawline. Slightly wider frames keep the face in proportion.",
+    },
+    {
+        shape: "Heart-shaped face",
+        advice: "Frames that are wider at the bottom or rimless styles balance a wider forehead and narrow chin.",
+    },
+    {
+        shape: "Oblong face",
+        advice: "Taller frames with some depth shorten a long face. Decorative temples add width.",
+    },
+];
+
+const audiences = [
+    {
+        title: "Men's Frames",
+        description:
+            "Rectangular, square and sports styles in matte black, gunmetal and navy — built for daily wear in Kumasi's climate.",
+        icon: Users,
+    },
+    {
+        title: "Women's Frames",
+        description:
+            "Cat-eye, oval, butterfly and oversized shapes in acetate and metal, from subtle neutrals to bold colours.",
+        icon: Sparkles,
+    },
+    {
+        title: "Kids' Frames",
+        description:
+            "Flexible, impact-resistant frames with secure temples and comfortable nose pads, sized for children and students.",
+        icon: Heart,
+    },
+    {
+        title: "Unisex & Computer Frames",
+        description:
+            "Clean, minimal frames that pair well with blue-light lenses for screen-heavy work and study.",
+        icon: Eye,
+    },
+];
+
+const faqs = [
+    {
+        question: "How much do spectacle frames cost in Kumasi?",
+        answer:
+            "Frame prices depend on the material and brand. We stock affordable everyday frames and premium designer frames, and we will always show you options within your budget. Call 054 748 4611 for current prices or visit us to browse.",
+    },
+    {
+        question: "Can I buy a frame and have my own lenses fitted?",
+        answer:
+            "Yes. You can bring a prescription from any optometrist, or have a comprehensive eye test with us first. We measure your pupillary distance and fit the lenses to your chosen frame.",
+    },
+    {
+        question: "Do you have durable spectacle frames for men?",
+        answer:
+            "Yes. We stock metal, titanium and TR90 frames that hold up well to daily wear. Titanium is the lightest and most durable option if you want a frame that lasts.",
+    },
+    {
+        question: "How long does it take to get my glasses made?",
+        answer:
+            "Single-vision lenses are usually ready in 24 to 48 hours. Progressive and bifocal lenses take about 3 to 5 working days. Express service is available for urgent orders.",
+    },
+    {
+        question: "Can I use health insurance for frames and lenses?",
+        answer:
+            "We accept GAB, ACE, Cosmopolitan, Vitality and Phoenix Health Insurance. Coverage for frames varies by plan, so contact us to confirm what your policy covers.",
+    },
+    {
+        question: "Do you adjust frames bought elsewhere?",
+        answer:
+            "Yes. We can adjust and repair most frames, including frames not purchased from us. Bring them in during opening hours and our opticians will check the fit.",
+    },
+];
+
+const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+};
+
+const serviceStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Spectacle frames and eyewear fitting",
+    provider: {
+        "@type": "MedicalClinic",
+        name: COMPANY_INFO.name,
+        telephone: COMPANY_INFO.phoneIntl,
+        address: {
+            "@type": "PostalAddress",
+            streetAddress: COMPANY_INFO.address,
+            addressLocality: COMPANY_INFO.city,
+            addressRegion: COMPANY_INFO.region,
+            addressCountry: "GH",
+        },
+    },
+    areaServed: [
+        { "@type": "City", name: "Kumasi" },
+        { "@type": "AdministrativeArea", name: "Ashanti Region" },
+    ],
+};
+---
+
+<Layout
+    title={seoData.title}
+    description={seoData.description}
+    keywords={seoData.keywords}
+    breadcrumbs={[
+        { name: "Home", url: "/" },
+        { name: "Frames", url: "/frames/" },
+    ]}
+>
+    <Header client:load />
+
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify(serviceStructuredData)}
+    />
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify(faqStructuredData)}
+    />
+
+    <main id="main-content" class="bg-white min-h-screen pt-20">
+        <!-- Breadcrumb -->
+        <div class="bg-zinc-50 border-b border-zinc-100">
+            <nav aria-label="Breadcrumb" class="container py-4">
+                <ol class="flex items-center gap-2 text-sm text-zinc-500">
+                    <li><a href="/" class="hover:text-brand transition-colors">Home</a></li>
+                    <li><span class="text-zinc-300">/</span></li>
+                    <li class="text-zinc-900 font-medium" aria-current="page">Frames</li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Hero -->
+        <section class="relative bg-zinc-950 text-white overflow-hidden py-24 lg:py-32">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/70 via-zinc-900/90 to-transparent z-10 w-full h-full lg:w-3/4"></div>
+                <img
+                    loading="eager"
+                    decoding="async"
+                    src="/images/glasses.webp"
+                    alt="Spectacle frames on display at Perfect Vision Eye Care Clinic Kumasi"
+                    class="absolute inset-0 lg:left-1/3 w-full lg:w-2/3 h-full object-cover opacity-40 mix-blend-overlay lg:opacity-70"
+                />
+            </div>
+
+            <div class="container relative z-20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/20 border border-brand/30 text-brand-light text-sm font-medium mb-8">
+                        <Glasses size={16} />
+                        Frames & Eyewear
+                    </div>
+
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight tracking-tight text-white">
+                        Spectacle Frames in <span class="text-brand-light">Kumasi</span>
+                    </h1>
+
+                    <p class="text-xl text-zinc-300 mb-10 max-w-2xl leading-relaxed">
+                        Choose from metal, acetate, titanium, rimless and flexible TR90 frames for men, women and children — with free professional fitting and adjustment at our clinic in {COMPANY_INFO.city}.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a
+                            href="#appointment"
+                            class="inline-flex items-center justify-center h-14 px-8 rounded-sm bg-brand text-white font-medium hover:bg-brand-dark transition-colors shadow-lg shadow-brand/25"
+                        >
+                            Book a Fitting
+                        </a>
+                        <a
+                            href={`tel:${COMPANY_INFO.phoneIntl}`}
+                            class="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-sm bg-white/10 text-white font-medium hover:bg-white/20 border border-white/10 transition-colors"
+                        >
+                            <Phone size={18} />
+                            {COMPANY_INFO.phone}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust bar -->
+        <div class="bg-brand border-y border-brand-dark">
+            <div class="container py-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0"><Glasses size={24} /></div>
+                        <div><div class="text-2xl font-bold">500+</div><div class="text-brand-light text-sm">Frame styles</div></div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0"><Ruler size={24} /></div>
+                        <div><div class="text-2xl font-bold">Free</div><div class="text-brand-light text-sm">Fitting & adjustment</div></div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0"><Clock size={24} /></div>
+                        <div><div class="text-2xl font-bold">24-48 hrs</div><div class="text-brand-light text-sm">Lens turnaround</div></div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center shrink-0"><Wallet size={24} /></div>
+                        <div><div class="text-2xl font-bold">Insurance</div><div class="text-brand-light text-sm">5 providers accepted</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frame materials -->
+        <section class="py-24 bg-white">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Frame Materials</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Which frame material is right for you?</h2>
+                    <p class="text-zinc-600 text-lg">
+                        Every material has a different feel, weight and lifespan. Our opticians will help you compare them in person.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {materials.map((m) => (
+                        <div class="p-8 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-brand/30 transition-colors">
+                            <h3 class="font-bold text-zinc-900 text-xl mb-3">{m.name}</h3>
+                            <p class="text-zinc-600 leading-relaxed mb-4">{m.description}</p>
+                            <p class="text-sm text-brand font-medium">Best for: {m.best}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Face shape guide -->
+        <section class="py-24 bg-zinc-50">
+            <div class="container">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Frame Guide</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-zinc-900 mb-6">Choose frames for your face shape</h2>
+                        <p class="text-zinc-600 text-lg leading-relaxed mb-8">
+                            The right frame balances your features. Use this quick guide, then try frames on in the clinic — the mirror is the real test.
+                        </p>
+                        <div class="space-y-4">
+                            {faceShapes.map((f) => (
+                                <div class="p-5 rounded-xl bg-white border border-zinc-200">
+                                    <h3 class="font-bold text-zinc-900 mb-1">{f.shape}</h3>
+                                    <p class="text-zinc-600 text-sm leading-relaxed">{f.advice}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="bg-zinc-900 text-white p-10 lg:p-12 rounded-3xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand rounded-full blur-[120px] opacity-30"></div>
+                        <div class="relative z-10">
+                            <h3 class="text-2xl font-bold mb-8">Who we fit</h3>
+                            <div class="space-y-6">
+                                {audiences.map((a) => (
+                                    <div class="flex gap-4">
+                                        <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                            <a.icon size={20} />
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-white mb-1">{a.title}</h4>
+                                            <p class="text-zinc-400 text-sm leading-relaxed">{a.description}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div class="mt-8 pt-6 border-t border-white/10 flex items-start gap-3">
+                                <ShieldCheck class="text-brand-light shrink-0 mt-0.5" size={20} />
+                                <p class="text-zinc-300 text-sm">
+                                    Every frame is fitted by a trained optician, with measurements checked before your lenses are ordered.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lenses & fitting -->
+        <section class="py-24 bg-white">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">Lenses & Fitting</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">From frame to finished glasses</h2>
+                    <p class="text-zinc-600 text-lg">
+                        A frame is only half the story. We fit single-vision, bifocal, progressive and blue-light lenses, with coatings to match how you use your glasses.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <div class="p-8 rounded-2xl border border-zinc-200">
+                        <h3 class="font-bold text-zinc-900 text-xl mb-3">Lens types we fit</h3>
+                        <ul class="space-y-2 text-zinc-600">
+                            {["Single vision lenses", "Bifocal lenses", "Progressive (no-line) lenses", "Blue-light / computer lenses", "Photochromic lenses"].map((x) => (
+                                <li class="flex items-center gap-2"><CheckCircle2 class="text-brand shrink-0" size={16} />{x}</li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div class="p-8 rounded-2xl border border-zinc-200">
+                        <h3 class="font-bold text-zinc-900 text-xl mb-3">What's included</h3>
+                        <ul class="space-y-2 text-zinc-600">
+                            {["Free frame fitting and adjustment", "Pupillary distance measurement", "Lens thickness advice for your prescription", "Free cleaning and re-adjustment after purchase"].map((x) => (
+                                <li class="flex items-center gap-2"><CheckCircle2 class="text-brand shrink-0" size={16} />{x}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="/services/glasses-spectacles/" class="inline-flex items-center gap-2 text-brand font-semibold hover:text-brand-dark transition-colors">
+                        See full glasses and lens options
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-24 bg-zinc-50">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">FAQs</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-zinc-900 mb-6">Spectacle frame questions</h2>
+                    <p class="text-zinc-600 text-lg">Common questions about frames, lenses and fitting in Kumasi.</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    {faqs.map((faq) => (
+                        <details class="group border border-zinc-200 rounded-2xl overflow-hidden bg-white hover:border-brand/30 transition-colors">
+                            <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer bg-zinc-50 hover:bg-zinc-100 transition-colors">
+                                <h3 class="font-bold text-zinc-900 text-lg">{faq.question}</h3>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform shrink-0 text-2xl">+</span>
+                            </summary>
+                            <div class="p-6 pt-0 text-zinc-600 leading-relaxed">{faq.answer}</div>
+                        </details>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Location -->
+        <section class="border-y border-zinc-200 bg-white overflow-hidden">
+            <div class="container py-12 md:py-16">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 bg-zinc-50 p-8 md:p-12 rounded-2xl border border-zinc-100">
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-2">Try frames on at our Kumasi clinic</h2>
+                        <p class="text-zinc-600 mb-6">{COMPANY_INFO.address}, {COMPANY_INFO.city}. Walk-ins welcome during opening hours.</p>
+                        <div class="flex flex-wrap items-center gap-6">
+                            <span class="flex items-center gap-2 text-zinc-700 font-medium"><MapPin class="text-brand" size={20} />{COMPANY_INFO.city}, {COMPANY_INFO.region}</span>
+                            <a href={`tel:${COMPANY_INFO.phoneIntl}`} class="flex items-center gap-2 text-zinc-700 font-medium hover:text-brand transition-colors"><Phone class="text-brand" size={20} />{COMPANY_INFO.phone}</a>
+                        </div>
+                    </div>
+                    <a href="/contact/" class="inline-flex w-full md:w-auto items-center justify-center h-14 px-8 rounded-sm bg-zinc-900 text-white font-medium hover:bg-zinc-800 transition-colors">
+                        Get Directions
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <CTAStrip />
+
+        <div id="appointment">
+            <AppointmentForm client:visible />
+        </div>
+    </main>
+</Layout>

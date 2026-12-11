@@ -138,7 +138,7 @@ const BlogAndTestimonial: React.FC = () => {
                         </div>
 
                         <a
-                            href="/blog"
+                            href="/blog/"
                             data-stagger
                             className="inline-flex items-center gap-1.5 mt-6 text-brand text-sm font-semibold hover:gap-2.5 transition-all duration-200 group"
                         >

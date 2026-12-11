@@ -19,9 +19,9 @@ import {
 } from "lucide-react";
 
 const seoData = {
-    title: "Eye Care Services in Kumasi | Perfect Vision Eye Clinic Ghana",
+    title: "Eye Care Services in Kumasi | Perfect Vision",
     description:
-        "Comprehensive eye care services at Perfect Vision Eye Care Clinic in Kumasi. Eye examinations, glasses, contact lenses, DVLA eye tests, paediatric care, and more. Book your appointment today!",
+        "Eye examinations, glasses, contact lenses, DVLA eye tests and paediatric care in Kumasi. Insurance accepted. Call 054 748 4611 to book.",
     keywords: [
         "eye care services kumasi",
         "eye examination kumasi",
@@ -42,14 +42,46 @@ const seoData = {
     ],
 };
 
-const detailedServices = [
+const faqs = [
     {
+        question: "What eye services does Perfect Vision offer in Kumasi?",
+        answer: "We offer comprehensive eye examinations, prescription glasses and spectacle frames, contact lens fitting, DVLA eye tests, paediatric eye care, low vision assessment and corporate eye screening at our clinic in Ayeduase, Kumasi.",
+    },
+    {
+        question: "How much does an eye test cost in Kumasi?",
+        answer: "The cost depends on the type of examination you need. Call us on 054 748 4611 for current prices, and ask about using GAB, ACE, Cosmopolitan, Vitality or Phoenix health insurance to cover part of your care.",
+    },
+    {
+        question: "Do I need an appointment or can I walk in?",
+        answer: "Walk-ins are welcome during opening hours, but booking ahead means less waiting. We are open Monday to Friday 8am to 6pm and Saturdays 9am to 3pm.",
+    },
+    {
+        question: "Do you accept health insurance?",
+        answer: "Yes. We accept GAB, ACE, Cosmopolitan, Vitality and Phoenix Health Insurance. Bring your insurance card and our team will verify your coverage before your examination.",
+    },
+    {
+        question: "Where exactly is the clinic?",
+        answer: "Perfect Vision Eye Care Clinic is on Ayeduase Kotei Road near KNUST in Kumasi, near Laud K. Pharmacy (Hydes Hostel), opposite Ford Fitting. Call us if you need directions.",
+    },
+];
+
+const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+};
+
+const detailedServices = [    {
         id: "eye-examination",
         title: "Comprehensive Eye Examination",
         description:
             "Our comprehensive eye examination includes vision testing, eye pressure measurement, retinal examination, and screening for common eye conditions like glaucoma and cataracts. Recommended annually for adults and more frequently for children.",
         icon: ClipboardList,
-        href: "/services/eye-examination",
+        href: "/services/eye-examination/",
         features: [
             "Visual acuity testing",
             "Eye pressure measurement",
@@ -63,7 +95,7 @@ const detailedServices = [
         description:
             "Choose from our wide selection of designer frames and quality lenses. We offer prescription glasses for all ages, including progressive lenses, reading glasses, and fashion eyewear. Expert fitting and adjustments included.",
         icon: Glasses,
-        href: "/services/glasses-spectacles",
+        href: "/services/glasses-spectacles/",
         features: [
             "Designer & affordable frames",
             "Progressive/multifocal lenses",
@@ -77,7 +109,7 @@ const detailedServices = [
         description:
             "Professional contact lens fitting and assessment. We offer daily, weekly, and monthly disposable lenses, as well as specialty lenses for astigmatism and presbyopia. All fittings include training on lens care.",
         icon: ScanEye,
-        href: "/services/contact-lenses",
+        href: "/services/contact-lenses/",
         features: [
             "Comprehensive fitting",
             "Toric lenses for astigmatism",
@@ -91,7 +123,7 @@ const detailedServices = [
         description:
             "We are an officially approved DVLA Eye Test Center in Kumasi. Get your eye examination for driver's license application or renewal. Quick service with official results provided immediately.",
         icon: Car,
-        href: "/dvla-eye-test",
+        href: "/dvla-eye-test/",
         features: [
             "Official DVLA results",
             "Same-day certification",
@@ -134,11 +166,16 @@ const detailedServices = [
     keywords={seoData.keywords}
     breadcrumbs={[
         { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
+        { name: "Services", url: "/services/" },
     ]}
     medical
 >
     <Header client:load />
+
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify(faqStructuredData)}
+    />
 
     <main id="main-content" class="bg-white min-h-screen pt-20">
         <!-- Breadcrumb -->
@@ -257,6 +294,28 @@ const detailedServices = [
             </div>
         </section>
 
+        <!-- FAQ Section -->
+        <section class="py-20 bg-zinc-50 border-t border-zinc-200">
+            <div class="container">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-brand font-semibold tracking-wide uppercase text-sm mb-3 block">FAQs</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-zinc-900 mb-4">Eye care questions in Kumasi</h2>
+                    <p class="text-zinc-600">Quick answers about our services, prices, insurance and location.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4">
+                    {faqs.map((faq) => (
+                        <details class="group border border-zinc-200 rounded-2xl overflow-hidden bg-white hover:border-brand/30 transition-colors">
+                            <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer bg-white hover:bg-zinc-50 transition-colors">
+                                <h3 class="font-bold text-zinc-900 text-lg">{faq.question}</h3>
+                                <span class="text-zinc-400 group-open:rotate-45 transition-transform shrink-0 text-2xl">+</span>
+                            </summary>
+                            <div class="p-6 pt-0 text-zinc-600 leading-relaxed">{faq.answer}</div>
+                        </details>
+                    ))}
+                </div>
+            </div>
+        </section>
+
         <!-- Insurance Banner -->
         <section class="py-12 bg-brand text-white">
             <div class="container">
@@ -271,7 +330,7 @@ const detailedServices = [
                         </div>
                     </div>
                     <a
-                        href="/insurance"
+                        href="/insurance/"
                         class="inline-flex items-center gap-2 bg-white text-brand px-6 py-3 rounded-sm font-semibold hover:bg-zinc-100 transition-colors text-sm"
                     >
                         Learn More
@@ -284,6 +343,8 @@ const detailedServices = [
         <!-- CTA Section -->
         <CTAStrip />
 
-        <AppointmentForm client:visible />
+        <div id="appointment">
+            <AppointmentForm client:visible />
+        </div>
     </main>
 </Layout>

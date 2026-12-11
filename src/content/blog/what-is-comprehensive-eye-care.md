@@ -1,6 +1,6 @@
 ---
-title: "What is Comprehensive Eye Care? A Deep Dive into Total Vision Wellness"
-description: "Confused between a vision screening and a comprehensive eye exam? Learn what a true comprehensive eye assessment involves, the 8 critical steps of a professional exam, and how it protects your health."
+title: "Comprehensive Eye Care: What It Includes"
+description: "Vision screening or full eye exam? Learn what a comprehensive eye exam involves, the 8 steps, and how it protects your overall health."
 pubDate: 2026-02-04
 heroImage: "/images/comprehensive.webp"
 author: "Perfect Vision Editorial"

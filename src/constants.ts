@@ -34,12 +34,13 @@ export const COMPANY_INFO = {
 
 export const NAV_ITEMS = [
     { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Insurance", href: "/insurance" },
-    { label: "DVLA Eye Test", href: "/dvla-eye-test" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
+    { label: "About", href: "/about/" },
+    { label: "Services", href: "/services/" },
+    { label: "Frames", href: "/frames/" },
+    { label: "Insurance", href: "/insurance/" },
+    { label: "DVLA Eye Test", href: "/dvla-eye-test/" },
+    { label: "Blog", href: "/blog/" },
+    { label: "Contact", href: "/contact/" },
 ];
 
 // SEO Keywords organized by page/intent

@@ -1,0 +1,30 @@
+# Canonical URL normalisation: every page is served with a trailing slash.
+# Cloudflare Pages serves both /about and /about/ as 200, which splits
+# ranking signals between duplicate URLs. These 301s keep one canonical URL.
+
+/about /about/ 301
+/contact /contact/ 301
+/services /services/ 301
+/frames /frames/ 301
+/insurance /insurance/ 301
+/dvla-eye-test /dvla-eye-test/ 301
+/blog /blog/ 301
+
+/services/eye-examination /services/eye-examination/ 301
+/services/glasses-spectacles /services/glasses-spectacles/ 301
+/services/contact-lenses /services/contact-lenses/ 301
+
+/locations/kumasi /locations/kumasi/ 301
+/locations/knust /locations/knust/ 301
+/locations/ayeduase /locations/ayeduase/ 301
+
+/blog/best-eye-clinic-ghana-comprehensive-guide /blog/best-eye-clinic-ghana-comprehensive-guide/ 301
+/blog/best-eye-clinics-kumasi /blog/best-eye-clinics-kumasi/ 301
+/blog/childrens-eye-care-kumasi /blog/childrens-eye-care-kumasi/ 301
+/blog/choosing-right-frames /blog/choosing-right-frames/ 301
+/blog/contact-lenses-kumasi-guide /blog/contact-lenses-kumasi-guide/ 301
+/blog/dvla-eye-test-kumasi /blog/dvla-eye-test-kumasi/ 301
+/blog/eye-clinic-near-me /blog/eye-clinic-near-me/ 301
+/blog/eye-clinics-ghana-guide /blog/eye-clinics-ghana-guide/ 301
+/blog/importance-of-eye-exams /blog/importance-of-eye-exams/ 301
+/blog/what-is-comprehensive-eye-care /blog/what-is-comprehensive-eye-care/ 301
